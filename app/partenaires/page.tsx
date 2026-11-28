@@ -8,18 +8,56 @@ import {
   Award,
 } from 'lucide-react'
 import {
-  partners,
   images,
 } from '@/lib/data'
 
-export default function PartenairesPage() {
-  // Séparation en deux voies équilibrées pour le défilement automatique continu
-  const lane1Partners = partners.filter((p) => p.category === 'techniques-financiers')
-  const lane2Partners = partners.filter((p) => p.category !== 'techniques-financiers')
+interface PartnerItem {
+  name: string
+  logo?: string
+  text?: string
+}
 
-  // Duplication pour un défilement infini sans coupure (looping continu)
-  const duplicatedLane1 = [...lane1Partners, ...lane1Partners, ...lane1Partners]
-  const duplicatedLane2 = [...lane2Partners, ...lane2Partners, ...lane2Partners]
+export default function PartenairesPage() {
+  // Niveau 1 : Partenaires techniques et financiers
+  const level1Partners: PartnerItem[] = [
+    { name: 'USAID', logo: '/images/partenaires/usaid.svg' },
+    { name: 'The World Bank', logo: '/images/partenaires/banque-mondiale.svg' },
+    { name: 'PNUD', logo: '/images/partenaires/pnud.svg' },
+    { name: 'UNICEF', logo: '/images/partenaires/unicef.svg' },
+    { name: 'Union européenne', logo: '/images/partenaires/union-europeenne.svg' },
+    { name: 'AFD', logo: '/images/partenaires/afd.svg' },
+    { name: 'GIZ', logo: '/images/partenaires/giz.svg' },
+    { name: 'UNFPA', logo: '/images/partenaires/unfpa.svg' },
+  ]
+
+  // Niveau 2 : Partenaires institutionnels
+  const level2Partners: PartnerItem[] = [
+    { name: 'Collectivités territoriales', text: 'Collectivités territoriales' },
+    { name: 'Ministères & État', logo: '/images/partenaires/cote-d-ivoire.svg' },
+    { name: 'Agence Emploi Jeunes', logo: '/images/partenaires/aej.png' },
+    { name: 'Collectivités territoriales', text: 'Collectivités territoriales' },
+    { name: 'Ministères & État', logo: '/images/partenaires/cote-d-ivoire.svg' },
+    { name: 'BCP-Emploi', logo: '/images/partenaires/bcp-emploi.svg' },
+    { name: 'Conseils Régionaux', text: 'Conseils Régionaux (Hambol, Bounkani, Bagoué)' },
+    { name: 'Ministères & État', logo: '/images/partenaires/cote-d-ivoire.svg' },
+  ]
+
+  // Niveau 3 : Partenaires opérationnels et communautaires
+  const level3Partners: PartnerItem[] = [
+    { name: 'Leaders et comités villageois', text: 'Leaders et comités villageois' },
+    { name: 'Organisations communautaires', text: 'Organisations communautaires' },
+    { name: 'Groupements de femmes et de jeunes', text: 'Groupements de femmes et de jeunes' },
+    { name: 'Comités de paix et de médiation', text: 'Comités de paix et de médiation' },
+    { name: 'Associations villageoises AVEC', text: 'Caisses d’épargne villageoise (AVEC)' },
+    { name: 'Chefferies traditionnelles', text: 'Chefferies traditionnelles et guides religieux' },
+    { name: 'Réseau des ONG partenaires', text: 'Réseau des ONG partenaires (RONE)' },
+    { name: 'Districts sanitaires et DRENA', text: 'Districts sanitaires et DRENA' },
+  ]
+
+  // Duplication pour défilement continu infini
+  const dupLevel1 = [...level1Partners, ...level1Partners, ...level1Partners]
+  const dupLevel2 = [...level2Partners, ...level2Partners, ...level2Partners]
+  const dupLevel3 = [...level3Partners, ...level3Partners, ...level3Partners]
 
   return (
     <>
@@ -50,14 +88,14 @@ export default function PartenairesPage() {
           <div className="flex flex-wrap gap-4 mt-8">
             <Link
               href="/appels-a-partenariat"
-              className="px-7 py-3.5 bg-secondary hover:bg-secondaryHover text-textDark font-bold rounded-full transition-all shadow-lg inline-flex items-center gap-2 text-sm sm:text-base"
+              className="px-6 py-3 bg-secondary hover:bg-secondaryHover text-textDark font-bold rounded transition-all shadow-xs inline-flex items-center gap-2 text-sm sm:text-base"
             >
               <Handshake size={17} />
               <span>Consulter les appels à partenariat</span>
             </Link>
             <Link
               href="/contact?type=partenariat"
-              className="px-7 py-3.5 bg-white/10 hover:bg-white/20 backdrop-blur border border-white/30 text-white font-semibold rounded-full transition-all inline-flex items-center gap-2 text-sm sm:text-base"
+              className="px-6 py-3 bg-white text-primary border border-white hover:bg-secondary hover:text-textDark font-bold rounded transition-all shadow-xs inline-flex items-center gap-2 text-sm sm:text-base"
             >
               <span>Proposer une alliance</span>
               <ArrowRight size={16} />
@@ -133,73 +171,88 @@ export default function PartenairesPage() {
             </div>
           </div>
 
-          {/* TITRE DE LA SECTION DÉFILEMENT */}
-          <div className="text-center max-w-3xl mx-auto mb-10">
-            <span className="text-secondary font-bold tracking-wider uppercase text-xs">
-              Alliances Stratégiques &amp; Bailleurs
-            </span>
-            <h2 className="text-2xl sm:text-3xl lg:text-4xl font-heading font-bold text-textDark mt-2 mb-3">
-              Ils soutiennent et financent l’action de l’ONG EICF
+          {/* TITRE DE LA SECTION DÉFILEMENT PAR NIVEAU D'ENGAGEMENT (Style de la maquette) */}
+          <div className="mb-14">
+            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-heading font-bold text-textDark leading-tight">
+              Nos partenaires,<br />
+              <span className="text-[#96601b]">par niveau d’engagement.</span>
             </h2>
-            <p className="text-muted text-sm sm:text-base leading-relaxed">
-              Bailleurs multilatéraux, coopérations internationales, ministères techniques et agences publiques engagés à nos côtés pour le développement des communautés.
-            </p>
           </div>
 
-          {/* DÉFILEMENT AUTOMATIQUE DES LOGOS DE LA DROITE VERS LA GAUCHE (VOIE 1 : Bailleurs & Coopérations) */}
-          <div className="space-y-6">
-            <div className="marquee-container">
-              <div className="marquee-track">
-                {duplicatedLane1.map((pt, idx) => (
-                  <div
-                    key={`${pt.slug}-l1-${idx}`}
-                    className="partner-logo-item"
-                    title={`${pt.name} — ${pt.type}`}
-                  >
-                    {pt.logo ? (
-                      <img
-                        src={pt.logo}
-                        alt={pt.name}
-                        className="max-h-12 max-w-[150px] w-auto object-contain"
-                      />
-                    ) : (
-                      <div className="flex items-center gap-2.5">
-                        <div className="w-9 h-9 rounded-xl bg-secondary/15 text-primary font-bold text-xs flex items-center justify-center">
-                          {pt.short}
-                        </div>
-                        <span className="font-bold text-xs text-textDark whitespace-nowrap">{pt.name}</span>
-                      </div>
-                    )}
-                  </div>
-                ))}
+          {/* LES 3 NIVEAUX D'ENGAGEMENT EN DÉFILEMENT CONTINU */}
+          <div className="space-y-8">
+            {/* NIVEAU 1 */}
+            <div className="partner-level-row">
+              <div className="partner-level-label">
+                <span className="partner-level-bar bg-[#d97706]" />
+                <div className="partner-level-content">
+                  <span className="partner-level-tag text-[#d97706]">Niveau 1</span>
+                  <h3 className="partner-level-title">Partenaires techniques et financiers</h3>
+                  <p className="partner-level-desc">Ils financent et accompagnent techniquement nos programmes.</p>
+                </div>
+              </div>
+              <div className="partner-marquee-mask">
+                <div className="marquee-track-1">
+                  {dupLevel1.map((item, idx) => (
+                    <div key={`n1-${idx}`} className="partner-card-item" title={item.name}>
+                      {item.logo ? (
+                        <img src={item.logo} alt={item.name} />
+                      ) : (
+                        <span className="partner-card-text">{item.text ?? item.name}</span>
+                      )}
+                    </div>
+                  ))}
+                </div>
               </div>
             </div>
 
-            {/* DÉFILEMENT AUTOMATIQUE DES LOGOS DE LA DROITE VERS LA GAUCHE (VOIE 2 : Ministères, Agences & Alliances) */}
-            <div className="marquee-container">
-              <div className="marquee-track-slow">
-                {duplicatedLane2.map((pt, idx) => (
-                  <div
-                    key={`${pt.slug}-l2-${idx}`}
-                    className="partner-logo-item"
-                    title={`${pt.name} — ${pt.type}`}
-                  >
-                    {pt.logo ? (
-                      <img
-                        src={pt.logo}
-                        alt={pt.name}
-                        className="max-h-12 max-w-[150px] w-auto object-contain"
-                      />
-                    ) : (
-                      <div className="flex items-center gap-2.5">
-                        <div className="w-9 h-9 rounded-xl bg-primary/10 text-primary font-bold text-xs flex items-center justify-center">
-                          {pt.short}
-                        </div>
-                        <span className="font-bold text-xs text-textDark whitespace-nowrap">{pt.name}</span>
-                      </div>
-                    )}
-                  </div>
-                ))}
+            {/* NIVEAU 2 */}
+            <div className="partner-level-row">
+              <div className="partner-level-label">
+                <span className="partner-level-bar bg-[#e2b23a]" />
+                <div className="partner-level-content">
+                  <span className="partner-level-tag text-[#b37a22]">Niveau 2</span>
+                  <h3 className="partner-level-title">Partenaires institutionnels</h3>
+                  <p className="partner-level-desc">L’État et ses agences, avec lesquels nos projets sont conventionnés.</p>
+                </div>
+              </div>
+              <div className="partner-marquee-mask">
+                <div className="marquee-track-2">
+                  {dupLevel2.map((item, idx) => (
+                    <div key={`n2-${idx}`} className="partner-card-item" title={item.name}>
+                      {item.logo ? (
+                        <img src={item.logo} alt={item.name} />
+                      ) : (
+                        <span className="partner-card-text">{item.text ?? item.name}</span>
+                      )}
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </div>
+
+            {/* NIVEAU 3 */}
+            <div className="partner-level-row">
+              <div className="partner-level-label">
+                <span className="partner-level-bar bg-[#06352a]" />
+                <div className="partner-level-content">
+                  <span className="partner-level-tag text-[#06352a]">Niveau 3</span>
+                  <h3 className="partner-level-title">Partenaires opérationnels et communautaires</h3>
+                  <p className="partner-level-desc">Les acteurs locaux qui conduisent les activités avec nous sur le terrain.</p>
+                </div>
+              </div>
+              <div className="partner-marquee-mask">
+                <div className="marquee-track-3">
+                  {dupLevel3.map((item, idx) => (
+                    <div key={`n3-${idx}`} className="partner-card-item" title={item.name}>
+                      {item.logo ? (
+                        <img src={item.logo} alt={item.name} />
+                      ) : (
+                        <span className="partner-card-text">{item.text ?? item.name}</span>
+                      )}
+                    </div>
+                  ))}
+                </div>
               </div>
             </div>
           </div>
@@ -221,14 +274,14 @@ export default function PartenairesPage() {
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <Link
               href="/appels-a-partenariat"
-              className="px-8 py-4 bg-secondary hover:bg-secondaryHover text-textDark font-bold rounded-full transition-all shadow-xl inline-flex items-center justify-center gap-2"
+              className="px-7 py-3.5 bg-secondary hover:bg-secondaryHover text-textDark font-bold rounded transition-all shadow-xs inline-flex items-center justify-center gap-2"
             >
               <span>Voir les projets à financer</span>
               <ArrowRight size={17} />
             </Link>
             <Link
               href="/contact?type=partenariat"
-              className="px-8 py-4 bg-white/10 hover:bg-white/20 border border-white/25 text-white font-bold rounded-full transition-all inline-flex items-center justify-center"
+              className="px-7 py-3.5 bg-white text-primary hover:bg-secondary hover:text-textDark font-bold rounded transition-all shadow-xs inline-flex items-center justify-center"
             >
               <span>Contacter la Direction des Partenariats</span>
             </Link>

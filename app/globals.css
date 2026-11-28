@@ -1626,8 +1626,8 @@ a.btn,
   position: relative;
   width: 100%;
   padding: 16px 0;
-  mask-image: linear-gradient(90deg, transparent 0%, #000 12%, #000 88%, transparent 100%);
-  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 12%, #000 88%, transparent 100%);
+  mask-image: linear-gradient(90deg, transparent 0%, #000 8%, #000 92%, transparent 100%);
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 8%, #000 92%, transparent 100%);
 }
 .marquee-track {
   display: flex;
@@ -1647,6 +1647,135 @@ a.btn,
   will-change: transform;
 }
 .marquee-track-slow:hover {
+  animation-play-state: paused;
+}
+
+/* Partenaires par niveau d'engagement (défilement multi-niveaux) */
+.partner-level-row {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  align-items: stretch;
+}
+@media (min-width: 1024px) {
+  .partner-level-row {
+    flex-direction: row;
+    align-items: center;
+    gap: 28px;
+  }
+}
+.partner-level-label {
+  display: flex;
+  align-items: stretch;
+  gap: 14px;
+  width: 100%;
+}
+@media (min-width: 1024px) {
+  .partner-level-label {
+    width: 290px;
+    flex-shrink: 0;
+  }
+}
+.partner-level-bar {
+  width: 5px;
+  border-radius: 999px;
+  flex-shrink: 0;
+}
+.partner-level-content {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.partner-level-tag {
+  font-size: 11px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  margin-bottom: 2px;
+}
+.partner-level-title {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--text-dark, #1a221f);
+  line-height: 1.25;
+}
+.partner-level-desc {
+  font-size: 12px;
+  color: var(--muted, #6b7280);
+  line-height: 1.4;
+  margin-top: 3px;
+}
+.partner-marquee-mask {
+  overflow: hidden;
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  mask-image: linear-gradient(90deg, transparent 0%, #000 6%, #000 94%, transparent 100%);
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 6%, #000 94%, transparent 100%);
+  padding: 6px 0;
+}
+.partner-card-item {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  height: 76px;
+  min-width: 200px;
+  padding: 10px 24px;
+  background: var(--white);
+  border: 1px solid rgba(6, 53, 42, 0.08);
+  border-radius: 16px;
+  box-shadow: 0 1px 3px rgba(6, 53, 42, 0.04);
+  transition: all 0.3s var(--ease);
+  flex-shrink: 0;
+}
+.partner-card-item:hover {
+  transform: translateY(-2px);
+  border-color: rgba(226, 178, 58, 0.6);
+  box-shadow: 0 6px 16px -6px rgba(6, 53, 42, 0.12);
+}
+.partner-card-item img {
+  max-height: 42px;
+  max-width: 140px;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+}
+.partner-card-text {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--text-dark, #1a221f);
+  white-space: nowrap;
+  text-align: center;
+}
+.marquee-track-1 {
+  display: flex;
+  gap: 16px;
+  width: max-content;
+  animation: marquee-scroll 30s linear infinite;
+  will-change: transform;
+}
+.marquee-track-1:hover {
+  animation-play-state: paused;
+}
+.marquee-track-2 {
+  display: flex;
+  gap: 16px;
+  width: max-content;
+  animation: marquee-scroll 36s linear infinite;
+  will-change: transform;
+}
+.marquee-track-2:hover {
+  animation-play-state: paused;
+}
+.marquee-track-3 {
+  display: flex;
+  gap: 16px;
+  width: max-content;
+  animation: marquee-scroll 33s linear infinite;
+  will-change: transform;
+}
+.marquee-track-3:hover {
   animation-play-state: paused;
 }
 .partner-logo-item {
