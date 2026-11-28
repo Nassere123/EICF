@@ -8,15 +8,12 @@ import {
   HandHeart,
   Shield,
   HeartPulse,
-  Sparkles,
   TrendingUp,
   Download,
-  Bot,
 } from 'lucide-react'
 import {
   kpiGroups,
   globalStats,
-  impactSentence,
   formatNumber,
 } from '@/lib/data'
 import { CountUp } from '@/components/Motion'
@@ -43,34 +40,6 @@ export function ImpactDashboard({ showHero = false }: ImpactDashboardProps) {
 
   return (
     <div className="space-y-12">
-      {/* Synthèse générée automatiquement par IA (CDC §7) */}
-      <div className="rounded-3xl bg-primary text-white p-7 sm:p-9 shadow-xl relative overflow-hidden">
-        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
-          <div className="flex items-start gap-4 max-w-4xl">
-            <div className="w-12 h-12 rounded-2xl bg-secondary text-textDark flex items-center justify-center flex-shrink-0 shadow-md">
-              <Bot size={24} />
-            </div>
-            <div>
-              <div className="flex flex-wrap items-center gap-2 mb-2">
-                <span className="text-[11px] font-extrabold tracking-widest uppercase text-secondary inline-flex items-center gap-1.5">
-                  <Sparkles size={13} /> Synthèse automatisée des indicateurs
-                </span>
-                <span className="px-2.5 py-0.5 rounded-full bg-white/15 text-accent text-[10px] font-bold uppercase">
-                  IA EICF
-                </span>
-              </div>
-              <p className="text-white text-base sm:text-xl font-heading leading-relaxed">
-                {impactSentence}
-                <span className="caret" />
-              </p>
-              <small className="block text-xs text-white/70 mt-2">
-                Indicateurs consolidés au 4e trimestre 2026 à partir des rapports de suivi-évaluation et des fiches bailleurs.
-              </small>
-            </div>
-          </div>
-        </div>
-      </div>
-
       {/* Chiffres macro institutionnels consolidés (18 ans d'existence) */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6 gap-4">
         <div
