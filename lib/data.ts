@@ -2343,10 +2343,10 @@ export const governance = {
     roleDesc: 'Garant institutionnel de la vision, des statuts et des valeurs fondamentales de l’organisation depuis sa création en 2008. Assure la représentation morale et les orientations stratégiques de haut niveau sans interférer dans la gestion exécutive quotidienne.',
   },
   board: [
-    { name: 'Dr Koffi Yao', role: 'Président du Conseil d’Administration', desc: 'Orientation stratégique, supervision politique et validation des orientations budgétaires.' },
-    { name: 'Mme Mariam Touré', role: 'Vice-présidente', desc: 'Appui au pilotage stratégique et relations avec la société civile et les institutions.' },
-    { name: 'M. Seydou Ouattara', role: 'Trésorier Général', desc: 'Supervision financière, validation des comptes statutaires et régularité comptable.' },
-    { name: 'Mme Adjoua N’Guessan', role: 'Secrétaire Générale', desc: 'Gestion de la vie statutaire, procès-verbaux des assemblées et conformité réglementaire.' },
+    { name: 'Présidence du CA', role: 'Président(e) du Conseil d’Administration', desc: 'Orientation stratégique, supervision politique et validation des orientations budgétaires.' },
+    { name: 'Vice-présidence', role: 'Vice-président(e)', desc: 'Appui au pilotage stratégique et relations avec la société civile et les institutions.' },
+    { name: 'Trésorerie Générale', role: 'Trésorier(ère) Général(e)', desc: 'Supervision financière, validation des comptes statutaires et régularité comptable.' },
+    { name: 'Secrétariat Général', role: 'Secrétaire Général(e)', desc: 'Gestion de la vie statutaire, procès-verbaux des assemblées et conformité réglementaire.' },
   ],
   controlBodies: [
     {
@@ -2361,17 +2361,16 @@ export const governance = {
     },
   ],
   direction: [
-    { name: 'Mme Fatou Konaté', role: 'Directrice Exécutive', desc: 'Coordination générale de la gestion opérationnelle, management des équipes et relation avec les partenaires.' },
-    { name: 'M. Jean-Marc Kouassi', role: 'Chef du Dép. des Opérations et des Programmes', desc: 'Planification, exécution technique des projets et encadrement des coordinateurs terrain.' },
-    { name: 'M. Ibrahim Cissé', role: 'Chef du Dép. Comptable et Financier', desc: 'Gestion budgétaire, comptabilité analytique SYSCOHADA et reporting financier aux bailleurs.' },
-    { name: 'Mme Affoué Bakayoko', role: 'Chef du Dép. Administration & RH', desc: 'Gestion du personnel, contrats, approvisionnements, logistique et sauvegardes sociales.' },
-    { name: 'Mme Bintou Sanogo', role: 'Chef du Dép. Suivi-Évaluation & Redevabilité', desc: 'Système d’indicateurs, collecte des données terrain, qualité et redevabilité communautaire.' },
-    { name: 'M. Sékou Diabaté', role: 'Chef du Dép. Communication & Partenariats', desc: 'Relations avec les bailleurs multilatéraux, mobilisation de ressources et communication institutionnelle.' },
+    { name: 'Direction Exécutive', role: 'Directeur / Directrice Exécutive', desc: 'Coordination générale de la gestion opérationnelle, management des équipes et relation avec les partenaires.' },
+    { name: 'Département Opérations', role: 'Chef du Dép. des Opérations et des Programmes', desc: 'Planification, exécution technique des projets et encadrement des coordinateurs terrain.' },
+    { name: 'Département Finance', role: 'Chef du Dép. Comptable et Financier', desc: 'Gestion budgétaire, comptabilité analytique SYSCOHADA et reporting financier aux bailleurs.' },
+    { name: 'Département RH & Admin', role: 'Chef du Dép. Administration & RH', desc: 'Gestion du personnel, contrats, approvisionnements, logistique et sauvegardes sociales.' },
+    { name: 'Département Suivi-Éval', role: 'Chef du Dép. Suivi-Évaluation & Redevabilité', desc: 'Système d’indicateurs, collecte des données terrain, qualité et redevabilité communautaire.' },
+    { name: 'Département Communication', role: 'Chef du Dép. Communication & Partenariats', desc: 'Relations avec les bailleurs multilatéraux, mobilisation de ressources et communication institutionnelle.' },
   ],
   departments: [
     {
       title: 'Département des Opérations et des Programmes',
-      lead: 'M. Jean-Marc Kouassi',
       icon: 'Briefcase',
       responsibilities: [
         'Planification stratégique, coordination opérationnelle et exécution technique de l’ensemble des projets (PASEA, SWEDD, PEJEDEC...).',
@@ -2381,7 +2380,6 @@ export const governance = {
     },
     {
       title: 'Département Comptable et Financier',
-      lead: 'M. Ibrahim Cissé',
       icon: 'Scale',
       responsibilities: [
         'Tenue rigoureuse de la comptabilité générale et analytique selon les normes SYSCOHADA et les exigences des bailleurs.',
@@ -2391,7 +2389,6 @@ export const governance = {
     },
     {
       title: 'Département de l’Administration et des Ressources Humaines',
-      lead: 'Mme Affoué Bakayoko',
       icon: 'Users',
       responsibilities: [
         'Gestion des recrutements transparents, administration du personnel et déploiement des équipes multidisciplinaires.',
@@ -2401,7 +2398,6 @@ export const governance = {
     },
     {
       title: 'Département Suivi-Évaluation & Redevabilité',
-      lead: 'Mme Bintou Sanogo',
       icon: 'GraduationCap',
       responsibilities: [
         'Conception des plans de suivi-évaluation, matrices de cadres logiques et indicateurs SMART désagrégés par genre et groupe d’âge.',
@@ -2411,7 +2407,6 @@ export const governance = {
     },
     {
       title: 'Département Communication et Partenariats',
-      lead: 'M. Sékou Diabaté',
       icon: 'Handshake',
       responsibilities: [
         'Développement des alliances stratégiques avec les bailleurs de fonds multilatéraux, agences des Nations Unies et fondations.',

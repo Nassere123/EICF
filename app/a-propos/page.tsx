@@ -15,7 +15,6 @@ import {
   Building,
 } from 'lucide-react'
 import { org, governance, history, values, images, founder } from '@/lib/data'
-import { SixtySeconds } from '@/components/SixtySeconds'
 
 export default function AProposPage() {
   return (
@@ -217,13 +216,6 @@ export default function AProposPage() {
         </div>
       </section>
 
-      {/* 3. « EICF EN 60 SECONDES » — MODULE IA (CDC §2) */}
-      <section className="py-16 bg-background" id="sixty">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <SixtySeconds />
-        </div>
-      </section>
-
       {/* 4. VISION, MISSION & VALEURS */}
       <section className="py-24 bg-white" id="vision">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -381,12 +373,9 @@ export default function AProposPage() {
                     <div className={`text-xs font-bold uppercase tracking-wider mb-2 ${idx === 0 ? 'text-secondary' : 'text-primary'}`}>
                       Département {idx + 1}
                     </div>
-                    <h4 className={`text-lg font-heading font-bold mb-1 ${idx === 0 ? 'text-white' : 'text-textDark'}`}>
+                    <h4 className={`text-lg font-heading font-bold mb-4 ${idx === 0 ? 'text-white' : 'text-textDark'}`}>
                       {dept.title}
                     </h4>
-                    <div className={`text-xs mb-4 ${idx === 0 ? 'text-white/80' : 'text-muted'}`}>
-                      Sous la responsabilité de : <strong>{dept.lead}</strong>
-                    </div>
                     <ul className="space-y-2 text-xs leading-relaxed">
                       {dept.responsibilities.map((resp, rIdx) => (
                         <li key={rIdx} className="flex items-start gap-2">

@@ -160,10 +160,10 @@ export default function MentionsLegalesPage() {
                   Responsable Opérationnelle &amp; Rédactionnelle
                 </span>
                 <strong className="text-base text-primary block font-serif">
-                  Mme Fatou Konaté
+                  Direction Exécutive de l’ONG EICF
                 </strong>
                 <span className="text-textDark/80 block text-xs">
-                  Directrice Exécutive de l’ONG EICF
+                  Direction Générale Opérationnelle
                 </span>
                 <p className="text-muted text-[11px] leading-relaxed pt-2">
                   Supervision de la production documentaire, des bilans de projets et de la vérification de conformité des données publiées.
