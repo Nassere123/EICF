@@ -9,7 +9,6 @@ import {
   Shield,
   HeartPulse,
   TrendingUp,
-  Download,
 } from 'lucide-react'
 import {
   kpiGroups,
@@ -133,35 +132,25 @@ export function ImpactDashboard({ showHero = false }: ImpactDashboardProps) {
         </div>
       </div>
 
-      {/* Onglets thématiques */}
-      <div className="flex flex-wrap justify-between items-center gap-4">
-        <div className="chips">
-          <button
-            type="button"
-            className={`chip ${selectedGroup === 'all' ? 'is-active' : ''}`}
-            onClick={() => setSelectedGroup('all')}
-          >
-            <span>Toutes les thématiques</span>
-          </button>
-          {kpiGroups.map((g) => (
-            <button
-              key={g.id}
-              type="button"
-              className={`chip ${selectedGroup === g.id ? 'is-active' : ''}`}
-              onClick={() => setSelectedGroup(g.id)}
-            >
-              <span>{g.label}</span>
-            </button>
-          ))}
-        </div>
-
-        <Link
-          href="/mediatheque"
-          className="px-5 py-2.5 rounded-full bg-white border border-black/10 hover:border-primary text-primary font-bold text-xs sm:text-sm transition-colors inline-flex items-center gap-2 shadow-xs"
+      {/* Onglets thématiques épurés et softs */}
+      <div className="chips">
+        <button
+          type="button"
+          className={`chip ${selectedGroup === 'all' ? 'is-active' : ''}`}
+          onClick={() => setSelectedGroup('all')}
         >
-          <Download size={14} />
-          <span>Télécharger le rapport d’impact</span>
-        </Link>
+          <span>Toutes les thématiques</span>
+        </button>
+        {kpiGroups.map((g) => (
+          <button
+            key={g.id}
+            type="button"
+            className={`chip ${selectedGroup === g.id ? 'is-active' : ''}`}
+            onClick={() => setSelectedGroup(g.id)}
+          >
+            <span>{g.label}</span>
+          </button>
+        ))}
       </div>
 
       {/* Grille des KPI par groupe */}
