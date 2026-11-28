@@ -3,17 +3,12 @@
 import { useState, useRef, useEffect } from 'react'
 import Link from 'next/link'
 import {
-  Sparkles,
   X,
   Send,
   Bot,
-  User,
-  ArrowRight,
-  ExternalLink,
   RotateCcw,
 } from 'lucide-react'
-import { answer, suggestedQuestions, type AskAnswer } from '@/lib/ask-engine'
-import { org } from '@/lib/data'
+import { answer, type AskAnswer } from '@/lib/ask-engine'
 
 interface Message {
   sender: 'bot' | 'user'
@@ -152,36 +147,6 @@ export function AskEicf() {
                 <i />
                 <i />
                 <i />
-              </div>
-            )}
-
-            {/* Suggestions initiales */}
-            {messages.length === 1 && !isTyping && (
-              <div style={{ marginTop: '10px' }}>
-                <p
-                  style={{
-                    fontSize: '11px',
-                    fontWeight: 800,
-                    letterSpacing: '0.1em',
-                    textTransform: 'uppercase',
-                    color: 'var(--muted)',
-                    marginBottom: '10px',
-                  }}
-                >
-                  Questions fréquentes :
-                </p>
-                <div className="suggestions">
-                  {suggestedQuestions.map((q) => (
-                    <button
-                      key={q}
-                      type="button"
-                      onClick={() => handleSend(q)}
-                    >
-                      <span>{q}</span>
-                      <ArrowRight size={13} />
-                    </button>
-                  ))}
-                </div>
               </div>
             )}
           </div>
