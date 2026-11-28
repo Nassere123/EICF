@@ -109,7 +109,7 @@ export default function MotDuPresidentPage() {
               <div className="flex flex-wrap gap-4 mt-10 pt-6 border-t border-black/5">
                 <Link
                   href="/a-propos"
-                  className="px-6 py-3.5 rounded-full bg-background border border-black/10 hover:border-primary text-textDark hover:text-primary font-bold text-sm transition-colors inline-flex items-center gap-2"
+                  className="px-6 py-3 rounded bg-background border border-black/15 hover:border-primary text-textDark hover:text-primary font-bold text-sm transition-colors inline-flex items-center gap-2 shadow-xs"
                 >
                   <ArrowLeft size={15} />
                   <span>Retour à la présentation d’EICF</span>
@@ -117,7 +117,7 @@ export default function MotDuPresidentPage() {
 
                 <Link
                   href="/appels-a-partenariat"
-                  className="px-7 py-3.5 rounded-full bg-secondary hover:bg-secondaryHover text-textDark font-bold text-sm transition-all shadow-md inline-flex items-center gap-2"
+                  className="px-6 py-3 rounded bg-secondary hover:bg-secondaryHover text-textDark font-bold text-sm transition-all shadow-xs inline-flex items-center gap-2"
                 >
                   <span>Rejoindre nos partenaires</span>
                   <ArrowRight size={15} />

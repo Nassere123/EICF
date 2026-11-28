@@ -220,7 +220,7 @@ export function ContactForm({ initialType = 'contact' }: ContactFormProps) {
         <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
           <button
             type="button"
-            className="w-full sm:w-auto px-7 py-3 bg-primary hover:bg-primaryDark text-white font-bold rounded-full text-xs sm:text-sm transition-colors shadow-sm"
+            className="w-full sm:w-auto px-6 py-2.5 bg-primary hover:bg-primaryDark text-white font-bold rounded text-xs sm:text-sm transition-colors shadow-xs"
             onClick={handleReset}
           >
             Envoyer un autre message
@@ -236,9 +236,9 @@ export function ContactForm({ initialType = 'contact' }: ContactFormProps) {
       <div className="form-tabs mb-8 flex flex-wrap gap-2">
         <button
           type="button"
-          className={`px-4 py-2.5 rounded-full text-xs font-bold transition-all ${
+          className={`px-4 py-2 rounded text-xs font-bold transition-all ${
             activeTab === 'contact'
-              ? 'bg-primary text-white shadow-sm'
+              ? 'bg-primary text-white shadow-xs'
               : 'bg-background text-textDark hover:bg-muted/10 border border-border'
           }`}
           onClick={() => setActiveTab('contact')}
@@ -247,9 +247,9 @@ export function ContactForm({ initialType = 'contact' }: ContactFormProps) {
         </button>
         <button
           type="button"
-          className={`px-4 py-2.5 rounded-full text-xs font-bold transition-all ${
+          className={`px-4 py-2 rounded text-xs font-bold transition-all ${
             activeTab === 'partenariat'
-              ? 'bg-primary text-white shadow-sm'
+              ? 'bg-primary text-white shadow-xs'
               : 'bg-background text-textDark hover:bg-muted/10 border border-border'
           }`}
           onClick={() => setActiveTab('partenariat')}
@@ -258,9 +258,9 @@ export function ContactForm({ initialType = 'contact' }: ContactFormProps) {
         </button>
         <button
           type="button"
-          className={`px-4 py-2.5 rounded-full text-xs font-bold transition-all ${
+          className={`px-4 py-2 rounded text-xs font-bold transition-all ${
             activeTab === 'information'
-              ? 'bg-primary text-white shadow-sm'
+              ? 'bg-primary text-white shadow-xs'
               : 'bg-background text-textDark hover:bg-muted/10 border border-border'
           }`}
           onClick={() => setActiveTab('information')}
@@ -269,9 +269,9 @@ export function ContactForm({ initialType = 'contact' }: ContactFormProps) {
         </button>
         <button
           type="button"
-          className={`px-4 py-2.5 rounded-full text-xs font-bold transition-all ${
+          className={`px-4 py-2 rounded text-xs font-bold transition-all ${
             activeTab === 'candidature'
-              ? 'bg-primary text-white shadow-sm'
+              ? 'bg-primary text-white shadow-xs'
               : 'bg-background text-textDark hover:bg-muted/10 border border-border'
           }`}
           onClick={() => setActiveTab('candidature')}
@@ -543,7 +543,7 @@ export function ContactForm({ initialType = 'contact' }: ContactFormProps) {
           <button
             type="submit"
             disabled={isSubmitting}
-            className="w-full sm:w-auto px-8 py-3.5 bg-primary hover:bg-primaryDark disabled:bg-primary/60 text-white font-bold rounded-full transition-all shadow-md inline-flex items-center justify-center gap-2 text-xs sm:text-sm"
+            className="w-full sm:w-auto px-7 py-3 bg-primary hover:bg-primaryDark disabled:bg-primary/60 text-white font-bold rounded transition-all shadow-xs inline-flex items-center justify-center gap-2 text-xs sm:text-sm"
           >
             {isSubmitting ? (
               <>

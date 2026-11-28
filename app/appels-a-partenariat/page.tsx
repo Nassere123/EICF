@@ -58,14 +58,14 @@ export default function AppelsPartenariatPage() {
           <div className="flex flex-wrap gap-4 mt-8">
             <Link
               href="/contact?type=partenariat"
-              className="px-8 py-4 bg-secondary hover:bg-secondaryHover text-textDark font-bold rounded-full transition-all shadow-lg inline-flex items-center gap-2"
+              className="px-7 py-3.5 bg-secondary hover:bg-secondaryHover text-textDark font-bold rounded transition-all shadow-xs inline-flex items-center gap-2"
             >
               <span>Devenir partenaire de l’EICF</span>
               <ArrowRight size={16} />
             </Link>
             <Link
               href="/mediatheque"
-              className="px-7 py-4 bg-white/10 hover:bg-white/20 backdrop-blur border border-white/30 text-white font-semibold rounded-full transition-all inline-flex items-center gap-2"
+              className="px-7 py-3.5 bg-white text-primary border border-white hover:bg-secondary hover:text-textDark hover:border-secondary font-bold rounded transition-all shadow-xs inline-flex items-center gap-2"
             >
               <span>Consulter nos rapports & audits</span>
             </Link>
@@ -171,13 +171,13 @@ export default function AppelsPartenariatPage() {
                       <div className="flex flex-wrap gap-3">
                         <Link
                           href={`/projets-actualites/${p.slug}`}
-                          className="px-5 py-2.5 rounded-full border border-black/15 hover:border-primary text-textDark hover:text-primary font-bold text-xs sm:text-sm transition-colors"
+                          className="px-5 py-2.5 rounded border border-black/15 hover:border-primary text-textDark hover:text-primary font-bold text-xs sm:text-sm transition-colors shadow-xs"
                         >
                           Voir la fiche détaillée
                         </Link>
                         <Link
                           href="/contact?type=partenariat"
-                          className="px-6 py-2.5 rounded-full bg-primary hover:bg-primaryDark text-white font-bold text-xs sm:text-sm transition-colors inline-flex items-center gap-2 shadow-sm"
+                          className="px-6 py-2.5 rounded bg-primary hover:bg-primaryDark text-white font-bold text-xs sm:text-sm transition-colors inline-flex items-center gap-2 shadow-xs"
                         >
                           <span>Proposer un cofinancement</span>
                           <ArrowRight size={14} />
@@ -297,7 +297,7 @@ export default function AppelsPartenariatPage() {
           <div className="text-center mt-14">
             <Link
               href="/contact?type=partenariat"
-              className="px-9 py-4 bg-secondary hover:bg-secondaryHover text-textDark font-bold text-base sm:text-lg rounded-full transition-all shadow-lg inline-flex items-center gap-2"
+              className="px-8 py-3.5 bg-secondary hover:bg-secondaryHover text-textDark font-bold text-base rounded transition-all shadow-xs inline-flex items-center gap-2"
             >
               <span>Discuter d’une opportunité de partenariat</span>
               <ArrowRight size={17} />

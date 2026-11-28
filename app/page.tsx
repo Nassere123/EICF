@@ -96,7 +96,7 @@ export default function HomePage() {
               <div className="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 mb-10">
                 <Link
                   href="/projets-actualites"
-                  className="w-full sm:w-auto px-8 py-4 bg-secondary hover:bg-secondaryHover text-textDark font-bold rounded-full text-base sm:text-lg transition-all shadow-lg shadow-secondary/25 hover:-translate-y-0.5 inline-flex items-center justify-center gap-2"
+                  className="w-full sm:w-auto px-7 py-3.5 bg-secondary hover:bg-secondaryHover text-textDark font-bold rounded text-base transition-all shadow-xs inline-flex items-center justify-center gap-2"
                 >
                   <span>Découvrir nos projets</span>
                   <ArrowRight size={18} />
@@ -104,7 +104,7 @@ export default function HomePage() {
 
                 <Link
                   href="/appels-a-partenariat"
-                  className="w-full sm:w-auto px-8 py-4 bg-white border border-black/10 hover:border-primary text-textDark hover:text-primary font-semibold rounded-full text-base sm:text-lg transition-all inline-flex items-center justify-center gap-2 shadow-sm"
+                  className="w-full sm:w-auto px-7 py-3.5 bg-white border border-black/15 hover:border-primary text-textDark hover:text-primary font-semibold rounded text-base transition-all inline-flex items-center justify-center gap-2 shadow-xs"
                 >
                   <span>Devenir partenaire</span>
                 </Link>
@@ -247,7 +247,7 @@ export default function HomePage() {
                   type="button"
                   onClick={() => setShowFullPresidentMessage(!showFullPresidentMessage)}
                   aria-expanded={showFullPresidentMessage}
-                  className="px-7 py-3.5 bg-secondary hover:bg-secondaryHover text-textDark font-bold rounded-full transition-all shadow-md inline-flex items-center gap-2"
+                  className="px-6 py-3 bg-secondary hover:bg-secondaryHover text-textDark font-bold rounded transition-all shadow-xs inline-flex items-center gap-2"
                 >
                   <span>{showFullPresidentMessage ? 'Réduire la lecture' : 'Lire le message complet'}</span>
                   {showFullPresidentMessage ? <ChevronUp size={17} /> : <ChevronDown size={17} />}
@@ -255,7 +255,7 @@ export default function HomePage() {
 
                 <Link
                   href="/a-propos/mot-du-president"
-                  className="px-7 py-3.5 bg-white border border-black/10 hover:border-primary text-textDark hover:text-primary font-semibold rounded-full transition-all inline-flex items-center gap-2"
+                  className="px-6 py-3 bg-white border border-black/15 hover:border-primary text-textDark hover:text-primary font-semibold rounded transition-all shadow-xs inline-flex items-center gap-2"
                 >
                   <span>Page dédiée & gouvernance</span>
                   <ArrowRight size={16} />
@@ -381,7 +381,7 @@ export default function HomePage() {
           <div className="text-center mt-12">
             <Link
               href="/projets-actualites"
-              className="inline-flex items-center gap-2 px-8 py-3.5 border-2 border-primary text-primary font-bold rounded-full hover:bg-primary hover:text-white transition-colors"
+              className="inline-flex items-center gap-2 px-7 py-3 border border-primary text-primary font-bold rounded hover:bg-primary hover:text-white transition-colors shadow-xs"
             >
               <span>Voir tous nos projets (en cours, achevés, en conception)</span>
               <ArrowRight size={16} />
@@ -436,7 +436,7 @@ export default function HomePage() {
                 <button
                   type="button"
                   onClick={() => setShowAllDomains(!showAllDomains)}
-                  className="px-6 py-2.5 rounded-full bg-background border border-black/10 hover:border-primary text-sm font-semibold text-textDark hover:text-primary transition-colors inline-flex items-center gap-2"
+                  className="px-6 py-2.5 rounded bg-background border border-black/15 hover:border-primary text-sm font-semibold text-textDark hover:text-primary transition-colors inline-flex items-center gap-2 shadow-xs"
                 >
                   <span>{showAllDomains ? 'Afficher moins de domaines' : `Afficher les ${domains.length} domaines`}</span>
                   {showAllDomains ? <ChevronUp size={15} /> : <ChevronDown size={15} />}
@@ -508,7 +508,7 @@ export default function HomePage() {
               <div className="mt-8">
                 <Link
                   href="/cartographie"
-                  className="inline-flex items-center gap-2 px-7 py-3.5 bg-secondary hover:bg-secondaryHover text-textDark font-bold rounded-full transition-all shadow-lg"
+                  className="inline-flex items-center gap-2 px-6 py-3 bg-secondary hover:bg-secondaryHover text-textDark font-bold rounded transition-all shadow-xs"
                 >
                   <span>Ouvrir la cartographie plein écran</span>
                   <ArrowRight size={16} />
@@ -623,7 +623,7 @@ export default function HomePage() {
               </div>
               <Link
                 href="/impact"
-                className="px-6 py-3 bg-white text-primary font-bold rounded-full hover:bg-accent transition-colors inline-flex items-center gap-2 self-start lg:self-center flex-shrink-0 text-sm"
+                className="px-6 py-2.5 bg-white text-primary font-bold rounded hover:bg-secondary hover:text-textDark transition-colors inline-flex items-center gap-2 self-start lg:self-center flex-shrink-0 text-sm shadow-xs"
               >
                 <span>Tableau de bord KPI</span>
                 <ArrowRight size={15} />
@@ -685,7 +685,7 @@ export default function HomePage() {
               </p>
               <Link
                 href="/contact?type=rse"
-                className="block w-full py-3.5 border-2 border-primary text-primary font-bold rounded-full hover:bg-primary hover:text-white transition-colors"
+                className="block w-full py-3 border border-primary text-primary font-bold rounded hover:bg-primary hover:text-white transition-colors shadow-xs"
               >
                 Proposer un appui RSE
               </Link>
@@ -693,7 +693,7 @@ export default function HomePage() {
 
             {/* Formule 2 (Mise en avant centrale) */}
             <div className="bg-white p-8 rounded-2xl shadow-xl border-2 border-secondary text-center md:-translate-y-4 relative flex flex-col">
-              <div className="absolute top-0 left-1/2 -translate-x-1/2 -translate-y-1/2 bg-secondary text-textDark px-4 py-1 rounded-full text-xs font-extrabold tracking-wider uppercase">
+              <div className="absolute top-0 left-1/2 -translate-x-1/2 -translate-y-1/2 bg-secondary text-textDark px-4 py-1 rounded-sm text-xs font-extrabold tracking-wider uppercase">
                 Prioritaire
               </div>
               <h3 className="text-2xl font-heading font-bold text-textDark mb-2">Partenaire Projet</h3>
@@ -703,7 +703,7 @@ export default function HomePage() {
               </p>
               <Link
                 href="/appels-a-partenariat"
-                className="block w-full py-3.5 bg-secondary hover:bg-secondaryHover text-textDark font-bold rounded-full transition-colors shadow-lg shadow-secondary/20"
+                className="block w-full py-3 bg-secondary hover:bg-secondaryHover text-textDark font-bold rounded transition-colors shadow-xs"
               >
                 Voir les projets à financer
               </Link>
@@ -718,7 +718,7 @@ export default function HomePage() {
               </p>
               <Link
                 href="/contact?type=benevole"
-                className="block w-full py-3.5 border-2 border-primary text-primary font-bold rounded-full hover:bg-primary hover:text-white transition-colors"
+                className="block w-full py-3 border border-primary text-primary font-bold rounded hover:bg-primary hover:text-white transition-colors shadow-xs"
               >
                 Devenir volontaire
               </Link>
@@ -853,14 +853,14 @@ export default function HomePage() {
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <Link
               href="/appels-a-partenariat"
-              className="px-9 py-4 bg-secondary hover:bg-secondaryHover text-textDark font-bold text-lg rounded-full transition-all shadow-xl hover:scale-105 inline-flex items-center justify-center gap-2"
+              className="px-8 py-3.5 bg-secondary hover:bg-secondaryHover text-textDark font-bold text-base rounded transition-all shadow-xs inline-flex items-center justify-center gap-2"
             >
               <span>Devenir partenaire</span>
               <ArrowRight size={18} />
             </Link>
             <Link
               href="/contact?type=partenariat"
-              className="px-9 py-4 bg-white/10 hover:bg-white/20 backdrop-blur border border-white/30 text-white font-bold text-lg rounded-full transition-all inline-flex items-center justify-center"
+              className="px-8 py-3.5 bg-white text-primary hover:bg-secondary hover:text-textDark font-bold text-base rounded transition-all shadow-xs inline-flex items-center justify-center"
             >
               <span>Nous contacter</span>
             </Link>

@@ -49,21 +49,21 @@ export default function AProposPage() {
           <div className="flex flex-wrap gap-4 mt-8">
             <a
               href="#mot-du-president"
-              className="px-7 py-3.5 bg-secondary hover:bg-secondaryHover text-textDark font-bold rounded-full transition-all shadow-lg inline-flex items-center gap-2 text-sm sm:text-base"
+              className="px-6 py-3 bg-secondary hover:bg-secondaryHover text-textDark font-bold rounded transition-all shadow-xs inline-flex items-center gap-2 text-sm sm:text-base"
             >
               <span>Mot du Président Fondateur</span>
               <ArrowRight size={16} />
             </a>
             <Link
               href="/capacites-institutionnelles"
-              className="px-7 py-3.5 bg-white/10 hover:bg-white/20 backdrop-blur border border-white/30 text-white font-semibold rounded-full transition-all inline-flex items-center gap-2 text-sm sm:text-base"
+              className="px-6 py-3 bg-white text-primary border border-white hover:bg-secondary hover:text-textDark hover:border-secondary font-bold rounded transition-all shadow-xs inline-flex items-center gap-2 text-sm sm:text-base"
             >
               <ShieldCheck size={16} />
               <span>Capacités Institutionnelles</span>
             </Link>
             <a
               href="#gouvernance"
-              className="px-7 py-3.5 bg-white/10 hover:bg-white/20 backdrop-blur border border-white/30 text-white font-semibold rounded-full transition-all inline-flex items-center gap-2 text-sm sm:text-base"
+              className="px-6 py-3 bg-white text-primary border border-white hover:bg-secondary hover:text-textDark hover:border-secondary font-bold rounded transition-all shadow-xs inline-flex items-center gap-2 text-sm sm:text-base"
             >
               <span>Instances & Organigramme</span>
             </a>
@@ -126,14 +126,14 @@ export default function AProposPage() {
               <div className="flex flex-wrap gap-4">
                 <Link
                   href="/a-propos/mot-du-president"
-                  className="px-7 py-3.5 bg-primary hover:bg-primaryDark text-white font-bold rounded-full transition-all shadow-md inline-flex items-center gap-2 text-sm sm:text-base"
+                  className="px-6 py-3 bg-primary hover:bg-primaryDark text-white font-bold rounded transition-all shadow-xs inline-flex items-center gap-2 text-sm sm:text-base"
                 >
                   <span>Lire l’intégralité du message</span>
                   <ArrowRight size={16} />
                 </Link>
                 <Link
                   href="/projets-actualites"
-                  className="px-7 py-3.5 bg-background border border-black/10 hover:border-primary text-textDark hover:text-primary font-semibold rounded-full transition-all inline-flex items-center gap-2 text-sm sm:text-base"
+                  className="px-6 py-3 bg-background border border-black/15 hover:border-primary text-textDark hover:text-primary font-semibold rounded transition-all inline-flex items-center gap-2 text-sm sm:text-base shadow-xs"
                 >
                   <span>Découvrir nos interventions</span>
                 </Link>
@@ -387,7 +387,7 @@ export default function AProposPage() {
               </div>
               <Link
                 href="/a-propos/mot-du-president"
-                className="px-5 py-2.5 rounded-full bg-white border border-black/10 hover:border-primary text-textDark hover:text-primary text-xs font-bold transition-all shrink-0 shadow-xs"
+                className="px-5 py-2.5 rounded bg-white border border-black/15 hover:border-primary text-textDark hover:text-primary text-xs font-bold transition-all shrink-0 shadow-xs"
               >
                 Lire le mot du Fondateur →
               </Link>
@@ -625,7 +625,7 @@ export default function AProposPage() {
 
               <Link
                 href="/cartographie"
-                className="px-7 py-3.5 bg-primary hover:bg-primaryDark text-white font-bold rounded-full transition-all shadow-md inline-flex items-center gap-2 text-sm"
+                className="px-6 py-3 bg-primary hover:bg-primaryDark text-white font-bold rounded transition-all shadow-xs inline-flex items-center gap-2 text-sm"
               >
                 <span>Explorer la cartographie interactive</span>
                 <ArrowRight size={15} />
@@ -727,7 +727,7 @@ export default function AProposPage() {
             </div>
             <Link
               href="/capacites-institutionnelles"
-              className="px-7 py-3.5 bg-secondary hover:bg-secondaryHover text-textDark font-bold rounded-full transition-all shrink-0 inline-flex items-center gap-2 text-sm sm:text-base shadow-lg"
+              className="px-6 py-3 bg-secondary hover:bg-secondaryHover text-textDark font-bold rounded transition-all shrink-0 inline-flex items-center gap-2 text-sm sm:text-base shadow-xs"
             >
               <span>Consulter nos capacités</span>
               <ArrowRight size={16} />

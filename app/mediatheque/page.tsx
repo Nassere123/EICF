@@ -142,10 +142,10 @@ export default function MediathequePage() {
           <div className="flex flex-wrap gap-4 mt-8">
             <button
               type="button"
-              className={`px-7 py-3.5 rounded-full font-bold text-sm sm:text-base transition-all inline-flex items-center gap-2 ${
+              className={`px-6 py-3 rounded font-bold text-sm sm:text-base transition-all inline-flex items-center gap-2 shadow-xs ${
                 activeTab === 'documents'
-                  ? 'bg-secondary text-textDark shadow-lg'
-                  : 'bg-white/10 hover:bg-white/20 border border-white/30 text-white'
+                  ? 'bg-secondary text-textDark'
+                  : 'bg-white text-primary border border-white hover:bg-secondary hover:text-textDark'
               }`}
               onClick={() => setActiveTab('documents')}
             >
@@ -155,10 +155,10 @@ export default function MediathequePage() {
 
             <button
               type="button"
-              className={`px-7 py-3.5 rounded-full font-bold text-sm sm:text-base transition-all inline-flex items-center gap-2 ${
+              className={`px-6 py-3 rounded font-bold text-sm sm:text-base transition-all inline-flex items-center gap-2 shadow-xs ${
                 activeTab === 'multimedia'
-                  ? 'bg-secondary text-textDark shadow-lg'
-                  : 'bg-white/10 hover:bg-white/20 border border-white/30 text-white'
+                  ? 'bg-secondary text-textDark'
+                  : 'bg-white text-primary border border-white hover:bg-secondary hover:text-textDark'
               }`}
               onClick={() => setActiveTab('multimedia')}
             >
@@ -169,7 +169,7 @@ export default function MediathequePage() {
             <a
               href="/CAHIER DE CHARGES_SITE WEB EICF.pdf"
               download="Pack_Fiduciaire_Institutionnel_EICF_2026.pdf"
-              className="px-7 py-3.5 bg-primary hover:bg-primaryDark border border-secondary/50 text-white font-bold rounded-full transition-all shadow-md inline-flex items-center gap-2 text-sm sm:text-base"
+              className="px-6 py-3 bg-primary hover:bg-primaryDark border border-secondary/50 text-white font-bold rounded transition-all shadow-xs inline-flex items-center gap-2 text-sm sm:text-base"
               title="Télécharger le dossier complet de préqualification institutionnelle (18 ans d’existence, statuts, audits et gouvernance)"
             >
               <FolderArchive size={17} className="text-secondary" />
@@ -607,7 +607,7 @@ export default function MediathequePage() {
           <div className="flex flex-wrap gap-4 shrink-0">
             <Link
               href="/capacites-institutionnelles"
-              className="px-6 py-3.5 bg-secondary hover:bg-secondaryHover text-textDark font-bold rounded-full transition-all text-sm shadow-md inline-flex items-center gap-2"
+              className="px-6 py-3 bg-secondary hover:bg-secondaryHover text-textDark font-bold rounded transition-all text-sm shadow-xs inline-flex items-center gap-2"
             >
               <ShieldCheck size={16} />
               <span>Nos Capacités Institutionnelles</span>
@@ -615,7 +615,7 @@ export default function MediathequePage() {
 
             <Link
               href="/contact?type=partenariat"
-              className="px-6 py-3.5 bg-white/10 hover:bg-white/20 border border-white/30 text-white font-semibold rounded-full transition-all text-sm inline-flex items-center gap-2"
+              className="px-6 py-3 bg-white text-primary hover:bg-secondary hover:text-textDark border border-white font-bold rounded transition-all text-sm shadow-xs inline-flex items-center gap-2"
             >
               <span>Contacter la Direction</span>
               <ArrowRight size={15} />

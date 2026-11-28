@@ -162,21 +162,21 @@ export default function CapacitesInstitutionnellesPage() {
           <div className="flex flex-wrap gap-4 mt-8">
             <a
               href="#les-7-piliers"
-              className="px-7 py-3.5 bg-secondary hover:bg-secondaryHover text-textDark font-bold rounded-full transition-all shadow-lg inline-flex items-center gap-2 text-sm sm:text-base"
+              className="px-6 py-3 bg-secondary hover:bg-secondaryHover text-textDark font-bold rounded transition-all shadow-xs inline-flex items-center gap-2 text-sm sm:text-base"
             >
               <span>Découvrir les 7 piliers institutionnels</span>
               <ArrowRight size={16} />
             </a>
             <Link
               href="/mediatheque"
-              className="px-7 py-3.5 bg-white/10 hover:bg-white/20 backdrop-blur border border-white/30 text-white font-semibold rounded-full transition-all inline-flex items-center gap-2 text-sm sm:text-base"
+              className="px-6 py-3 bg-white text-primary border border-white hover:bg-secondary hover:text-textDark hover:border-secondary font-bold rounded transition-all shadow-xs inline-flex items-center gap-2 text-sm sm:text-base"
             >
               <Download size={16} />
               <span>Consulter les manuels &amp; audits</span>
             </Link>
             <Link
               href="/contact?type=partenariat"
-              className="px-7 py-3.5 bg-white/10 hover:bg-white/20 backdrop-blur border border-white/30 text-white font-semibold rounded-full transition-all inline-flex items-center gap-2 text-sm sm:text-base"
+              className="px-6 py-3 bg-white text-primary border border-white hover:bg-secondary hover:text-textDark hover:border-secondary font-bold rounded transition-all shadow-xs inline-flex items-center gap-2 text-sm sm:text-base"
             >
               <PhoneCall size={16} />
               <span>Demander un audit préalable</span>
@@ -286,7 +286,7 @@ export default function CapacitesInstitutionnellesPage() {
               <button
                 type="button"
                 onClick={() => setActivePillar('all')}
-                className={`px-4 py-2.5 rounded-full text-xs sm:text-sm font-semibold transition-all border ${
+                className={`px-4 py-2 rounded text-xs sm:text-sm font-semibold transition-all border ${
                   activePillar === 'all'
                     ? 'bg-secondary text-textDark border-secondary font-bold shadow-xs'
                     : 'bg-[#FBF8F3] text-textDark/85 border-black/10 hover:bg-white hover:border-black/20'
@@ -299,13 +299,13 @@ export default function CapacitesInstitutionnellesPage() {
                   key={p.id}
                   type="button"
                   onClick={() => setActivePillar(p.id)}
-                  className={`px-4 py-2.5 rounded-full text-xs sm:text-sm font-semibold transition-all inline-flex items-center gap-2 border ${
+                  className={`px-4 py-2 rounded text-xs sm:text-sm font-semibold transition-all inline-flex items-center gap-2 border ${
                     activePillar === p.id
                       ? 'bg-secondary text-textDark border-secondary font-bold shadow-xs'
                       : 'bg-[#FBF8F3] text-textDark/85 border-black/10 hover:bg-white hover:border-black/20'
                   }`}
                 >
-                  <span className={`text-[11px] px-1.5 py-0.5 rounded-full ${activePillar === p.id ? 'bg-black/10 font-bold' : 'bg-black/5 opacity-75'}`}>{p.num}</span>
+                  <span className={`text-[11px] px-1.5 py-0.5 rounded-sm ${activePillar === p.id ? 'bg-black/10 font-bold' : 'bg-black/5 opacity-75'}`}>{p.num}</span>
                   <span>{p.title.split('&')[0]}</span>
                 </button>
               ))}
@@ -726,7 +726,7 @@ export default function CapacitesInstitutionnellesPage() {
           <div className="flex flex-wrap justify-center gap-4">
             <Link
               href="/contact?type=partenariat"
-              className="px-8 py-4 bg-secondary hover:bg-secondaryHover text-textDark font-bold rounded-full transition-all shadow-lg inline-flex items-center gap-2 text-base"
+              className="px-7 py-3.5 bg-secondary hover:bg-secondaryHover text-textDark font-bold rounded transition-all shadow-xs inline-flex items-center gap-2 text-base"
             >
               <span>Prendre attache avec la Direction Exécutive</span>
               <ArrowRight size={17} />
@@ -734,14 +734,14 @@ export default function CapacitesInstitutionnellesPage() {
 
             <Link
               href="/appels-a-partenariat"
-              className="px-8 py-4 bg-white/10 hover:bg-white/20 border border-white/30 text-white font-semibold rounded-full transition-all inline-flex items-center gap-2 text-base"
+              className="px-7 py-3.5 bg-white text-primary border border-white hover:bg-secondary hover:text-textDark hover:border-secondary font-bold rounded transition-all shadow-xs inline-flex items-center gap-2 text-base"
             >
               <span>Consulter les projets en recherche de financement</span>
             </Link>
 
             <Link
               href="/mediatheque"
-              className="px-8 py-4 bg-white/10 hover:bg-white/20 border border-white/30 text-white font-semibold rounded-full transition-all inline-flex items-center gap-2 text-base"
+              className="px-7 py-3.5 bg-white text-primary border border-white hover:bg-secondary hover:text-textDark hover:border-secondary font-bold rounded transition-all shadow-xs inline-flex items-center gap-2 text-base"
             >
               <Download size={17} />
               <span>Accéder au Centre Documentaire</span>
