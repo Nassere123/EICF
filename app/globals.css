@@ -52,23 +52,43 @@
   --sans: var(--font-body), system-ui, -apple-system, 'Segoe UI', Arial, sans-serif;
 }
 
-/* ---------- Base ---------- */
-html { scroll-behavior: smooth; scroll-padding-top: calc(var(--header-h) + 16px); }
-body {
-  margin: 0;
-  background: var(--paper);
-  color: var(--ink-2);
-  font-family: var(--sans);
-  font-size: 16px;
-  line-height: 1.65;
-  -webkit-font-smoothing: antialiased;
-  text-rendering: optimizeLegibility;
+/* ---------- Base (dans @layer base pour ne pas écraser les utilitaires Tailwind v4 : mx-auto, mt-*, mb-*, text-*, bg-*) ---------- */
+@layer base {
+  html { scroll-behavior: smooth; scroll-padding-top: calc(var(--header-h) + 16px); }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink-2);
+    font-family: var(--sans);
+    font-size: 16px;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  a { color: inherit; text-decoration: none; }
+  button { font: inherit; cursor: pointer; color: inherit; background: none; border: 0; }
+  img { max-width: 100%; }
+  ::selection { background: var(--gold-2); color: var(--ink); }
+  :focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; border-radius: 6px; }
+
+  h1, h2, h3, h4, .serif {
+    font-family: var(--display);
+    font-weight: 700;
+    letter-spacing: -0.018em;
+    line-height: 1.18;
+    margin: 0;
+    text-wrap: balance;
+  }
+  h1 em, h2 em, h3 em {
+    font-family: var(--accent-font);
+    font-style: italic;
+    font-weight: 700;
+    font-size: 1em;
+    letter-spacing: -0.015em;
+    color: var(--green-3);
+  }
+  p { margin: 0; }
 }
-a { color: inherit; text-decoration: none; }
-button { font: inherit; cursor: pointer; color: inherit; background: none; border: 0; }
-img { max-width: 100%; }
-::selection { background: var(--gold-2); color: var(--ink); }
-:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; border-radius: 6px; }
 
 /* Motif géométrique subtil Charity Organization teinté vert EICF */
 .hero-pattern {
@@ -76,29 +96,11 @@ img { max-width: 100%; }
   background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%2306352a' fill-opacity='0.05'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
 }
 
-h1, h2, h3, h4, .serif {
-  font-family: var(--display);
-  font-weight: 700;
-  letter-spacing: -0.018em;
-  line-height: 1.18;
-  margin: 0;
-  text-wrap: balance;
-}
-h1 em, h2 em, h3 em {
-  font-family: var(--accent-font);
-  font-style: italic;
-  font-weight: 700;
-  font-size: 1em;
-  letter-spacing: -0.015em;
-  color: var(--green-3);
-}
 .hero h1 em, .page-hero h1 em, .impact-band h2 em, .cta-band h2 em, .bg-green h2 em, .bg-green h1 em { color: var(--gold-2); }
-p { margin: 0; }
 
 .container { width: min(1240px, calc(100% - 48px)); margin-inline: auto; }
 .section { padding: 96px 0; position: relative; }
 .section-sm { padding: 64px 0; }
-.bg-white { background: var(--white); }
 .bg-paper { background: var(--paper); }
 .bg-paper2 { background: var(--paper-2); }
 .bg-green { background: var(--green); color: #fff; }
