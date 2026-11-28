@@ -409,27 +409,6 @@ export default function LeafletMapInner({ onAskAi }: LeafletMapProps) {
               )
             })}
           </MapContainer>
-
-          {/* LÉGENDE OPÉRATIONNELLE DE LA CARTE */}
-          <div className="p-3 bg-white/95 backdrop-blur border-t border-border flex flex-wrap items-center justify-between gap-4 text-xs">
-            <div className="flex flex-wrap items-center gap-4">
-              <span className="inline-flex items-center gap-1.5">
-                <span className="w-3 h-3 rounded-full bg-emerald-600 inline-block" />
-                <strong>Projet(s) en cours</strong>
-              </span>
-              <span className="inline-flex items-center gap-1.5">
-                <span className="w-3 h-3 rounded-full bg-primary inline-block" />
-                <strong>Projet(s) achevé(s) &amp; capitalisé(s)</strong>
-              </span>
-              <span className="inline-flex items-center gap-1.5">
-                <span className="w-3 h-3 rounded-full bg-amber-500 inline-block" />
-                <strong>En conception</strong>
-              </span>
-            </div>
-            <span className="text-muted text-[11px]">
-              {filteredRegions.length} région(s) affichée(s) · Cliquez sur un point pour voir les projets
-            </span>
-          </div>
         </div>
       </div>
     </div>

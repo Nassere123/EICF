@@ -233,36 +233,6 @@ export default function CartographiePage() {
               </table>
             </div>
           </div>
-
-          {/* BANNIÈRE VERS LES CAPACITÉS INSTITUTIONNELLES */}
-          <div className="bg-primary text-white rounded-3xl p-8 sm:p-10 flex flex-col md:flex-row items-center justify-between gap-6">
-            <div className="max-w-2xl">
-              <span className="text-secondary font-bold uppercase tracking-wider text-xs block mb-1">
-                Conformité &amp; Suivi-Évaluation (MEL)
-              </span>
-              <h3 className="font-serif text-2xl font-bold mb-2">
-                Un système de suivi géolocalisé KoboToolbox conforme aux audits
-              </h3>
-              <p className="text-white/80 text-xs sm:text-sm leading-relaxed">
-                Chaque village et chaque ouvrage communautaire font l’objet d’un relevé GPS rigoureux et d’un contrôle
-                qualité des données (DQA) accessible aux bailleurs et évaluateurs.
-              </p>
-            </div>
-            <div className="flex flex-wrap gap-3 shrink-0">
-              <Link
-                href="/capacites-institutionnelles#suivi-evaluation"
-                className="px-6 py-3 bg-secondary hover:bg-secondaryHover text-textDark font-bold rounded-full transition-all text-xs sm:text-sm shadow-md"
-              >
-                <span>Découvrir le dispositif MEL</span>
-              </Link>
-              <Link
-                href="/contact?type=partenariat"
-                className="px-6 py-3 bg-white/10 hover:bg-white/20 border border-white/30 text-white font-semibold rounded-full transition-all text-xs sm:text-sm"
-              >
-                <span>Proposer une intervention</span>
-              </Link>
-            </div>
-          </div>
         </div>
       </section>
     </>
