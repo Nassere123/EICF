@@ -86,10 +86,12 @@ export const metadata: Metadata = {
   },
   icons: {
     icon: [
-      { url: '/WhatsApp_Image_2026-11-02_at_14.26.35-removebg-preview.png', type: 'image/png' },
+      { url: '/logo.png', type: 'image/png' },
       { url: '/icon.svg', type: 'image/svg+xml' },
+      { url: '/favicon.ico', sizes: 'any' },
     ],
-    apple: '/WhatsApp_Image_2026-11-02_at_14.26.35-removebg-preview.png',
+    shortcut: '/favicon.ico',
+    apple: '/logo.png',
   },
   robots: {
     index: true,
