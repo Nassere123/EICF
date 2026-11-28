@@ -154,7 +154,7 @@ export default function LeafletMapInner({ onAskAi }: LeafletMapProps) {
               <button
                 key={zone}
                 type="button"
-                className={`px-3 py-1 rounded-full text-xs font-semibold transition-all ${
+                className={`px-3 py-1 rounded text-xs font-semibold transition-all ${
                   selectedZone === zone
                     ? 'bg-secondary text-textDark border-secondary font-bold shadow-xs'
                     : 'bg-white text-textDark border border-border hover:bg-muted/10'
@@ -171,7 +171,7 @@ export default function LeafletMapInner({ onAskAi }: LeafletMapProps) {
             <span className="text-[11px] font-bold text-muted uppercase tracking-wider mr-1">Statut :</span>
             <button
               type="button"
-              className={`px-2.5 py-1 rounded-full text-xs font-semibold transition-all ${
+              className={`px-2.5 py-1 rounded text-xs font-semibold transition-all ${
                 selectedStatus === 'all'
                   ? 'bg-textDark text-white shadow-xs'
                   : 'bg-white text-muted border border-border hover:text-textDark'
@@ -182,7 +182,7 @@ export default function LeafletMapInner({ onAskAi }: LeafletMapProps) {
             </button>
             <button
               type="button"
-              className={`px-2.5 py-1 rounded-full text-xs font-semibold transition-all inline-flex items-center gap-1.5 ${
+              className={`px-2.5 py-1 rounded text-xs font-semibold transition-all inline-flex items-center gap-1.5 ${
                 selectedStatus === 'en-cours'
                   ? 'bg-emerald-700 text-white shadow-xs'
                   : 'bg-white text-emerald-800 border border-emerald-200 hover:bg-emerald-50'
@@ -194,7 +194,7 @@ export default function LeafletMapInner({ onAskAi }: LeafletMapProps) {
             </button>
             <button
               type="button"
-              className={`px-2.5 py-1 rounded-full text-xs font-semibold transition-all inline-flex items-center gap-1.5 ${
+              className={`px-2.5 py-1 rounded text-xs font-semibold transition-all inline-flex items-center gap-1.5 ${
                 selectedStatus === 'acheve'
                   ? 'bg-primary text-white shadow-xs'
                   : 'bg-white text-primary border border-primary/30 hover:bg-primary/5'
@@ -206,7 +206,7 @@ export default function LeafletMapInner({ onAskAi }: LeafletMapProps) {
             </button>
             <button
               type="button"
-              className={`px-2.5 py-1 rounded-full text-xs font-semibold transition-all inline-flex items-center gap-1.5 ${
+              className={`px-2.5 py-1 rounded text-xs font-semibold transition-all inline-flex items-center gap-1.5 ${
                 selectedStatus === 'conception'
                   ? 'bg-amber-600 text-white shadow-xs'
                   : 'bg-white text-amber-700 border border-amber-300 hover:bg-amber-50'

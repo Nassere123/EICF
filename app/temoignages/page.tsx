@@ -122,7 +122,7 @@ export default function TemoignagesPage() {
                   placeholder="Rechercher par prénom, localité ou projet..."
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
-                  className="w-full pl-11 pr-4 py-3 rounded-full border border-black/12 bg-[#FBF8F3] text-xs sm:text-sm text-textDark placeholder-muted/80 focus:outline-none focus:ring-2 focus:ring-secondary/40 focus:border-secondary focus:bg-white transition-all shadow-2xs"
+                  className="w-full pl-11 pr-4 py-3 rounded border border-black/12 bg-[#FBF8F3] text-xs sm:text-sm text-textDark placeholder-muted/80 focus:outline-none focus:ring-2 focus:ring-secondary/40 focus:border-secondary focus:bg-white transition-all shadow-2xs"
                 />
               </div>
             </div>
@@ -132,7 +132,7 @@ export default function TemoignagesPage() {
               <button
                 type="button"
                 onClick={() => setSelectedDomain('all')}
-                className={`group px-4 py-2.5 rounded-full text-xs sm:text-sm font-semibold transition-all inline-flex items-center gap-2 border ${
+                className={`group px-4 py-2.5 rounded text-xs sm:text-sm font-semibold transition-all inline-flex items-center gap-2 border ${
                   selectedDomain === 'all'
                     ? 'bg-secondary text-textDark border-secondary font-bold shadow-xs'
                     : 'bg-[#FBF8F3] text-textDark/85 hover:text-textDark hover:bg-white border-black/10 hover:border-black/20'
@@ -140,7 +140,7 @@ export default function TemoignagesPage() {
               >
                 <span>Tous les domaines</span>
                 <span
-                  className={`text-[11px] px-2 py-0.5 rounded-full transition-colors ${
+                  className={`text-[11px] px-2 py-0.5 rounded transition-colors ${
                     selectedDomain === 'all'
                       ? 'bg-black/12 text-textDark font-bold'
                       : 'bg-black/5 text-muted group-hover:text-textDark'
@@ -159,7 +159,7 @@ export default function TemoignagesPage() {
                     key={dom}
                     type="button"
                     onClick={() => setSelectedDomain(dom)}
-                    className={`group px-4 py-2.5 rounded-full text-xs sm:text-sm font-semibold transition-all inline-flex items-center gap-2 border ${
+                    className={`group px-4 py-2.5 rounded text-xs sm:text-sm font-semibold transition-all inline-flex items-center gap-2 border ${
                       isActive
                         ? 'bg-secondary text-textDark border-secondary font-bold shadow-xs'
                         : 'bg-[#FBF8F3] text-textDark/85 hover:text-textDark hover:bg-white border-black/10 hover:border-black/20'
@@ -167,7 +167,7 @@ export default function TemoignagesPage() {
                   >
                     <span>{dom}</span>
                     <span
-                      className={`text-[11px] px-2 py-0.5 rounded-full transition-colors ${
+                      className={`text-[11px] px-2 py-0.5 rounded transition-colors ${
                         isActive
                           ? 'bg-black/12 text-textDark font-bold'
                           : 'bg-black/5 text-muted group-hover:text-textDark'
@@ -194,7 +194,7 @@ export default function TemoignagesPage() {
                   setSelectedDomain('all')
                   setSearchQuery('')
                 }}
-                className="mt-4 px-6 py-2.5 rounded-full bg-secondary hover:bg-secondaryHover text-textDark text-xs font-bold transition-all shadow-sm"
+                className="mt-4 px-6 py-2.5 rounded bg-secondary hover:bg-secondaryHover text-textDark text-xs font-bold transition-all shadow-xs"
               >
                 Réinitialiser les filtres
               </button>
@@ -263,7 +263,7 @@ export default function TemoignagesPage() {
                           {p && (
                             <Link
                               href={`/projets-actualites/${p.slug}`}
-                              className="px-3 py-1 rounded-full bg-primary/10 hover:bg-primary text-primary hover:text-white font-bold text-xs transition-colors inline-flex items-center gap-1"
+                              className="px-3 py-1 rounded bg-primary/10 hover:bg-primary text-primary hover:text-white font-bold text-xs transition-colors inline-flex items-center gap-1 shadow-xs"
                             >
                               <span>Projet {p.name}</span>
                               <ArrowRight size={12} />
@@ -407,13 +407,13 @@ export default function TemoignagesPage() {
             <div className="flex flex-col sm:flex-row gap-3 shrink-0">
               <Link
                 href="/contact"
-                className="px-6 py-3 rounded-full bg-secondary hover:bg-secondaryDark text-textDark font-bold text-xs sm:text-sm transition-colors text-center"
+                className="px-6 py-3 rounded bg-secondary hover:bg-secondaryHover text-textDark font-bold text-xs sm:text-sm transition-colors text-center shadow-xs"
               >
                 Partager un témoignage
               </Link>
               <Link
                 href="/capacites-institutionnelles"
-                className="px-6 py-3 rounded-full bg-white/10 hover:bg-white/20 text-white font-bold text-xs sm:text-sm transition-colors text-center border border-white/20"
+                className="px-6 py-3 rounded bg-white text-primary hover:bg-secondary hover:text-textDark font-bold text-xs sm:text-sm transition-colors text-center border border-white shadow-xs"
               >
                 Consulter le MGP
               </Link>

@@ -378,7 +378,7 @@ export default async function DomaineDetailPage({
                 <div className="mt-6">
                   <Link
                     href="/contact?type=partenariat"
-                    className="w-full py-3.5 px-5 rounded-full bg-secondary hover:bg-secondaryHover text-textDark font-bold text-sm transition-all shadow-md inline-flex items-center justify-center gap-2"
+                    className="w-full py-3.5 px-5 rounded bg-secondary hover:bg-secondaryHover text-textDark font-bold text-sm transition-all shadow-xs inline-flex items-center justify-center gap-2"
                   >
                     <span>Co-financer une action</span>
                     <ArrowRight size={14} />
@@ -396,7 +396,7 @@ export default async function DomaineDetailPage({
                 </p>
                 <Link
                   href="/contact"
-                  className="w-full py-3 px-4 rounded-full bg-white/15 hover:bg-white/25 text-white font-bold text-xs sm:text-sm transition-colors inline-flex items-center justify-center"
+                  className="w-full py-3 px-4 rounded bg-white text-primary hover:bg-secondary hover:text-textDark font-bold text-xs sm:text-sm transition-colors inline-flex items-center justify-center shadow-xs"
                 >
                   Contacter le responsable de secteur
                 </Link>

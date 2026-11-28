@@ -417,7 +417,7 @@ export default async function ProjetDetailPage({
                 <div className="mt-6">
                   <Link
                     href="/contact?type=partenariat"
-                    className="w-full py-3.5 px-5 rounded-full bg-secondary hover:bg-secondaryHover text-textDark font-bold text-sm transition-all shadow-md inline-flex items-center justify-center gap-2"
+                    className="w-full py-3.5 px-5 rounded bg-secondary hover:bg-secondaryHover text-textDark font-bold text-sm transition-all shadow-xs inline-flex items-center justify-center gap-2"
                   >
                     <span>Rejoindre ou co-financer</span>
                     <ArrowRight size={15} />

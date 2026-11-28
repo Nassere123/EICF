@@ -169,7 +169,7 @@ export default function MediathequePage() {
             <a
               href="/CAHIER DE CHARGES_SITE WEB EICF.pdf"
               download="Pack_Fiduciaire_Institutionnel_EICF_2026.pdf"
-              className="px-6 py-3 bg-primary hover:bg-primaryDark border border-secondary/50 text-white font-bold rounded transition-all shadow-xs inline-flex items-center gap-2 text-sm sm:text-base"
+              className="px-6 py-3 bg-white text-primary hover:bg-secondary hover:text-textDark border border-white font-bold rounded transition-all shadow-xs inline-flex items-center gap-2 text-sm sm:text-base"
               title="Télécharger le dossier complet de préqualification institutionnelle (18 ans d’existence, statuts, audits et gouvernance)"
             >
               <FolderArchive size={17} className="text-secondary" />
@@ -326,7 +326,7 @@ export default function MediathequePage() {
                       key={cat.id}
                       type="button"
                       onClick={() => setSelectedCategory(cat.id)}
-                      className={`px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition-all inline-flex items-center gap-2 border ${
+                      className={`px-4 py-2 rounded text-xs sm:text-sm font-semibold transition-all inline-flex items-center gap-2 border ${
                         selectedCategory === cat.id
                           ? 'bg-secondary text-textDark border-secondary font-bold shadow-xs'
                           : 'bg-[#FBF8F3] text-textDark/85 border-black/10 hover:bg-white hover:border-black/20'
@@ -334,7 +334,7 @@ export default function MediathequePage() {
                     >
                       <span>{cat.label}</span>
                       <span
-                        className={`text-[11px] px-2 py-0.5 rounded-full ${
+                        className={`text-[11px] px-2 py-0.5 rounded ${
                           selectedCategory === cat.id ? 'bg-black/12 text-textDark font-bold' : 'bg-black/5 text-muted'
                         }`}
                       >
@@ -351,7 +351,7 @@ export default function MediathequePage() {
                 <button
                   type="button"
                   onClick={() => setSelectedAccess('all')}
-                  className={`px-3 py-1.5 rounded-full font-medium transition-all ${
+                  className={`px-3 py-1.5 rounded font-medium transition-all ${
                     selectedAccess === 'all'
                       ? 'bg-secondary text-textDark font-bold'
                       : 'bg-white text-muted hover:text-textDark border border-border'
@@ -362,7 +362,7 @@ export default function MediathequePage() {
                 <button
                   type="button"
                   onClick={() => setSelectedAccess('public')}
-                  className={`px-3 py-1.5 rounded-full font-medium transition-all inline-flex items-center gap-1.5 ${
+                  className={`px-3 py-1.5 rounded font-medium transition-all inline-flex items-center gap-1.5 ${
                     selectedAccess === 'public'
                       ? 'bg-primary text-white font-bold'
                       : 'bg-white text-muted hover:text-textDark border border-border'
@@ -374,7 +374,7 @@ export default function MediathequePage() {
                 <button
                   type="button"
                   onClick={() => setSelectedAccess('sur-demande')}
-                  className={`px-3 py-1.5 rounded-full font-medium transition-all inline-flex items-center gap-1.5 ${
+                  className={`px-3 py-1.5 rounded font-medium transition-all inline-flex items-center gap-1.5 ${
                     selectedAccess === 'sur-demande'
                       ? 'bg-amber-700 text-white font-bold'
                       : 'bg-white text-muted hover:text-textDark border border-border'
@@ -673,7 +673,7 @@ export default function MediathequePage() {
                     setRequestModalDoc(null)
                     setRequestForm({ name: '', organization: '', email: '', purpose: '', honeypot: '' })
                   }}
-                  className="px-6 py-2.5 rounded-full bg-primary text-white text-xs font-bold hover:bg-primaryDark transition-colors"
+                  className="px-6 py-2.5 rounded bg-primary text-white text-xs font-bold hover:bg-primaryDark transition-colors shadow-xs"
                 >
                   Fermer
                 </button>

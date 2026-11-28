@@ -50,14 +50,14 @@ export default function ProjetsIndexPage() {
           <div className="flex flex-wrap gap-4 mt-8">
             <Link
               href="/cartographie"
-              className="px-7 py-3.5 bg-white/10 hover:bg-white/20 backdrop-blur border border-white/30 text-white font-semibold rounded-full transition-all inline-flex items-center gap-2 text-sm sm:text-base"
+              className="px-7 py-3.5 bg-white text-primary border border-white hover:bg-secondary hover:text-textDark font-bold rounded transition-all shadow-xs inline-flex items-center gap-2 text-sm sm:text-base"
             >
               <MapPin size={16} />
               <span>Voir sur la carte interactive</span>
             </Link>
             <Link
               href="/impact"
-              className="px-7 py-3.5 bg-secondary hover:bg-secondaryHover text-textDark font-bold rounded-full transition-all shadow-lg inline-flex items-center gap-2 text-sm sm:text-base"
+              className="px-7 py-3.5 bg-secondary hover:bg-secondaryHover text-textDark font-bold rounded transition-all shadow-xs inline-flex items-center gap-2 text-sm sm:text-base"
             >
               <Sparkles size={16} />
               <span>Consulter le tableau d’impact</span>
@@ -192,7 +192,7 @@ export default function ProjetsIndexPage() {
 
                   <Link
                     href={`/projets-actualites/${p.slug}`}
-                    className="w-full py-3 px-5 rounded-full bg-primary/10 hover:bg-primary text-primary hover:text-white font-bold text-sm transition-colors inline-flex items-center justify-center gap-2"
+                    className="w-full py-3 px-5 rounded bg-primary/10 hover:bg-primary text-primary hover:text-white font-bold text-sm transition-colors inline-flex items-center justify-center gap-2 shadow-xs"
                   >
                     <span>Fiche projet complète</span>
                     <ArrowRight size={14} />
@@ -218,7 +218,7 @@ export default function ProjetsIndexPage() {
           </p>
           <Link
             href="/appels-a-partenariat"
-            className="px-8 py-4 bg-secondary hover:bg-secondaryHover text-textDark font-bold rounded-full transition-all shadow-lg inline-flex items-center gap-2"
+            className="px-8 py-4 bg-secondary hover:bg-secondaryHover text-textDark font-bold rounded transition-all shadow-xs inline-flex items-center gap-2"
           >
             <Handshake size={17} />
             <span>Voir les projets à financer</span>

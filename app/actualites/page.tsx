@@ -91,7 +91,7 @@ export default function ActualitesIndexPage() {
                   placeholder="Rechercher une actualité, une localité..."
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
-                  className="w-full pl-11 pr-4 py-3 rounded-full border border-black/12 bg-[#FBF8F3] text-xs sm:text-sm text-textDark placeholder-muted/80 focus:outline-none focus:ring-2 focus:ring-secondary/40 focus:border-secondary focus:bg-white transition-all shadow-2xs"
+                  className="w-full pl-11 pr-4 py-3 rounded border border-black/12 bg-[#FBF8F3] text-xs sm:text-sm text-textDark placeholder-muted/80 focus:outline-none focus:ring-2 focus:ring-secondary/40 focus:border-secondary focus:bg-white transition-all shadow-2xs"
                 />
               </div>
             </div>
@@ -100,7 +100,7 @@ export default function ActualitesIndexPage() {
             <div className="flex flex-wrap gap-2.5 pt-6">
               <button
                 type="button"
-                className={`group px-4 py-2.5 rounded-full text-xs sm:text-sm font-semibold transition-all inline-flex items-center gap-2 border ${
+                className={`group px-4 py-2.5 rounded text-xs sm:text-sm font-semibold transition-all inline-flex items-center gap-2 border ${
                   selectedCat === 'all'
                     ? 'bg-secondary text-textDark border-secondary font-bold shadow-xs'
                     : 'bg-[#FBF8F3] text-textDark/85 hover:text-textDark hover:bg-white border-black/10 hover:border-black/20'
@@ -109,7 +109,7 @@ export default function ActualitesIndexPage() {
               >
                 <span>Toutes les publications</span>
                 <span
-                  className={`text-[11px] px-2 py-0.5 rounded-full transition-colors ${
+                  className={`text-[11px] px-2 py-0.5 rounded transition-colors ${
                     selectedCat === 'all'
                       ? 'bg-black/12 text-textDark font-bold'
                       : 'bg-black/5 text-muted group-hover:text-textDark'
@@ -127,7 +127,7 @@ export default function ActualitesIndexPage() {
                   <button
                     key={cat}
                     type="button"
-                    className={`group px-4 py-2.5 rounded-full text-xs sm:text-sm font-semibold transition-all inline-flex items-center gap-2 border ${
+                    className={`group px-4 py-2.5 rounded text-xs sm:text-sm font-semibold transition-all inline-flex items-center gap-2 border ${
                       isActive
                         ? 'bg-secondary text-textDark border-secondary font-bold shadow-xs'
                         : 'bg-[#FBF8F3] text-textDark/85 hover:text-textDark hover:bg-white border-black/10 hover:border-black/20'
@@ -137,7 +137,7 @@ export default function ActualitesIndexPage() {
                     <span>{cat}</span>
                     {count > 0 && (
                       <span
-                        className={`text-[11px] px-2 py-0.5 rounded-full transition-colors ${
+                        className={`text-[11px] px-2 py-0.5 rounded transition-colors ${
                           isActive
                             ? 'bg-black/12 text-textDark font-bold'
                             : 'bg-black/5 text-muted group-hover:text-textDark'
@@ -165,7 +165,7 @@ export default function ActualitesIndexPage() {
                   setSelectedCat('all')
                   setSearchQuery('')
                 }}
-                className="mt-4 px-6 py-2.5 rounded-full bg-secondary hover:bg-secondaryHover text-textDark text-xs font-bold transition-all shadow-sm"
+                className="mt-4 px-6 py-2.5 rounded bg-secondary hover:bg-secondaryHover text-textDark text-xs font-bold transition-all shadow-xs"
               >
                 Réinitialiser les filtres
               </button>
@@ -310,11 +310,11 @@ export default function ActualitesIndexPage() {
                 type="email"
                 required
                 placeholder="Votre adresse email professionnelle"
-                className="px-4 py-3 rounded-full border border-border bg-white text-xs sm:text-sm text-textDark focus:outline-none focus:ring-2 focus:ring-primary/20 min-w-[280px]"
+                className="px-4 py-3 rounded border border-border bg-white text-xs sm:text-sm text-textDark focus:outline-none focus:ring-2 focus:ring-primary/20 min-w-[280px]"
               />
               <button
                 type="submit"
-                className="px-6 py-3 rounded-full bg-primary hover:bg-primaryDark text-white font-bold text-xs sm:text-sm transition-colors shrink-0"
+                className="px-6 py-3 rounded bg-primary hover:bg-primaryDark text-white font-bold text-xs sm:text-sm transition-colors shrink-0 shadow-xs"
               >
                 S’abonner
               </button>

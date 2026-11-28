@@ -43,7 +43,7 @@ export default function ImpactPage() {
           <div className="flex flex-wrap gap-4 mt-8">
             <Link
               href="/temoignages"
-              className="px-7 py-3.5 bg-secondary hover:bg-secondaryHover text-textDark font-bold rounded-full transition-all shadow-lg inline-flex items-center gap-2 text-sm sm:text-base"
+              className="px-7 py-3.5 bg-secondary hover:bg-secondaryHover text-textDark font-bold rounded transition-all shadow-xs inline-flex items-center gap-2 text-sm sm:text-base"
             >
               <Users size={16} />
               <span>Découvrir les histoires de changement</span>
@@ -51,7 +51,7 @@ export default function ImpactPage() {
             </Link>
             <Link
               href="/mediatheque"
-              className="px-7 py-3.5 bg-white/10 hover:bg-white/20 backdrop-blur border border-white/30 text-white font-semibold rounded-full transition-all inline-flex items-center gap-2 text-sm sm:text-base"
+              className="px-7 py-3.5 bg-white text-primary border border-white hover:bg-secondary hover:text-textDark font-bold rounded transition-all shadow-xs inline-flex items-center gap-2 text-sm sm:text-base"
             >
               <Download size={16} />
               <span>Rapports & bilans annuels</span>
