@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 80" fill="none">
+  <rect width="320" height="80" rx="8" fill="transparent"/>
+  <!-- European Flag -->
+  <rect x="15" y="12" width="84" height="56" rx="4" fill="#003399"/>
+  <g transform="translate(57, 40)" fill="#FFCC00">
+    <!-- 12 Stars arranged in a circle -->
+    <polygon points="0,-20 2.5,-13 9.5,-13 4,-9 6,-2 0,-6 -6,-2 -4,-9 -9.5,-13 -2.5,-13"/>
+    <polygon points="10,-17.3 11.5,-10.5 18.5,-11.5 13.5,-6.5 16.5,0 10,-3.5 4.5,0 6.5,-6.5 2.5,-11.5 9.5,-10.5" transform="rotate(30)"/>
+    <polygon points="17.3,-10 17.5,-3 24,-5 18.5,-1 20.5,5 15,2 10.5,6 13.5,0 10.5,-6 17,-4" transform="rotate(60)"/>
+    <polygon points="20,0 18.5,7 25,6 19,9.5 20,16 15,12 11,17 12,10 7,6 14,6" transform="rotate(90)"/>
+    <polygon points="0,20 2.5,13 9.5,13 4,9 6,2 0,6 -6,2 -4,9 -9.5,13 -2.5,13" transform="rotate(180)"/>
+    <polygon points="0,-20 2.5,-13 9.5,-13 4,-9 6,-2 0,-6 -6,-2 -4,-9 -9.5,-13 -2.5,-13" transform="rotate(210)"/>
+    <polygon points="0,-20 2.5,-13 9.5,-13 4,-9 6,-2 0,-6 -6,-2 -4,-9 -9.5,-13 -2.5,-13" transform="rotate(240)"/>
+    <polygon points="0,-20 2.5,-13 9.5,-13 4,-9 6,-2 0,-6 -6,-2 -4,-9 -9.5,-13 -2.5,-13" transform="rotate(270)"/>
+    <polygon points="0,-20 2.5,-13 9.5,-13 4,-9 6,-2 0,-6 -6,-2 -4,-9 -9.5,-13 -2.5,-13" transform="rotate(300)"/>
+    <polygon points="0,-20 2.5,-13 9.5,-13 4,-9 6,-2 0,-6 -6,-2 -4,-9 -9.5,-13 -2.5,-13" transform="rotate(330)"/>
+    <polygon points="0,-20 2.5,-13 9.5,-13 4,-9 6,-2 0,-6 -6,-2 -4,-9 -9.5,-13 -2.5,-13" transform="rotate(120)"/>
+    <polygon points="0,-20 2.5,-13 9.5,-13 4,-9 6,-2 0,-6 -6,-2 -4,-9 -9.5,-13 -2.5,-13" transform="rotate(150)"/>
+  </g>
+  <!-- Text -->
+  <text x="112" y="38" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-weight="800" font-size="18" fill="#003399">UNION EUROPÉENNE</text>
+  <text x="112" y="55" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-weight="600" font-size="11" fill="#556987">Délégation en Côte d'Ivoire</text>
+</svg>

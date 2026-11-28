@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 80" fill="none">
+  <rect width="320" height="80" rx="8" fill="transparent"/>
+  <!-- UNFPA Circle Emblem -->
+  <circle cx="45" cy="40" r="26" fill="#E35205"/>
+  <circle cx="45" cy="40" r="20" fill="#FFFFFF"/>
+  <circle cx="45" cy="40" r="14" fill="#009EDB"/>
+  <!-- Text -->
+  <text x="85" y="46" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-weight="900" font-size="32" fill="#E35205" letter-spacing="1">UNFPA</text>
+  <text x="87" y="60" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-weight="700" font-size="9" fill="#009EDB" letter-spacing="0.5">FONDS DES NATIONS UNIES POUR LA POPULATION</text>
+</svg>

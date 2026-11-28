@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 80" fill="none">
+  <rect width="320" height="80" rx="8" fill="transparent"/>
+  <!-- UNICEF Emblem (Mother & Child within olive branches) -->
+  <g transform="translate(15, 10)">
+    <circle cx="30" cy="30" r="28" fill="#1CABE2"/>
+    <circle cx="30" cy="22" r="5" fill="#FFFFFF"/>
+    <path d="M22 36c0-4.5 3.5-8 8-8s8 3.5 8 8c0 3-1.5 5.5-4 7l2 8h-12l2-8c-2.5-1.5-4-4-4-7z" fill="#FFFFFF"/>
+    <path d="M12 28c3-8 10-14 18-14s15 6 18 14" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+    <path d="M8 35c2 12 11 21 22 21s20-9 22-21" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+  </g>
+  <!-- UNICEF Wordmark -->
+  <text x="85" y="52" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-weight="900" font-size="38" fill="#1CABE2" letter-spacing="-1">unicef</text>
+  <circle cx="218" cy="28" r="3.5" fill="#1CABE2"/>
+  <text x="228" y="50" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-weight="700" font-size="14" fill="#002D62">pour chaque enfant</text>
+</svg>

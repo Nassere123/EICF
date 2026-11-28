@@ -1,11 +1,7 @@
 'use client'
 
-import { useState } from 'react'
 import Link from 'next/link'
 import {
-  ExternalLink,
-  MapPin,
-  Briefcase,
   ArrowRight,
   Handshake,
   ShieldCheck,
@@ -13,18 +9,17 @@ import {
 } from 'lucide-react'
 import {
   partners,
-  partnerCategories,
-  projects,
   images,
 } from '@/lib/data'
 
 export default function PartenairesPage() {
-  const [selectedCat, setSelectedCat] = useState<string>('all')
+  // Séparation en deux voies équilibrées pour le défilement automatique continu
+  const lane1Partners = partners.filter((p) => p.category === 'techniques-financiers')
+  const lane2Partners = partners.filter((p) => p.category !== 'techniques-financiers')
 
-  const displayedCategories =
-    selectedCat === 'all'
-      ? partnerCategories
-      : partnerCategories.filter((c) => c.id === selectedCat)
+  // Duplication pour un défilement infini sans coupure (looping continu)
+  const duplicatedLane1 = [...lane1Partners, ...lane1Partners, ...lane1Partners]
+  const duplicatedLane2 = [...lane2Partners, ...lane2Partners, ...lane2Partners]
 
   return (
     <>
@@ -38,7 +33,7 @@ export default function PartenairesPage() {
           </div>
 
           <span className="inline-block text-secondary font-bold tracking-wider uppercase text-xs sm:text-sm mb-3">
-            Écosystème & Alliances Stratégiques
+            Écosystème &amp; Alliances Stratégiques
           </span>
 
           <h1 className="display">
@@ -47,7 +42,7 @@ export default function PartenairesPage() {
           </h1>
 
           <p className="lead">
-            Notre action s’appuie sur 4 collèges d’alliances complémentaires :
+            Notre action s’appuie sur des alliances solides et complémentaires :
             bailleurs multilatéraux, ministères et collectivités, ONG
             opérationnelles et leaders communautaires.
           </p>
@@ -71,11 +66,11 @@ export default function PartenairesPage() {
         </div>
       </section>
 
-      {/* SECTION PRINCIPALE : PHOTOS DE TERRAIN & 4 COLLÈGES */}
+      {/* SECTION PRINCIPALE : PHOTOS DE TERRAIN & DÉFILEMENT AUTOMATIQUE DES LOGOS */}
       <section className="py-20 bg-background">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           {/* Cérémonies officielles et missions de terrain avec nos partenaires */}
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-16">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-20">
             <div
               data-reveal
               className="rounded-3xl overflow-hidden bg-white border border-black/5 shadow-md hover:shadow-xl transition-all group flex flex-col"
@@ -93,7 +88,7 @@ export default function PartenairesPage() {
               <div className="p-7 flex-1 flex flex-col justify-between">
                 <div>
                   <h3 className="text-xl sm:text-2xl font-heading font-bold text-textDark mb-2">
-                    Alliances ministérielles & programmes nationaux
+                    Alliances ministérielles &amp; programmes nationaux
                   </h3>
                   <p className="text-muted text-sm sm:text-base leading-relaxed">
                     Signature officielle d’accords-cadres et conventions opérationnelles avec les ministères techniques et les programmes sectoriels de Côte d’Ivoire.
@@ -118,7 +113,7 @@ export default function PartenairesPage() {
                 />
                 <div className="absolute top-4 left-4 bg-white/95 backdrop-blur text-primary px-3.5 py-1 rounded-full text-xs font-extrabold uppercase tracking-wider shadow-sm inline-flex items-center gap-1.5">
                   <span className="w-2 h-2 rounded-full bg-primary animate-pulse" />
-                  Suivi & Redevabilité
+                  Suivi &amp; Redevabilité
                 </div>
               </div>
               <div className="p-7 flex-1 flex flex-col justify-between">
@@ -138,147 +133,75 @@ export default function PartenairesPage() {
             </div>
           </div>
 
-          {/* Filtres par collège de partenaires (4 collèges du CDC §6) */}
-          <div className="flex justify-center mb-14">
-            <div className="chips">
-              <button
-                type="button"
-                className={`chip ${selectedCat === 'all' ? 'is-active' : ''}`}
-                onClick={() => setSelectedCat('all')}
-              >
-                <span>Tous les collèges ({partners.length})</span>
-              </button>
-
-              {partnerCategories.map((c) => (
-                <button
-                  key={c.id}
-                  type="button"
-                  className={`chip ${selectedCat === c.id ? 'is-active' : ''}`}
-                  onClick={() => setSelectedCat(c.id)}
-                >
-                  <span>{c.label}</span>
-                  <span className="count">
-                    {partners.filter((p) => p.category === c.id).length}
-                  </span>
-                </button>
-              ))}
-            </div>
+          {/* TITRE DE LA SECTION DÉFILEMENT */}
+          <div className="text-center max-w-3xl mx-auto mb-10">
+            <span className="text-secondary font-bold tracking-wider uppercase text-xs">
+              Alliances Stratégiques &amp; Bailleurs
+            </span>
+            <h2 className="text-2xl sm:text-3xl lg:text-4xl font-heading font-bold text-textDark mt-2 mb-3">
+              Ils soutiennent et financent l’action de l’ONG EICF
+            </h2>
+            <p className="text-muted text-sm sm:text-base leading-relaxed">
+              Bailleurs multilatéraux, coopérations internationales, ministères techniques et agences publiques engagés à nos côtés pour le développement des communautés.
+            </p>
           </div>
 
-          {/* Affichage structuré par collège */}
-          <div className="space-y-16">
-            {displayedCategories.map((cat) => {
-              const catPartners = partners.filter((p) => p.category === cat.id)
-
-              return (
-                <div key={cat.id}>
-                  <div className="mb-8 pb-4 border-b border-black/10 flex flex-col md:flex-row md:items-end justify-between gap-4">
-                    <div>
-                      <span className="text-secondary font-bold tracking-wider uppercase text-xs">
-                        Collège de partenariat
-                      </span>
-                      <h2 className="text-2xl sm:text-3xl font-heading font-bold text-textDark mt-1">
-                        {cat.label}
-                      </h2>
-                      <p className="text-muted text-sm sm:text-base mt-1 max-w-2xl">
-                        {cat.desc}
-                      </p>
-                    </div>
-                    <span className="text-xs font-bold text-primary bg-primary/10 px-3.5 py-1.5 rounded-full self-start md:self-end">
-                      {catPartners.length} institution{catPartners.length > 1 ? 's' : ''}
-                    </span>
-                  </div>
-
-                  <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
-                    {catPartners.map((pt) => {
-                      const linkedProjects = projects.filter((p) =>
-                        p.partners.includes(pt.slug)
-                      )
-
-                      return (
-                        <div
-                          key={pt.slug}
-                          data-reveal
-                          className="card partner-card bg-white rounded-2xl p-7 border border-black/5 shadow-sm hover:shadow-xl transition-all flex flex-col justify-between"
-                        >
-                          <div>
-                            <div className="flex items-center gap-4 mb-5">
-                              {pt.logo ? (
-                                <div className="w-16 h-16 rounded-2xl bg-white border border-black/10 p-2 flex items-center justify-center flex-shrink-0 shadow-xs">
-                                  <img
-                                    src={pt.logo}
-                                    alt={pt.name}
-                                    className="max-w-full max-h-full object-contain"
-                                  />
-                                </div>
-                              ) : (
-                                <div className="logo-mark flex-shrink-0">{pt.short}</div>
-                              )}
-                              <div className="min-w-0">
-                                <span className="text-[11px] font-bold uppercase tracking-wider text-secondary block">
-                                  {pt.type}
-                                </span>
-                                <h3 className="text-lg sm:text-xl font-heading font-bold text-textDark leading-snug mt-0.5">
-                                  {pt.name}
-                                </h3>
-                              </div>
-                            </div>
-
-                            <p className="text-muted text-sm leading-relaxed mb-6">
-                              {pt.description}
-                            </p>
-                          </div>
-
-                          <div className="pt-4 border-t border-black/5 space-y-3 text-xs sm:text-sm">
-                            <div className="flex items-start gap-2.5 text-text">
-                              <MapPin size={15} className="text-secondary flex-shrink-0 mt-0.5" />
-                              <span>
-                                Zone : <strong className="text-textDark">{pt.zone}</strong>
-                              </span>
-                            </div>
-
-                            {linkedProjects.length > 0 && (
-                              <div className="flex items-start gap-2.5 text-text">
-                                <Briefcase size={15} className="text-secondary flex-shrink-0 mt-0.5" />
-                                <div className="flex-1">
-                                  <span className="text-muted block mb-1.5">Projets associés :</span>
-                                  <div className="flex flex-wrap gap-1.5">
-                                    {linkedProjects.map((p) => (
-                                      <Link
-                                        key={p.slug}
-                                        href={`/projets-actualites/${p.slug}`}
-                                        className="px-2.5 py-1 rounded-full bg-primary/10 hover:bg-primary hover:text-white text-primary font-bold text-[11px] transition-colors inline-flex items-center gap-1"
-                                      >
-                                        <span>{p.name}</span>
-                                        <ArrowRight size={10} />
-                                      </Link>
-                                    ))}
-                                  </div>
-                                </div>
-                              </div>
-                            )}
-
-                            {pt.url !== '#' && (
-                              <div className="pt-2">
-                                <a
-                                  href={pt.url}
-                                  target="_blank"
-                                  rel="noopener noreferrer"
-                                  className="text-primary font-bold text-xs inline-flex items-center gap-1.5 hover:underline"
-                                >
-                                  <span>Visiter le site officiel</span>
-                                  <ExternalLink size={12} />
-                                </a>
-                              </div>
-                            )}
-                          </div>
+          {/* DÉFILEMENT AUTOMATIQUE DES LOGOS DE LA DROITE VERS LA GAUCHE (VOIE 1 : Bailleurs & Coopérations) */}
+          <div className="space-y-6">
+            <div className="marquee-container">
+              <div className="marquee-track">
+                {duplicatedLane1.map((pt, idx) => (
+                  <div
+                    key={`${pt.slug}-l1-${idx}`}
+                    className="partner-logo-item"
+                    title={`${pt.name} — ${pt.type}`}
+                  >
+                    {pt.logo ? (
+                      <img
+                        src={pt.logo}
+                        alt={pt.name}
+                        className="max-h-12 max-w-[150px] w-auto object-contain"
+                      />
+                    ) : (
+                      <div className="flex items-center gap-2.5">
+                        <div className="w-9 h-9 rounded-xl bg-secondary/15 text-primary font-bold text-xs flex items-center justify-center">
+                          {pt.short}
                         </div>
-                      )
-                    })}
+                        <span className="font-bold text-xs text-textDark whitespace-nowrap">{pt.name}</span>
+                      </div>
+                    )}
                   </div>
-                </div>
-              )
-            })}
+                ))}
+              </div>
+            </div>
+
+            {/* DÉFILEMENT AUTOMATIQUE DES LOGOS DE LA DROITE VERS LA GAUCHE (VOIE 2 : Ministères, Agences & Alliances) */}
+            <div className="marquee-container">
+              <div className="marquee-track-slow">
+                {duplicatedLane2.map((pt, idx) => (
+                  <div
+                    key={`${pt.slug}-l2-${idx}`}
+                    className="partner-logo-item"
+                    title={`${pt.name} — ${pt.type}`}
+                  >
+                    {pt.logo ? (
+                      <img
+                        src={pt.logo}
+                        alt={pt.name}
+                        className="max-h-12 max-w-[150px] w-auto object-contain"
+                      />
+                    ) : (
+                      <div className="flex items-center gap-2.5">
+                        <div className="w-9 h-9 rounded-xl bg-primary/10 text-primary font-bold text-xs flex items-center justify-center">
+                          {pt.short}
+                        </div>
+                        <span className="font-bold text-xs text-textDark whitespace-nowrap">{pt.name}</span>
+                      </div>
+                    )}
+                  </div>
+                ))}
+              </div>
+            </div>
           </div>
         </div>
       </section>
