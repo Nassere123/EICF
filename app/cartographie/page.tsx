@@ -1,19 +1,12 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import {
-  MapPin,
-  ArrowRight,
-  Sparkles,
   Droplets,
   GraduationCap,
   Users,
   ShieldCheck,
-  Building,
-  CheckCircle2,
-  ExternalLink,
 } from 'lucide-react'
 import { InteractiveMap } from '@/components/InteractiveMap'
-import { regions, projects, formatNumber, statusLabel, getPartner } from '@/lib/data'
 
 export const metadata: Metadata = {
   title: 'Cartographie des Interventions & Traçabilité Géographique',
@@ -135,104 +128,6 @@ export default function CartographiePage() {
 
           {/* CARTE INTERACTIVE LEAFLET OPENSTREETMAP */}
           <InteractiveMap showTitle={false} />
-
-          {/* TABLEAU RÉCAPITULATIF DES 11 RÉGIONS ET RÉALISATIONS PHYSIQUES */}
-          <div className="bg-white rounded-3xl p-6 sm:p-10 border border-border shadow-sm">
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6 pb-6 border-b border-border">
-              <div>
-                <span className="text-secondary font-bold uppercase tracking-wider text-xs block mb-1">
-                  Répertoire Territorial Consolidé
-                </span>
-                <h3 className="font-serif text-xl sm:text-2xl font-bold text-primary">
-                  Matrice Opérationnelle des 11 Régions d’Intervention
-                </h3>
-              </div>
-              <Link
-                href="/projets-actualites"
-                className="btn btn-outline btn-sm self-start sm:self-auto"
-              >
-                <span>Voir les 20+ projets détaillés</span>
-                <ArrowRight size={14} />
-              </Link>
-            </div>
-
-            <div className="overflow-x-auto">
-              <table className="w-full text-left text-xs sm:text-sm">
-                <thead>
-                  <tr className="border-b border-border text-muted uppercase text-[11px] tracking-wider">
-                    <th className="py-3 px-3">Région &amp; Chef-lieu</th>
-                    <th className="py-3 px-3">Zone</th>
-                    <th className="py-3 px-3">Projets exécutés</th>
-                    <th className="py-3 px-3">Bailleurs associés</th>
-                    <th className="py-3 px-3">Réalisations physiques certifiées</th>
-                    <th className="py-3 px-3 text-right">Bénéficiaires</th>
-                  </tr>
-                </thead>
-                <tbody className="divide-y divide-border/60">
-                  {regions.map((reg) => {
-                    const regProjects = projects.filter((p) => p.regions.includes(reg.id))
-                    const totalBen = regProjects.reduce((s, p) => s + p.beneficiaires, 0)
-                    const bailleurs = Array.from(
-                      new Set(
-                        regProjects.flatMap((p) =>
-                          p.partners.map((s) => getPartner(s)?.short ?? s)
-                        )
-                      )
-                    )
-
-                    return (
-                      <tr key={reg.id} className="hover:bg-background/80 transition-colors">
-                        <td className="py-3.5 px-3">
-                          <strong className="text-primary font-bold block">{reg.name}</strong>
-                          <span className="text-muted text-xs">Chef-lieu : {reg.chefLieu}</span>
-                        </td>
-                        <td className="py-3.5 px-3">
-                          <span className="px-2 py-0.5 rounded-full bg-primary/10 text-primary text-[11px] font-bold">
-                            {reg.zone}
-                          </span>
-                        </td>
-                        <td className="py-3.5 px-3">
-                          <div className="space-y-1">
-                            {regProjects.map((p) => (
-                              <Link
-                                key={p.slug}
-                                href={`/projets-actualites/${p.slug}`}
-                                className="block font-semibold text-textDark hover:text-secondary text-xs"
-                              >
-                                {p.name} <span className="text-[10px] text-muted">({statusLabel[p.status]})</span>
-                              </Link>
-                            ))}
-                          </div>
-                        </td>
-                        <td className="py-3.5 px-3">
-                          <div className="text-xs text-textDark/85">
-                            {bailleurs.length > 0 ? bailleurs.join(', ') : 'Partenaires nationaux'}
-                          </div>
-                        </td>
-                        <td className="py-3.5 px-3 text-xs text-muted max-w-xs">
-                          {reg.id === 'hambol' && '788 latrines familiales, 9 TPE accompagnées, 10 villages FDAL'}
-                          {reg.id === 'bounkani' && 'Infrastructures urbaines Bouna (14 000 hab.), 32 espaces sûrs SWEDD, 14 dialogues transhumance'}
-                          {reg.id === 'bagoue' && '85 groupes AVEC structurés, chantiers THIMO, 3 200 jeunes insérés'}
-                          {reg.id === 'agneby-tiassa' && 'Formation par apprentissage et insertion de 2 850 jeunes (PEJEDEC)'}
-                          {reg.id === 'san-pedro' && '120 classes passerelles créées, 2 665 enfants déscolarisés réintégrés'}
-                          {reg.id === 'folon' && '65 caisses villageoises AVEC actives, 1 950 personnes accompagnées'}
-                          {reg.id === 'tonkpi' && '18 comités de paix, dialogues intercommunautaires, 8 500 bénéficiaires'}
-                          {reg.id === 'gontougo' && '48 espaces sûrs SWEDD certifiés, maintien scolaire des adolescentes'}
-                          {reg.id === 'poro' && '24 comités de paix, coopératives féminines de karité'}
-                          {reg.id === 'tchologo' && 'Veille citoyenne et 22 dialogues « Non à l’extrémisme, Oui à la paix »'}
-                          {reg.id === 'gbeke' && '470 jeunes formés et insérés aux métiers de proximité'}
-                          {reg.id === 'abidjan' && 'Siège national et comités de résilience inondations urbaines'}
-                        </td>
-                        <td className="py-3.5 px-3 text-right font-serif font-bold text-secondary">
-                          {formatNumber(totalBen)}
-                        </td>
-                      </tr>
-                    )
-                  })}
-                </tbody>
-              </table>
-            </div>
-          </div>
         </div>
       </section>
     </>
