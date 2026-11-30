@@ -188,53 +188,53 @@ export default function CapacitesInstitutionnellesPage() {
       {/* BANDEAU DE GARANTIES FIDUCIAIRES (TRUST BAR) */}
       <section className="bg-white border-b border-border py-10">
         <div className="container">
-          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-6 text-center">
-            <div className="p-4 rounded-xl bg-background border border-border/60">
-              <span className="block font-serif text-3xl font-extrabold text-primary">18 ans</span>
-              <span className="text-xs uppercase font-semibold text-muted tracking-wider block mt-1">
+          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4 text-center">
+            <div className="flex flex-col items-center justify-center p-4 rounded-xl bg-background border border-border min-h-[124px]">
+              <span className="block font-serif text-xl xl:text-2xl font-extrabold text-primary leading-tight">18 ans</span>
+              <span className="text-[11px] uppercase font-bold text-primary/75 tracking-wider block mt-1.5">
                 Action continue
               </span>
-              <p className="text-xs text-textDark/80 mt-1">Depuis le 1er février 2008</p>
+              <p className="text-xs text-muted mt-1 leading-snug">Depuis le 1er février 2008</p>
             </div>
 
-            <div className="p-4 rounded-xl bg-background border border-border/60">
-              <span className="block font-serif text-3xl font-extrabold text-secondary">100 %</span>
-              <span className="text-xs uppercase font-semibold text-muted tracking-wider block mt-1">
+            <div className="flex flex-col items-center justify-center p-4 rounded-xl bg-background border border-border min-h-[124px]">
+              <span className="block font-serif text-xl xl:text-2xl font-extrabold text-secondary leading-tight">100 %</span>
+              <span className="text-[11px] uppercase font-bold text-primary/75 tracking-wider block mt-1.5">
                 Audits sans réserve
               </span>
-              <p className="text-xs text-textDark/80 mt-1">Comptes certifiés conformes</p>
+              <p className="text-xs text-muted mt-1 leading-snug">Comptes certifiés conformes</p>
             </div>
 
-            <div className="p-4 rounded-xl bg-background border border-border/60">
-              <span className="block font-serif text-3xl font-extrabold text-primary">8+</span>
-              <span className="text-xs uppercase font-semibold text-muted tracking-wider block mt-1">
+            <div className="flex flex-col items-center justify-center p-4 rounded-xl bg-background border border-border min-h-[124px]">
+              <span className="block font-serif text-xl xl:text-2xl font-extrabold text-primary leading-tight">8+</span>
+              <span className="text-[11px] uppercase font-bold text-primary/75 tracking-wider block mt-1.5">
                 Bailleurs majeurs
               </span>
-              <p className="text-xs text-textDark/80 mt-1">Banque mondiale, ONU, AFD, GIZ</p>
+              <p className="text-xs text-muted mt-1 leading-snug">Banque mondiale, ONU, AFD, GIZ</p>
             </div>
 
-            <div className="p-4 rounded-xl bg-background border border-border/60">
-              <span className="block font-serif text-2xl sm:text-3xl font-extrabold text-primary">SYSCOHADA</span>
-              <span className="text-xs uppercase font-semibold text-muted tracking-wider block mt-1">
+            <div className="flex flex-col items-center justify-center p-4 rounded-xl bg-background border border-border min-h-[124px]">
+              <span className="block font-serif text-base sm:text-lg xl:text-[19px] font-extrabold text-primary tracking-tight leading-tight">SYSCOHADA</span>
+              <span className="text-[11px] uppercase font-bold text-primary/75 tracking-wider block mt-1.5">
                 Comptabilité
               </span>
-              <p className="text-xs text-textDark/80 mt-1">Logiciel SAGE / Tompro</p>
+              <p className="text-xs text-muted mt-1 leading-snug">Logiciel SAGE / Tompro</p>
             </div>
 
-            <div className="p-4 rounded-xl bg-background border border-border/60">
-              <span className="block font-serif text-2xl sm:text-3xl font-extrabold text-secondary">Double</span>
-              <span className="text-xs uppercase font-semibold text-muted tracking-wider block mt-1">
+            <div className="flex flex-col items-center justify-center p-4 rounded-xl bg-background border border-border min-h-[124px]">
+              <span className="block font-serif text-xl xl:text-2xl font-extrabold text-secondary leading-tight">Double</span>
+              <span className="text-[11px] uppercase font-bold text-primary/75 tracking-wider block mt-1.5">
                 Signature
               </span>
-              <p className="text-xs text-textDark/80 mt-1">Séparation ordonnateur/payeur</p>
+              <p className="text-xs text-muted mt-1 leading-snug">Séparation ordonnateur/payeur</p>
             </div>
 
-            <div className="p-4 rounded-xl bg-background border border-border/60">
-              <span className="block font-serif text-3xl font-extrabold text-primary">11</span>
-              <span className="text-xs uppercase font-semibold text-muted tracking-wider block mt-1">
+            <div className="flex flex-col items-center justify-center p-4 rounded-xl bg-background border border-border min-h-[124px]">
+              <span className="block font-serif text-xl xl:text-2xl font-extrabold text-primary leading-tight">11</span>
+              <span className="text-[11px] uppercase font-bold text-primary/75 tracking-wider block mt-1.5">
                 Régions d’ancrage
               </span>
-              <p className="text-xs text-textDark/80 mt-1">Antennes &amp; relais de terrain</p>
+              <p className="text-xs text-muted mt-1 leading-snug">Antennes &amp; relais de terrain</p>
             </div>
           </div>
         </div>
@@ -242,7 +242,7 @@ export default function CapacitesInstitutionnellesPage() {
 
       {/* INTRODUCTION INSTITUTIONNELLE */}
       <section className="py-16 bg-background">
-        <div className="container max-w-5xl">
+        <div className="container max-w-5xl mx-auto">
           <div className="bg-white rounded-3xl p-8 sm:p-12 shadow-sm border border-border">
             <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-primary/10 text-primary font-bold text-xs uppercase tracking-wider mb-4">
               <Award size={15} />
@@ -269,7 +269,7 @@ export default function CapacitesInstitutionnellesPage() {
       {/* SECTION PRINCIPALE : LES 7 PILIERS INSTITUTIONNELS (Audit Page 5, Point B) */}
       <section id="les-7-piliers" className="py-20 bg-paper">
         <div className="container">
-          <div className="text-center max-w-3xl mx-auto mb-12">
+          <div className="text-center max-w-3xl mx-auto mb-8">
             <span className="text-secondary font-bold tracking-wider uppercase text-xs sm:text-sm">
               Architecture des Capacités
             </span>
@@ -280,16 +280,29 @@ export default function CapacitesInstitutionnellesPage() {
               Découvrez en détail l’organisation, les référentiels normatifs, les logiciels et les garanties
               opérationnelles déployés sur chaque composante de gestion.
             </p>
+          </div>
 
-            {/* FILTRES INTERACTIFS */}
-            <div className="flex flex-wrap justify-center gap-2.5 mt-8">
+          {/* BARRE DE FILTRAGE INTERACTIVE PAR PILIER */}
+          <div className="bg-white rounded-xl p-5 sm:p-6 border border-border shadow-xs max-w-5xl mx-auto mb-12">
+            <div className="flex flex-wrap items-center justify-between gap-2 pb-4 mb-4 border-b border-border/70">
+              <span className="text-xs font-bold uppercase tracking-wider text-primary">
+                Filtrer par pilier (cliquez sur un domaine pour l’afficher)
+              </span>
+              <span className="text-xs text-muted font-medium">
+                {activePillar === 'all'
+                  ? `Affichage de tous les ${institutionalCapacities.length} piliers`
+                  : '1 pilier sélectionné'}
+              </span>
+            </div>
+
+            <div className="flex flex-wrap gap-2.5">
               <button
                 type="button"
                 onClick={() => setActivePillar('all')}
-                className={`px-4 py-2 rounded text-xs sm:text-sm font-semibold transition-all border ${
+                className={`px-4 py-2.5 rounded text-xs sm:text-sm font-semibold transition-all border cursor-pointer ${
                   activePillar === 'all'
-                    ? 'bg-secondary text-textDark border-secondary font-bold shadow-xs'
-                    : 'bg-[#FBF8F3] text-textDark/85 border-black/10 hover:bg-white hover:border-black/20'
+                    ? 'bg-primary text-white border-primary font-bold shadow-xs'
+                    : 'bg-background text-textDark border-border hover:border-primary hover:bg-primary/5 hover:text-primary'
                 }`}
               >
                 Tous les 7 piliers
@@ -299,14 +312,22 @@ export default function CapacitesInstitutionnellesPage() {
                   key={p.id}
                   type="button"
                   onClick={() => setActivePillar(p.id)}
-                  className={`px-4 py-2 rounded text-xs sm:text-sm font-semibold transition-all inline-flex items-center gap-2 border ${
+                  className={`px-3.5 py-2.5 rounded text-xs sm:text-sm font-semibold transition-all inline-flex items-center gap-2 border cursor-pointer ${
                     activePillar === p.id
-                      ? 'bg-secondary text-textDark border-secondary font-bold shadow-xs'
-                      : 'bg-[#FBF8F3] text-textDark/85 border-black/10 hover:bg-white hover:border-black/20'
+                      ? 'bg-primary text-white border-primary font-bold shadow-xs'
+                      : 'bg-background text-textDark border-border hover:border-primary hover:bg-primary/5 hover:text-primary'
                   }`}
                 >
-                  <span className={`text-[11px] px-1.5 py-0.5 rounded-sm ${activePillar === p.id ? 'bg-black/10 font-bold' : 'bg-black/5 opacity-75'}`}>{p.num}</span>
-                  <span>{p.title.split('&')[0]}</span>
+                  <span
+                    className={`text-[11px] font-bold px-1.5 py-0.5 rounded-sm ${
+                      activePillar === p.id
+                        ? 'bg-secondary text-textDark'
+                        : 'bg-primary/10 text-primary'
+                    }`}
+                  >
+                    {p.num}
+                  </span>
+                  <span>{p.title.split('&')[0].trim()}</span>
                 </button>
               ))}
             </div>

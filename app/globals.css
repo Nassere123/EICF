@@ -13,11 +13,14 @@
   --color-primaryDark: #04231b;
   --color-secondary: #e2b23a;
   --color-secondaryHover: #c89a22;
+  --color-secondaryDark: #b5891b;
   --color-accent: #f8eed3;
   --color-background: #f5f2ea;
   --color-surface: #ffffff;
   --color-text: #1c2a24;
   --color-textDark: #0b1813;
+  --color-muted: #5b6862;
+  --color-border: #d9e0dc;
   --font-heading: var(--font-heading), Georgia, 'Times New Roman', serif;
   --font-body: var(--font-body), system-ui, -apple-system, 'Segoe UI', Arial, sans-serif;
 }
