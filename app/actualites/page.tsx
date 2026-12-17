@@ -10,6 +10,8 @@ import {
   Sparkles,
   BookOpen,
   Filter,
+  CheckCircle2,
+  AlertCircle,
 } from 'lucide-react'
 import {
   news,
@@ -22,6 +24,32 @@ import {
 export default function ActualitesIndexPage() {
   const [selectedCat, setSelectedCat] = useState<string>('all')
   const [searchQuery, setSearchQuery] = useState<string>('')
+  const [nlEmail, setNlEmail] = useState<string>('')
+  const [nlStatus, setNlStatus] = useState<'idle' | 'loading' | 'success' | 'error'>('idle')
+  const [nlError, setNlError] = useState<string>('')
+
+  const handleNewsletterSubmit = async (e: React.FormEvent) => {
+    e.preventDefault()
+    if (!nlEmail || nlStatus === 'loading') return
+    setNlStatus('loading')
+    setNlError('')
+    try {
+      const res = await fetch('/api/submit.php', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ action: 'newsletter', email: nlEmail, source: 'actualites' }),
+      })
+      const json = await res.json().catch(() => null)
+      if (!res.ok || !json?.ok) {
+        throw new Error(json?.error || 'Inscription impossible pour le moment.')
+      }
+      setNlStatus('success')
+      setNlEmail('')
+    } catch (err) {
+      setNlStatus('error')
+      setNlError(err instanceof Error ? err.message : 'Erreur réseau, veuillez réessayer.')
+    }
+  }
 
   // Filtrage combiné catégorie + recherche
   const filtered = news.filter((n) => {
@@ -299,26 +327,41 @@ export default function ActualitesIndexPage() {
               </p>
             </div>
 
-            <form
-              onSubmit={(e) => {
-                e.preventDefault()
-                alert('Merci de votre intérêt ! Votre inscription au bulletin d’information EICF a bien été enregistrée.')
-              }}
-              className="flex flex-col sm:flex-row gap-2.5 w-full md:w-auto"
-            >
-              <input
-                type="email"
-                required
-                placeholder="Votre adresse email professionnelle"
-                className="px-4 py-3 rounded border border-border bg-white text-xs sm:text-sm text-textDark focus:outline-none focus:ring-2 focus:ring-primary/20 min-w-[280px]"
-              />
-              <button
-                type="submit"
-                className="px-6 py-3 rounded bg-primary hover:bg-primaryDark text-white font-bold text-xs sm:text-sm transition-colors shrink-0 shadow-xs"
-              >
-                S’abonner
-              </button>
-            </form>
+            {nlStatus === 'success' ? (
+              <div className="inline-flex items-center gap-2.5 px-5 py-3 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-900 text-xs sm:text-sm font-semibold">
+                <CheckCircle2 size={18} className="text-emerald-700 shrink-0" />
+                <span>Inscription confirmée au bulletin d’information EICF !</span>
+              </div>
+            ) : (
+              <div className="w-full md:w-auto">
+                <form
+                  onSubmit={handleNewsletterSubmit}
+                  className="flex flex-col sm:flex-row gap-2.5 w-full md:w-auto"
+                >
+                  <input
+                    type="email"
+                    required
+                    value={nlEmail}
+                    onChange={(e) => setNlEmail(e.target.value)}
+                    placeholder="Votre adresse email professionnelle"
+                    className="px-4 py-3 rounded border border-border bg-white text-xs sm:text-sm text-textDark focus:outline-none focus:ring-2 focus:ring-primary/20 min-w-[280px]"
+                  />
+                  <button
+                    type="submit"
+                    disabled={nlStatus === 'loading'}
+                    className="px-6 py-3 rounded bg-primary hover:bg-primaryDark disabled:bg-primary/60 text-white font-bold text-xs sm:text-sm transition-colors shrink-0 shadow-xs"
+                  >
+                    {nlStatus === 'loading' ? 'Envoi...' : 'S’abonner'}
+                  </button>
+                </form>
+                {nlStatus === 'error' && (
+                  <p role="alert" className="text-xs text-rose-700 mt-2 flex items-center gap-1.5">
+                    <AlertCircle size={13} />
+                    <span>{nlError}</span>
+                  </p>
+                )}
+              </div>
+            )}
           </div>
         </div>
       </section>

@@ -38,10 +38,12 @@ export function ContactForm({ initialType = 'contact' }: ContactFormProps) {
   const [activeTab, setActiveTab] = useState<string>(() => resolveTab(initialType))
   const [isSubmitting, setIsSubmitting] = useState(false)
   const [submitted, setSubmitted] = useState(false)
+  const [submitError, setSubmitError] = useState<string | null>(null)
   const [referenceCode, setReferenceCode] = useState('')
   const [submissionDate, setSubmissionDate] = useState('')
   const [fileError, setFileError] = useState<string | null>(null)
   const [selectedFile, setSelectedFile] = useState<{ name: string; size: string } | null>(null)
+  const [selectedRawFile, setSelectedRawFile] = useState<File | null>(null)
   
   const fileInputRef = useRef<HTMLInputElement>(null)
 
@@ -96,46 +98,82 @@ export function ContactForm({ initialType = 'contact' }: ContactFormProps) {
       name: file.name,
       size: sizeFormatted,
     })
+    setSelectedRawFile(file)
   }
 
   const handleRemoveFile = () => {
     setSelectedFile(null)
+    setSelectedRawFile(null)
     setFileError(null)
     if (fileInputRef.current) fileInputRef.current.value = ''
   }
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
 
     // Vérification anti-spam bot
     if (formData.honeypot) {
-      console.warn('Spam submission detected and blocked.')
       return
     }
 
     setIsSubmitting(true)
+    setSubmitError(null)
 
-    // Simulation d'envoi réseau sécurisé
-    setTimeout(() => {
-      const randomRef = 'REF-EICF-' + new Date().getFullYear() + '-' + Math.floor(1000 + Math.random() * 9000)
-      const nowFormatted = new Date().toLocaleDateString('fr-FR', {
-        day: '2-digit',
-        month: 'long',
-        year: 'numeric',
-        hour: '2-digit',
-        minute: '2-digit',
+    try {
+      const payload = new FormData()
+      payload.append('action', 'contact')
+      payload.append('tab', activeTab)
+      payload.append('nom', formData.nom)
+      payload.append('email', formData.email)
+      payload.append('telephone', formData.telephone)
+      payload.append('organisation', formData.organisation)
+      payload.append('typeOrg', formData.typeOrg)
+      payload.append('domaineCible', formData.domaineCible)
+      payload.append('sujet', formData.sujet)
+      payload.append('message', formData.message)
+      payload.append('_gotcha_trap', formData.honeypot)
+      if (selectedRawFile) {
+        payload.append('cv', selectedRawFile)
+      }
+
+      const res = await fetch('/api/submit.php', {
+        method: 'POST',
+        body: payload,
       })
 
-      setReferenceCode(randomRef)
-      setSubmissionDate(nowFormatted)
-      setIsSubmitting(false)
+      const json = await res.json().catch(() => null)
+      if (!res.ok || !json?.ok) {
+        throw new Error(json?.error || 'Impossible de transmettre le message pour le moment. Veuillez réessayer ou nous écrire à ongeicf@gmail.com.')
+      }
+
+      setReferenceCode(json.reference)
+      setSubmissionDate(
+        json.timestamp ||
+          new Date().toLocaleDateString('fr-FR', {
+            day: '2-digit',
+            month: 'long',
+            year: 'numeric',
+            hour: '2-digit',
+            minute: '2-digit',
+          })
+      )
       setSubmitted(true)
-    }, 700)
+    } catch (err) {
+      setSubmitError(
+        err instanceof Error
+          ? err.message
+          : 'Une erreur est survenue lors de l’envoi. Merci de réessayer.'
+      )
+    } finally {
+      setIsSubmitting(false)
+    }
   }
 
   const handleReset = () => {
     setSubmitted(false)
+    setSubmitError(null)
     setSelectedFile(null)
+    setSelectedRawFile(null)
     setFileError(null)
     setFormData({
       nom: '',
@@ -533,6 +571,16 @@ export function ContactForm({ initialType = 'contact' }: ContactFormProps) {
             </span>
           </label>
         </div>
+
+        {submitError && (
+          <div
+            role="alert"
+            className="p-3.5 rounded-xl bg-rose-50 border border-rose-200 text-rose-800 text-xs flex items-start gap-2"
+          >
+            <AlertCircle size={15} className="shrink-0 mt-0.5" />
+            <span>{submitError}</span>
+          </div>
+        )}
 
         <div className="flex flex-col sm:flex-row justify-between items-center gap-4 pt-4 border-t border-border/60">
           <span className="text-[11px] text-muted flex items-center gap-1.5">

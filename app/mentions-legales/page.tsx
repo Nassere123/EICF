@@ -198,9 +198,9 @@ export default function MentionsLegalesPage() {
               </p>
 
               <div className="p-4 rounded-2xl bg-background border border-border text-xs space-y-1">
-                <div><strong>Hébergeur :</strong> Vercel Inc.</div>
-                <div><strong>Adresse :</strong> 440 N Barranca Ave #4133, Covina, CA 91723, États-Unis</div>
-                <div><strong>Protocole de transmission :</strong> HTTPS avec chiffrement TLS 1.3</div>
+                <div><strong>Hébergeur :</strong> TPEcloud SARL</div>
+                <div><strong>Adresse :</strong> Face l’ENA, 1er Étage, Abidjan, République de Côte d’Ivoire</div>
+                <div><strong>Protocole de transmission :</strong> HTTPS avec chiffrement SSL/TLS</div>
                 <div><strong>Nom de domaine officiel :</strong> ongeicf.org (gestion et enregistrement sous supervision administrative)</div>
               </div>
             </div>

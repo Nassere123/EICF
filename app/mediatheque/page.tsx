@@ -56,6 +56,7 @@ export default function MediathequePage() {
   const [requestModalDoc, setRequestModalDoc] = useState<DocumentItem | null>(null)
   const [requestSubmitted, setRequestSubmitted] = useState(false)
   const [isSubmittingRequest, setIsSubmittingRequest] = useState(false)
+  const [requestError, setRequestError] = useState<string | null>(null)
   const [requestRefCode, setRequestRefCode] = useState('')
   const [requestForm, setRequestForm] = useState({
     name: '',
@@ -100,17 +101,41 @@ export default function MediathequePage() {
     document.body.removeChild(link)
   }
 
-  const handleRequestSubmit = (e: React.FormEvent) => {
+  const handleRequestSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
-    if (requestForm.honeypot) return
+    if (requestForm.honeypot || !requestModalDoc) return
 
     setIsSubmittingRequest(true)
-    setTimeout(() => {
-      const ref = 'DEM-DOC-' + new Date().getFullYear() + '-' + Math.floor(1000 + Math.random() * 9000)
-      setRequestRefCode(ref)
-      setIsSubmittingRequest(false)
+    setRequestError(null)
+
+    try {
+      const res = await fetch('/api/submit.php', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          action: 'document-request',
+          name: requestForm.name,
+          organization: requestForm.organization,
+          email: requestForm.email,
+          purpose: requestForm.purpose,
+          docCode: requestModalDoc.code,
+          docTitle: requestModalDoc.title,
+          honeypot: requestForm.honeypot,
+        }),
+      })
+      const json = await res.json().catch(() => null)
+      if (!res.ok || !json?.ok) {
+        throw new Error(json?.error || 'Impossible de transmettre la demande. Merci de réessayer.')
+      }
+      setRequestRefCode(json.reference)
       setRequestSubmitted(true)
-    }, 600)
+    } catch (err) {
+      setRequestError(
+        err instanceof Error ? err.message : 'Erreur lors de la transmission de la demande.'
+      )
+    } finally {
+      setIsSubmittingRequest(false)
+    }
   }
 
   return (
@@ -763,6 +788,13 @@ export default function MediathequePage() {
                       className="w-full px-3.5 py-2.5 rounded-xl border border-border text-xs sm:text-sm focus:border-primary focus:outline-none bg-background"
                     />
                   </div>
+
+                  {requestError && (
+                    <p role="alert" className="text-xs text-rose-700 bg-rose-50 border border-rose-200 rounded-xl p-3 flex items-center gap-2">
+                      <AlertCircle size={14} className="shrink-0" />
+                      <span>{requestError}</span>
+                    </p>
+                  )}
 
                   <p className="text-[10px] text-muted leading-relaxed">
                     Les informations recueillies sont strictement confidentielles et réservées au traitement de votre demande de communication documentaire.

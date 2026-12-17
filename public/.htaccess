@@ -32,6 +32,10 @@ ErrorDocument 404 /404.html
   <FilesMatch "\.(html|xml|txt|webmanifest)$">
     Header set Cache-Control "public, max-age=300, must-revalidate"
   </FilesMatch>
+
+  <FilesMatch "\.php$">
+    Header set Cache-Control "no-store, no-cache, must-revalidate, max-age=0"
+  </FilesMatch>
 </IfModule>
 
 <IfModule mod_deflate.c>

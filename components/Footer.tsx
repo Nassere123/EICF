@@ -8,23 +8,39 @@ import {
   Mail,
   MessageCircle,
   ArrowRight,
-  Globe,
   Check,
 } from 'lucide-react'
 import { org, domains } from '@/lib/data'
 
 export function Footer() {
   const [email, setEmail] = useState('')
+  const [submitting, setSubmitting] = useState(false)
   const [subscribed, setSubscribed] = useState(false)
+  const [nlError, setNlError] = useState<string | null>(null)
 
-  const handleSubscribe = (e: React.FormEvent) => {
+  const handleSubscribe = async (e: React.FormEvent) => {
     e.preventDefault()
-    if (!email) return
-    setSubscribed(true)
-    setTimeout(() => {
+    if (!email || submitting) return
+    setSubmitting(true)
+    setNlError(null)
+    try {
+      const res = await fetch('/api/submit.php', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ action: 'newsletter', email, source: 'footer' }),
+      })
+      const json = await res.json().catch(() => null)
+      if (!res.ok || !json?.ok) {
+        throw new Error(json?.error || 'Inscription impossible pour le moment.')
+      }
+      setSubscribed(true)
       setEmail('')
-      setSubscribed(false)
-    }, 4000)
+      setTimeout(() => setSubscribed(false), 5000)
+    } catch (err) {
+      setNlError(err instanceof Error ? err.message : 'Erreur réseau, veuillez réessayer.')
+    } finally {
+      setSubmitting(false)
+    }
   }
 
   return (
@@ -51,28 +67,24 @@ export function Footer() {
                 href={`https://wa.me/${org.whatsapp}?text=Bonjour%20EICF`}
                 target="_blank"
                 rel="noopener noreferrer"
-                title="WhatsApp EICF"
-                aria-label="WhatsApp"
+                title="WhatsApp officiel EICF"
+                aria-label="WhatsApp officiel EICF"
               >
                 <MessageCircle size={18} />
               </a>
               <a
-                href={org.socials.facebook}
-                target="_blank"
-                rel="noopener noreferrer"
-                title="Facebook"
-                aria-label="Facebook"
+                href={`mailto:${org.email}`}
+                title={`Écrire à ${org.email}`}
+                aria-label={`Envoyer un email à ${org.email}`}
               >
-                <Globe size={18} />
+                <Mail size={18} />
               </a>
               <a
-                href={org.socials.linkedin}
-                target="_blank"
-                rel="noopener noreferrer"
-                title="LinkedIn"
-                aria-label="LinkedIn"
+                href={`tel:${org.phone}`}
+                title={`Appeler ${org.phone}`}
+                aria-label={`Appeler le ${org.phone}`}
               >
-                <Globe size={18} />
+                <Phone size={18} />
               </a>
             </div>
           </div>
@@ -168,10 +180,15 @@ export function Footer() {
                   placeholder="votre.email@organisation.org"
                   required
                 />
-                <button type="submit" aria-label="S’inscrire à la newsletter">
+                <button type="submit" disabled={submitting} aria-label="S’inscrire à la newsletter">
                   <ArrowRight size={16} />
                 </button>
               </form>
+            )}
+            {nlError && (
+              <p role="alert" style={{ fontSize: '12px', color: '#b91c1c', marginTop: '8px' }}>
+                {nlError}
+              </p>
             )}
           </div>
         </div>
