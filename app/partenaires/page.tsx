@@ -3,6 +3,7 @@
 import Link from 'next/link'
 import {
   ArrowRight,
+  ArrowUpRight,
   Handshake,
   ShieldCheck,
   Award,
@@ -15,31 +16,33 @@ interface PartnerItem {
   name: string
   logo?: string
   text?: string
+  url?: string
 }
 
 export default function PartenairesPage() {
   // Niveau 1 : Partenaires techniques et financiers
   const level1Partners: PartnerItem[] = [
-    { name: 'USAID', logo: '/images/partenaires/usaid.svg' },
-    { name: 'The World Bank', logo: '/images/partenaires/banque-mondiale.svg' },
-    { name: 'PNUD', logo: '/images/partenaires/pnud.svg' },
-    { name: 'UNICEF', logo: '/images/partenaires/unicef.svg' },
-    { name: 'Union européenne', logo: '/images/partenaires/union-europeenne.svg' },
-    { name: 'AFD', logo: '/images/partenaires/afd.svg' },
-    { name: 'GIZ', logo: '/images/partenaires/giz.svg' },
-    { name: 'UNFPA', logo: '/images/partenaires/unfpa.svg' },
+    { name: 'USAID', logo: '/images/partenaires/usaid.png', url: 'https://www.usaid.gov' },
+    { name: 'The World Bank', logo: '/images/partenaires/banque-mondiale.png', url: 'https://www.banquemondiale.org' },
+    { name: 'PNUD', logo: '/images/partenaires/pnud.png', url: 'https://www.undp.org/fr/cote-divoire' },
+    { name: 'UNICEF', logo: '/images/partenaires/unicef.png', url: 'https://www.unicef.org/cotedivoire' },
+    { name: 'Union européenne', logo: '/images/partenaires/union-europeenne.png', url: 'https://www.eeas.europa.eu/delegations/c%C3%B4te-divoire_fr' },
+    { name: 'AFD', logo: '/images/partenaires/afd.png', url: 'https://www.afd.fr' },
+    { name: 'GIZ', logo: '/images/partenaires/giz.png', url: 'https://www.giz.de' },
+    { name: 'UNFPA', logo: '/images/partenaires/unfpa.png', url: 'https://cotedivoire.unfpa.org' },
   ]
 
   // Niveau 2 : Partenaires institutionnels
   const level2Partners: PartnerItem[] = [
-    { name: 'Collectivités territoriales', text: 'Collectivités territoriales' },
-    { name: 'Ministères & État', logo: '/images/partenaires/cote-d-ivoire.svg' },
-    { name: 'Agence Emploi Jeunes', logo: '/images/partenaires/aej.png' },
-    { name: 'Collectivités territoriales', text: 'Collectivités territoriales' },
-    { name: 'Ministères & État', logo: '/images/partenaires/cote-d-ivoire.svg' },
-    { name: 'BCP-Emploi', logo: '/images/partenaires/bcp-emploi.svg' },
-    { name: 'Conseils Régionaux', text: 'Conseils Régionaux (Hambol, Bounkani, Bagoué)' },
-    { name: 'Ministères & État', logo: '/images/partenaires/cote-d-ivoire.svg' },
+    { name: 'Primature de Côte d’Ivoire', logo: '/images/partenaires/primature.png', url: 'https://primature.ci' },
+    { name: 'Ministère de la Femme, de la Famille et de l’Enfant (MFFE)', logo: '/images/partenaires/mffe.png', url: 'https://famille.gouv.ci' },
+    { name: 'Ministère de la Cohésion Nationale, de la Solidarité et de la Lutte contre la Pauvreté (MCNSLP)', logo: '/images/partenaires/mcnslp.png', url: 'https://www.solidarite.gouv.ci' },
+    { name: 'Ministère de la Santé, de l’Hygiène Publique et de la Couverture Maladie Universelle (MSHPCMU)', logo: '/images/partenaires/mshpcmu.png', url: 'https://www.sante.gouv.ci' },
+    { name: 'Ministère de l’Éducation Nationale, de l’Alphabétisation et de l’Enseignement Technique (MENA)', logo: '/images/partenaires/mena.png', url: 'https://www.education.gouv.ci' },
+    { name: 'Ministère de l’Hydraulique, de l’Assainissement et de la Salubrité (MINHAS)', logo: '/images/partenaires/minhas.png', url: 'https://salubrite.gouv.ci' },
+    { name: 'Ministère de la Promotion de la Jeunesse, de l’Emploi des Jeunes et du Service Civique (MPJEJSC)', logo: '/images/partenaires/mpjejsc.png', url: 'https://jeunesse.gouv.ci' },
+    { name: 'PEJEDEC — Projet Emploi Jeune et Développement des Compétences', logo: '/images/partenaires/pejedec.png', url: 'https://pejedec.org' },
+    { name: 'BCP-Emploi', logo: '/images/partenaires/bcp-emploi.png', url: 'https://www.bcpemploici.org' },
   ]
 
   // Niveau 3 : Partenaires opérationnels et communautaires
@@ -180,7 +183,7 @@ export default function PartenairesPage() {
           </div>
 
           {/* LES 3 NIVEAUX D'ENGAGEMENT EN DÉFILEMENT CONTINU */}
-          <div className="space-y-8">
+          <div className="space-y-12">
             {/* NIVEAU 1 */}
             <div className="partner-level-row">
               <div className="partner-level-label">
@@ -193,15 +196,36 @@ export default function PartenairesPage() {
               </div>
               <div className="partner-marquee-mask">
                 <div className="marquee-track-1">
-                  {dupLevel1.map((item, idx) => (
-                    <div key={`n1-${idx}`} className="partner-card-item" title={item.name}>
-                      {item.logo ? (
-                        <img src={item.logo} alt={item.name} />
-                      ) : (
-                        <span className="partner-card-text">{item.text ?? item.name}</span>
-                      )}
-                    </div>
-                  ))}
+                  {dupLevel1.map((item, idx) =>
+                    item.url ? (
+                      <a
+                        key={`n1-${idx}`}
+                        href={item.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="partner-card-item partner-card-square partner-card-link"
+                        title={`${item.name} — Visiter le site officiel`}
+                        aria-label={`Visiter le site officiel de ${item.name}`}
+                      >
+                        {item.logo ? (
+                          <img src={item.logo} alt={item.name} />
+                        ) : (
+                          <span className="partner-card-text">{item.text ?? item.name}</span>
+                        )}
+                        <span className="partner-card-ext" aria-hidden="true">
+                          <ArrowUpRight size={14} />
+                        </span>
+                      </a>
+                    ) : (
+                      <div key={`n1-${idx}`} className="partner-card-item partner-card-square" title={item.name}>
+                        {item.logo ? (
+                          <img src={item.logo} alt={item.name} />
+                        ) : (
+                          <span className="partner-card-text">{item.text ?? item.name}</span>
+                        )}
+                      </div>
+                    )
+                  )}
                 </div>
               </div>
             </div>
@@ -218,15 +242,36 @@ export default function PartenairesPage() {
               </div>
               <div className="partner-marquee-mask">
                 <div className="marquee-track-2">
-                  {dupLevel2.map((item, idx) => (
-                    <div key={`n2-${idx}`} className="partner-card-item" title={item.name}>
-                      {item.logo ? (
-                        <img src={item.logo} alt={item.name} />
-                      ) : (
-                        <span className="partner-card-text">{item.text ?? item.name}</span>
-                      )}
-                    </div>
-                  ))}
+                  {dupLevel2.map((item, idx) =>
+                    item.url ? (
+                      <a
+                        key={`n2-${idx}`}
+                        href={item.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="partner-card-item partner-card-square partner-card-link"
+                        title={`${item.name} — Visiter le site officiel`}
+                        aria-label={`Visiter le site officiel de ${item.name}`}
+                      >
+                        {item.logo ? (
+                          <img src={item.logo} alt={item.name} />
+                        ) : (
+                          <span className="partner-card-text">{item.text ?? item.name}</span>
+                        )}
+                        <span className="partner-card-ext" aria-hidden="true">
+                          <ArrowUpRight size={14} />
+                        </span>
+                      </a>
+                    ) : (
+                      <div key={`n2-${idx}`} className="partner-card-item partner-card-square" title={item.name}>
+                        {item.logo ? (
+                          <img src={item.logo} alt={item.name} />
+                        ) : (
+                          <span className="partner-card-text">{item.text ?? item.name}</span>
+                        )}
+                      </div>
+                    )
+                  )}
                 </div>
               </div>
             </div>

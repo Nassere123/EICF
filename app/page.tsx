@@ -798,11 +798,13 @@ export default function HomePage() {
           </h2>
           <div className="flex flex-wrap justify-center items-center gap-8 sm:gap-12 mb-10">
             {featuredLogos.map((part) => (
-              <Link
+              <a
                 key={part.slug}
-                href="/partenaires"
-                title={part.name}
-                className="flex items-center gap-3 px-4 py-2.5 bg-white rounded-xl border border-black/5 shadow-sm grayscale hover:grayscale-0 transition-all duration-300"
+                href={part.url !== '#' ? part.url : '/partenaires'}
+                target={part.url !== '#' ? '_blank' : undefined}
+                rel={part.url !== '#' ? 'noopener noreferrer' : undefined}
+                title={`${part.name} — Visiter le site officiel`}
+                className="flex items-center gap-3 px-4 py-2.5 bg-white rounded-xl border border-black/5 shadow-sm grayscale hover:grayscale-0 hover:border-secondary transition-all duration-300"
               >
                 <img
                   src={part.logo}
@@ -810,7 +812,7 @@ export default function HomePage() {
                   className="h-9 w-auto max-w-[110px] object-contain"
                 />
                 <span className="text-xs font-bold text-textDark hidden sm:inline">{part.short}</span>
-              </Link>
+              </a>
             ))}
           </div>
           <div className="flex flex-wrap justify-center items-center gap-6">

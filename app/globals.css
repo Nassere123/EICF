@@ -1659,27 +1659,14 @@ a.btn,
 .partner-level-row {
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: 18px;
   align-items: stretch;
-}
-@media (min-width: 1024px) {
-  .partner-level-row {
-    flex-direction: row;
-    align-items: center;
-    gap: 28px;
-  }
 }
 .partner-level-label {
   display: flex;
   align-items: stretch;
   gap: 14px;
   width: 100%;
-}
-@media (min-width: 1024px) {
-  .partner-level-label {
-    width: 290px;
-    flex-shrink: 0;
-  }
 }
 .partner-level-bar {
   width: 5px;
@@ -1699,51 +1686,93 @@ a.btn,
   margin-bottom: 2px;
 }
 .partner-level-title {
-  font-size: 16px;
+  font-size: 19px;
   font-weight: 700;
   color: var(--text-dark, #1a221f);
   line-height: 1.25;
 }
 .partner-level-desc {
-  font-size: 12px;
+  font-size: 13px;
   color: var(--muted, #6b7280);
-  line-height: 1.4;
+  line-height: 1.45;
   margin-top: 3px;
 }
 .partner-marquee-mask {
   overflow: hidden;
   position: relative;
-  flex: 1;
+  width: 100%;
   min-width: 0;
-  mask-image: linear-gradient(90deg, transparent 0%, #000 6%, #000 94%, transparent 100%);
-  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 6%, #000 94%, transparent 100%);
-  padding: 6px 0;
+  mask-image: linear-gradient(90deg, transparent 0%, #000 5%, #000 95%, transparent 100%);
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 5%, #000 95%, transparent 100%);
+  padding: 8px 0;
 }
 .partner-card-item {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 12px;
-  height: 76px;
+  height: 78px;
   min-width: 200px;
-  padding: 10px 24px;
+  padding: 12px 24px;
   background: var(--white);
-  border: 1px solid rgba(6, 53, 42, 0.08);
-  border-radius: 16px;
-  box-shadow: 0 1px 3px rgba(6, 53, 42, 0.04);
+  border: 1px solid rgba(6, 53, 42, 0.09);
+  border-radius: 6px;
+  box-shadow: 0 2px 6px rgba(6, 53, 42, 0.04);
   transition: all 0.3s var(--ease);
   flex-shrink: 0;
 }
+.partner-card-item.partner-card-square {
+  width: 210px;
+  height: 210px;
+  min-width: 210px;
+  padding: 14px;
+  border-radius: 6px;
+}
+.partner-card-link {
+  position: relative;
+  cursor: pointer;
+  text-decoration: none;
+}
+.partner-card-ext {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  width: 24px;
+  height: 24px;
+  border-radius: 4px;
+  background: rgba(6, 53, 42, 0.06);
+  color: var(--green, #06352a);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transform: translate(-2px, 2px);
+  transition: opacity 0.25s var(--ease), transform 0.25s var(--ease), background 0.25s var(--ease), color 0.25s var(--ease);
+}
+.partner-card-link:hover .partner-card-ext,
+.partner-card-link:focus-visible .partner-card-ext {
+  opacity: 1;
+  transform: translate(0, 0);
+  background: var(--gold, #e2b23a);
+  color: var(--ink, #14211b);
+}
 .partner-card-item:hover {
   transform: translateY(-2px);
-  border-color: rgba(226, 178, 58, 0.6);
-  box-shadow: 0 6px 16px -6px rgba(6, 53, 42, 0.12);
+  border-color: rgba(226, 178, 58, 0.65);
+  box-shadow: 0 8px 18px -6px rgba(6, 53, 42, 0.12);
 }
 .partner-card-item img {
-  max-height: 42px;
-  max-width: 140px;
+  max-height: 54px;
+  max-width: 150px;
   width: auto;
   height: auto;
+  object-fit: contain;
+}
+.partner-card-item.partner-card-square img {
+  max-width: 182px;
+  max-height: 182px;
+  width: 100%;
+  height: 100%;
   object-fit: contain;
 }
 .partner-card-text {
@@ -1753,11 +1782,16 @@ a.btn,
   white-space: nowrap;
   text-align: center;
 }
+.partner-card-item.partner-card-square .partner-card-text {
+  white-space: normal;
+  line-height: 1.35;
+  font-size: 13px;
+}
 .marquee-track-1 {
   display: flex;
-  gap: 16px;
+  gap: 20px;
   width: max-content;
-  animation: marquee-scroll 30s linear infinite;
+  animation: marquee-scroll 34s linear infinite;
   will-change: transform;
 }
 .marquee-track-1:hover {
@@ -1765,9 +1799,9 @@ a.btn,
 }
 .marquee-track-2 {
   display: flex;
-  gap: 16px;
+  gap: 20px;
   width: max-content;
-  animation: marquee-scroll 36s linear infinite;
+  animation: marquee-scroll 42s linear infinite;
   will-change: transform;
 }
 .marquee-track-2:hover {
