@@ -37,9 +37,19 @@ export async function generateMetadata({
   return {
     title: `${project.name} — ${project.fullName}`,
     description: project.summary || project.objectifs[0],
+    alternates: {
+      canonical: `/projets-actualites/${project.slug}`,
+    },
     openGraph: {
+      url: `/projets-actualites/${project.slug}`,
       title: `${project.name} — ${project.fullName} | ONG EICF`,
       description: project.summary,
+      images: [project.image],
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title: `${project.name} — ${project.fullName} | ONG EICF`,
+      description: project.summary || project.objectifs[0],
       images: [project.image],
     },
   }
@@ -59,8 +69,36 @@ export default async function ProjetDetailPage({
   )
   const projectDocs = documents.filter((d) => d.project === project.slug)
 
+  const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || 'https://ongeicf.org').replace(/\/$/, '')
+  const projectJsonLd = {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'Project',
+        name: `${project.name} — ${project.fullName}`,
+        description: project.summary || project.objectifs[0],
+        image: `${siteUrl}${project.image}`,
+        url: `${siteUrl}/projets-actualites/${project.slug}`,
+        areaServed: project.zone,
+        parentOrganization: { '@id': `${siteUrl}/#organization` },
+      },
+      {
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: 'Accueil', item: siteUrl },
+          { '@type': 'ListItem', position: 2, name: 'Nos projets', item: `${siteUrl}/projets-actualites` },
+          { '@type': 'ListItem', position: 3, name: project.name, item: `${siteUrl}/projets-actualites/${project.slug}` },
+        ],
+      },
+    ],
+  }
+
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(projectJsonLd) }}
+      />
       {/* Hero Fiche Projet */}
       <section className="page-hero has-image">
         <div className="page-hero-img">

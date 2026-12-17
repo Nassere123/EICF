@@ -18,7 +18,11 @@ export const metadata: Metadata = {
   title: 'Mentions Légales & Informations Réglementaires',
   description:
     'Cadre juridique, enregistrement officiel, gouvernance statutaire et responsabilités éditoriales de l’ONG EICF conformément aux lois de la République de Côte d’Ivoire.',
+  alternates: {
+    canonical: '/mentions-legales',
+  },
   openGraph: {
+    url: '/mentions-legales',
     title: 'Mentions Légales | ONG EICF',
     description:
       'Organisation Non Gouvernementale ivoirienne créée le 1er février 2008 sous le régime de la loi n° 60-315 du 21 septembre 1960.',

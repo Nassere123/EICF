@@ -22,16 +22,16 @@ const fontBody = Inter({
   display: 'swap',
 })
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://ongeicf.org'
+const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || 'https://ongeicf.org').replace(/\/$/, '')
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: 'ONG EICF — Ensemble Imaginons et Construisons le Futur | Organisation Non Gouvernementale',
+    default: 'ONG EICF — Ensemble Imaginons et Construisons le Futur | Côte d’Ivoire',
     template: '%s | ONG EICF',
   },
   description:
-    'Organisation Non Gouvernementale ivoirienne créée le 1er février 2008. Reconnue pour son expertise fiduciaire et communautaire en Eau & Assainissement, Genre, Éducation, Insertion des Jeunes et Consolidation de la Paix. Partenaire de la Banque mondiale, UNICEF, UNFPA et PNUD.',
+    'Organisation Non Gouvernementale ivoirienne créée le 1er février 2008. Expertise fiduciaire et communautaire en Eau & Assainissement, Genre, Éducation, Insertion des Jeunes et Cohésion Sociale. Partenaire de la Banque mondiale, UNICEF, UNFPA, PNUD, GIZ, AFD et Union européenne.',
   keywords: [
     'ONG EICF',
     'ONG Côte d’Ivoire',
@@ -52,28 +52,29 @@ export const metadata: Metadata = {
   authors: [{ name: 'ONG EICF', url: siteUrl }],
   creator: 'ONG EICF',
   publisher: 'ONG EICF',
+  category: 'Non-Governmental Organization',
   formatDetection: {
     email: true,
     address: true,
     telephone: true,
   },
   alternates: {
-    canonical: siteUrl,
+    canonical: './',
   },
   openGraph: {
     type: 'website',
     locale: 'fr_CI',
-    url: siteUrl,
+    url: '/',
     siteName: 'ONG EICF — Ensemble Imaginons et Construisons le Futur',
     title: 'ONG EICF — 18 ans d’action continue au service des communautés en Côte d’Ivoire',
     description:
-      'Organisation Non Gouvernementale ivoirienne de développement communautaire, partenaire d’exécution certifié de la Banque mondiale, de l’UNICEF, de l’UNFPA et du PNUD.',
+      'Organisation Non Gouvernementale ivoirienne de développement communautaire, partenaire d’exécution certifié de la Banque mondiale, de l’UNICEF, de l’UNFPA, du PNUD, de l’AFD, de la GIZ et de l’Union européenne.',
     images: [
       {
         url: '/images/hero.jpg',
         width: 1200,
         height: 630,
-        alt: 'ONG EICF — Actions de développement communautaire sur le terrain',
+        alt: 'ONG EICF — Actions de développement communautaire sur le terrain en Côte d’Ivoire',
       },
     ],
   },
@@ -104,6 +105,13 @@ export const metadata: Metadata = {
       'max-snippet': -1,
     },
   },
+  ...(process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION
+    ? {
+        verification: {
+          google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION,
+        },
+      }
+    : {}),
 }
 
 export const viewport: Viewport = {
@@ -120,45 +128,70 @@ export default function RootLayout({
 }>) {
   const jsonLd = {
     '@context': 'https://schema.org',
-    '@type': 'NGO',
-    '@id': `${siteUrl}/#organization`,
-    name: 'ONG EICF - Ensemble Imaginons et Construisons le Futur',
-    alternateName: 'ONG EICF',
-    url: siteUrl,
-    logo: `${siteUrl}/WhatsApp_Image_2026-11-02_at_14.26.35-removebg-preview.png`,
-    image: `${siteUrl}/images/hero.jpg`,
-    foundingDate: '2008-02-01',
-    description:
-      'Organisation Non Gouvernementale ivoirienne créée le 1er février 2008. Interventions certifiées en Eau, Hygiène & Assainissement, Genre, Éducation, Emploi des Jeunes et Cohésion Sociale.',
-    address: {
-      '@type': 'PostalAddress',
-      streetAddress: 'Cocody Angré 8ème Tranche',
-      addressLocality: 'Abidjan',
-      addressRegion: 'District Autonome d’Abidjan',
-      addressCountry: 'CI',
-    },
-    contactPoint: {
-      '@type': 'ContactPoint',
-      telephone: '+225-27-22-53-46-40',
-      contactType: 'Siège administratif',
-      areaServed: 'CI',
-      availableLanguage: ['French'],
-    },
-    sameAs: [
-      'https://facebook.com',
-      'https://linkedin.com',
-    ],
-    areaServed: {
-      '@type': 'Country',
-      name: 'Côte d’Ivoire',
-    },
-    knowsAbout: [
-      'Développement Communautaire',
-      'Eau, Hygiène et Assainissement (ATPC)',
-      'Autonomisation des Femmes et Droits des Filles',
-      'Insertion Professionnelle et Emploi Jeune',
-      'Protection de l’Enfance et Éducation Passerelle',
-      'Consolidation de la Paix et Médiation Pastorale',
+    '@graph': [
+      {
+        '@type': 'NGO',
+        '@id': `${siteUrl}/#organization`,
+        name: 'ONG EICF — Ensemble Imaginons et Construisons le Futur',
+        alternateName: ['ONG EICF', 'EICF'],
+        url: siteUrl,
+        logo: {
+          '@type': 'ImageObject',
+          url: `${siteUrl}/logo.png`,
+        },
+        image: `${siteUrl}/images/hero.jpg`,
+        email: 'ongeicf@gmail.com',
+        telephone: '+225-27-22-53-46-40',
+        foundingDate: '2008-02-01',
+        foundingLocation: {
+          '@type': 'Place',
+          name: 'Abidjan, Côte d’Ivoire',
+        },
+        founder: {
+          '@type': 'Person',
+          name: 'BROU N’guessan Albert',
+          jobTitle: 'Président Fondateur',
+        },
+        description:
+          'Organisation Non Gouvernementale ivoirienne créée le 1er février 2008. Interventions certifiées en Eau, Hygiène & Assainissement, Genre, Éducation, Emploi des Jeunes et Cohésion Sociale.',
+        address: {
+          '@type': 'PostalAddress',
+          streetAddress: 'Cocody Angré 8ème Tranche',
+          addressLocality: 'Abidjan',
+          addressRegion: 'District Autonome d’Abidjan',
+          addressCountry: 'CI',
+        },
+        contactPoint: {
+          '@type': 'ContactPoint',
+          telephone: '+225-27-22-53-46-40',
+          email: 'ongeicf@gmail.com',
+          contactType: 'Siège administratif',
+          areaServed: 'CI',
+          availableLanguage: ['fr'],
+        },
+        areaServed: {
+          '@type': 'Country',
+          name: 'Côte d’Ivoire',
+        },
+        knowsAbout: [
+          'Développement Communautaire',
+          'Eau, Hygiène et Assainissement (ATPC)',
+          'Autonomisation des Femmes et Droits des Filles',
+          'Insertion Professionnelle et Emploi Jeune',
+          'Protection de l’Enfance et Éducation Passerelle',
+          'Consolidation de la Paix et Médiation Pastorale',
+        ],
+      },
+      {
+        '@type': 'WebSite',
+        '@id': `${siteUrl}/#website`,
+        url: siteUrl,
+        name: 'ONG EICF — Ensemble Imaginons et Construisons le Futur',
+        inLanguage: 'fr-CI',
+        publisher: {
+          '@id': `${siteUrl}/#organization`,
+        },
+      },
     ],
   }
 

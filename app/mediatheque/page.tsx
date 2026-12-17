@@ -83,12 +83,17 @@ export default function MediathequePage() {
   const aiInsight = search.trim().length > 3 ? answer(search) : null
 
   const handleDownload = (doc: DocumentItem) => {
+    if (!doc.fileUrl) {
+      setRequestModalDoc(doc)
+      setRequestSubmitted(false)
+      return
+    }
+
     setDownloadSuccess(doc.title)
     setTimeout(() => setDownloadSuccess(null), 4000)
 
-    // Déclenchement effectif du téléchargement du document PDF
     const link = document.createElement('a')
-    link.href = doc.fileUrl ?? '/CAHIER DE CHARGES_SITE WEB EICF.pdf'
+    link.href = doc.fileUrl
     link.download = `${doc.code}_${doc.slug}.pdf`
     document.body.appendChild(link)
     link.click()
@@ -166,15 +171,14 @@ export default function MediathequePage() {
               <span>Photothèque &amp; Missions Terrain</span>
             </button>
 
-            <a
-              href="/CAHIER DE CHARGES_SITE WEB EICF.pdf"
-              download="Pack_Fiduciaire_Institutionnel_EICF_2026.pdf"
+            <Link
+              href="/contact?type=partenariat"
               className="px-6 py-3 bg-white text-primary hover:bg-secondary hover:text-textDark border border-white font-bold rounded transition-all shadow-xs inline-flex items-center gap-2 text-sm sm:text-base"
-              title="Télécharger le dossier complet de préqualification institutionnelle (18 ans d’existence, statuts, audits et gouvernance)"
+              title="Demander le dossier complet de préqualification institutionnelle (18 ans d’existence, statuts, audits et gouvernance)"
             >
               <FolderArchive size={17} className="text-secondary" />
-              <span>Pack Fiduciaire Bailleurs (PDF)</span>
-            </a>
+              <span>Demander le Pack Fiduciaire</span>
+            </Link>
           </div>
         </div>
       </section>

@@ -2,7 +2,7 @@ import type { MetadataRoute } from 'next'
 import { projects, domains, news } from '@/lib/data'
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://ongeicf.org'
+  const baseUrl = (process.env.NEXT_PUBLIC_SITE_URL || 'https://ongeicf.org').replace(/\/$/, '')
 
   const staticRoutes = [
     '',

@@ -33,8 +33,18 @@ export async function generateMetadata({
   return {
     title: `${domain.title} — Expertise Technique`,
     description: domain.objective,
+    alternates: {
+      canonical: `/domaines-intervention/${domain.slug}`,
+    },
     openGraph: {
+      url: `/domaines-intervention/${domain.slug}`,
       title: `${domain.title} | Domaines d’Intervention ONG EICF`,
+      description: domain.objective,
+      images: [domain.image],
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title: `${domain.title} | ONG EICF`,
       description: domain.objective,
       images: [domain.image],
     },
@@ -62,8 +72,36 @@ export default async function DomaineDetailPage({
     domProjects.some((p) => p.slug === ph.project)
   )
 
+  const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || 'https://ongeicf.org').replace(/\/$/, '')
+  const domainJsonLd = {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'Service',
+        name: domain.title,
+        description: domain.objective,
+        image: `${siteUrl}${domain.image}`,
+        url: `${siteUrl}/domaines-intervention/${domain.slug}`,
+        areaServed: 'Côte d’Ivoire',
+        provider: { '@id': `${siteUrl}/#organization` },
+      },
+      {
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: 'Accueil', item: siteUrl },
+          { '@type': 'ListItem', position: 2, name: 'Domaines d’intervention', item: `${siteUrl}/domaines-intervention` },
+          { '@type': 'ListItem', position: 3, name: domain.title, item: `${siteUrl}/domaines-intervention/${domain.slug}` },
+        ],
+      },
+    ],
+  }
+
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(domainJsonLd) }}
+      />
       {/* Hero Domaine */}
       <section className="page-hero has-image">
         <div className="page-hero-img">

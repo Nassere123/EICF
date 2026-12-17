@@ -30,7 +30,20 @@ export async function generateMetadata({
   return {
     title: article.title,
     description: article.excerpt,
+    alternates: {
+      canonical: `/actualites/${article.slug}`,
+    },
     openGraph: {
+      type: 'article',
+      url: `/actualites/${article.slug}`,
+      title: `${article.title} | ONG EICF`,
+      description: article.excerpt,
+      publishedTime: article.date,
+      section: article.category,
+      images: [article.image],
+    },
+    twitter: {
+      card: 'summary_large_image',
       title: `${article.title} | ONG EICF`,
       description: article.excerpt,
       images: [article.image],
@@ -53,8 +66,44 @@ export default async function ActualiteDetailPage({
 
   const others = news.filter((n) => n.slug !== article.slug).slice(0, 3)
 
+  const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || 'https://ongeicf.org').replace(/\/$/, '')
+  const articleJsonLd = {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'NewsArticle',
+        headline: article.title,
+        description: article.excerpt,
+        image: `${siteUrl}${article.image}`,
+        datePublished: article.date,
+        dateModified: article.date,
+        inLanguage: 'fr-CI',
+        articleSection: article.category,
+        author: { '@id': `${siteUrl}/#organization` },
+        publisher: {
+          '@type': 'Organization',
+          name: 'ONG EICF',
+          logo: { '@type': 'ImageObject', url: `${siteUrl}/logo.png` },
+        },
+        mainEntityOfPage: `${siteUrl}/actualites/${article.slug}`,
+      },
+      {
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: 'Accueil', item: siteUrl },
+          { '@type': 'ListItem', position: 2, name: 'Actualités', item: `${siteUrl}/actualites` },
+          { '@type': 'ListItem', position: 3, name: article.title, item: `${siteUrl}/actualites/${article.slug}` },
+        ],
+      },
+    ],
+  }
+
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(articleJsonLd) }}
+      />
       <section className="page-hero has-image">
         <div className="page-hero-img">
           <img src={article.image} alt={article.title} />

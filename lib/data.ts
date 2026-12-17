@@ -1821,7 +1821,6 @@ export const documents: DocumentItem[] = [
     pages: '24 pages',
     code: 'EICF-STAT-2008',
     summary: 'Acte constitutif fondateur certifié enregistré au Ministère de l’Intérieur et de la Sécurité (Création officielle le 1er février 2008).',
-    fileUrl: '/CAHIER DE CHARGES_SITE WEB EICF.pdf',
   },
   {
     slug: 'organigramme-institutionnel',
@@ -1834,7 +1833,6 @@ export const documents: DocumentItem[] = [
     pages: '4 pages',
     code: 'EICF-ORG-2024',
     summary: 'Structure organisationnelle validée par le CA : Assemblée Générale, Conseil d’Administration, Direction Exécutive, 5 départements opérationnels et organes indépendants de contrôle.',
-    fileUrl: '/CAHIER DE CHARGES_SITE WEB EICF.pdf',
   },
   {
     slug: 'plaquette-institutionnelle-2026',
@@ -1847,7 +1845,6 @@ export const documents: DocumentItem[] = [
     pages: '28 pages',
     code: 'EICF-PLAQUETTE-2026',
     summary: 'Dossier de présentation institutionnelle complet d’EICF : vision, 18 ans d’histoire, 11 domaines, références bailleurs et tableau de bord des résultats certifiés.',
-    fileUrl: '/CAHIER DE CHARGES_SITE WEB EICF.pdf',
   },
   {
     slug: 'code-ethique-deontologie',
@@ -1860,7 +1857,6 @@ export const documents: DocumentItem[] = [
     pages: '16 pages',
     code: 'EICF-CODE-ETH',
     summary: 'Règles éthiques, lutte anti-corruption, prévention des conflits d’intérêts et engagements déontologiques signés par 100 % du personnel et des consultants.',
-    fileUrl: '/CAHIER DE CHARGES_SITE WEB EICF.pdf',
   },
 
   // 2. Politiques Éthiques & Sauvegardes
@@ -1875,7 +1871,6 @@ export const documents: DocumentItem[] = [
     pages: '18 pages',
     code: 'EICF-POL-PSEA',
     summary: 'Politique de tolérance zéro absolue envers les abus et l’exploitation sexuels, conforme aux standards du Comité Permanent Interorganisations (IASC).',
-    fileUrl: '/CAHIER DE CHARGES_SITE WEB EICF.pdf',
   },
   {
     slug: 'politique-sauvegarde-enfant',
@@ -1888,7 +1883,6 @@ export const documents: DocumentItem[] = [
     pages: '22 pages',
     code: 'EICF-POL-ENFANT',
     summary: 'Dispositif de protection des mineurs contre toute forme de violence, maltraitance, travail des enfants ou exploitation dans les interventions communautaires.',
-    fileUrl: '/CAHIER DE CHARGES_SITE WEB EICF.pdf',
   },
   {
     slug: 'guide-mecanisme-plaintes-mgp',
@@ -1901,7 +1895,6 @@ export const documents: DocumentItem[] = [
     pages: '26 pages',
     code: 'EICF-MAN-MGP',
     summary: 'Procédures de recueil, d’enregistrement sécurisé, d’instruction confidentielle et de traitement des réclamations communautaires sous 15 jours ouvrés.',
-    fileUrl: '/CAHIER DE CHARGES_SITE WEB EICF.pdf',
   },
   {
     slug: 'politique-genre-inclusion',
@@ -1914,7 +1907,6 @@ export const documents: DocumentItem[] = [
     pages: '20 pages',
     code: 'EICF-POL-GENRE',
     summary: 'Directives pour la participation paritaire des femmes aux instances décisionnelles villageoises et l’intégration systématique des personnes handicapées.',
-    fileUrl: '/CAHIER DE CHARGES_SITE WEB EICF.pdf',
   },
 
   // 3. Procédures & Audits Fiduciaires
@@ -1929,7 +1921,6 @@ export const documents: DocumentItem[] = [
     pages: '96 pages',
     code: 'EICF-MPAFC-2024',
     summary: 'Référentiel complet de gestion fiduciaire : comptabilité SYSCOHADA, double signature bancaire conjointe, séparation ordonnateur/payeur et gestion des avances.',
-    fileUrl: '/CAHIER DE CHARGES_SITE WEB EICF.pdf',
   },
   {
     slug: 'manuel-passation-marches-mpm',
@@ -1942,7 +1933,6 @@ export const documents: DocumentItem[] = [
     pages: '72 pages',
     code: 'EICF-MPM-2024',
     summary: 'Règles d’acquisition conformes aux directives Banque mondiale et Code ivoirien : seuils de mise en concurrence, commission d’attribution collégiale et traçabilité.',
-    fileUrl: '/CAHIER DE CHARGES_SITE WEB EICF.pdf',
   },
   {
     slug: 'rapport-audit-financier-2024',
@@ -1955,7 +1945,6 @@ export const documents: DocumentItem[] = [
     pages: '38 pages',
     code: 'EICF-AUD-2024',
     summary: 'Certification générale des états financiers de l’ONG EICF par Commissaire aux comptes agréé indépendant, assortie d’une opinion sans réserve.',
-    fileUrl: '/CAHIER DE CHARGES_SITE WEB EICF.pdf',
   },
   {
     slug: 'synthese-audits-projets-bailleurs',
@@ -1968,7 +1957,6 @@ export const documents: DocumentItem[] = [
     pages: '30 pages',
     code: 'EICF-AUD-PROJ',
     summary: 'Rapports de vérification des dépenses et conformité fiduciaire délivrés par les cabinets d’audit indépendants pour le compte des bailleurs multilatéraux.',
-    fileUrl: '/CAHIER DE CHARGES_SITE WEB EICF.pdf',
   },
 
   // 4. Rapports d'Activités & Résultats
@@ -1983,7 +1971,6 @@ export const documents: DocumentItem[] = [
     pages: '64 pages',
     code: 'EICF-RAP-2025',
     summary: 'Bilan complet des réalisations, avancées des projets en cours (PASEA), résultats des espaces sûrs et comptes consolidés de l’exercice 2025.',
-    fileUrl: '/CAHIER DE CHARGES_SITE WEB EICF.pdf',
   },
   {
     slug: 'rapport-annuel-2024',
@@ -1996,7 +1983,6 @@ export const documents: DocumentItem[] = [
     pages: '58 pages',
     code: 'EICF-RAP-2024',
     summary: 'Clôture du projet SWEDD, déploiement des 788 latrines PASEA et bilans des interventions d’autonomisation économique des femmes.',
-    fileUrl: '/CAHIER DE CHARGES_SITE WEB EICF.pdf',
   },
   {
     slug: 'rapport-annuel-2023',
@@ -2009,7 +1995,6 @@ export const documents: DocumentItem[] = [
     pages: '52 pages',
     code: 'EICF-RAP-2023',
     summary: '15e anniversaire d’EICF : bilan rétrospectif des interventions dans le Nord et l’Est, lancement des chantiers d’assainissement et renforcement partenarial.',
-    fileUrl: '/CAHIER DE CHARGES_SITE WEB EICF.pdf',
   },
   {
     slug: 'rapport-consolide-impact-18ans',
@@ -2022,7 +2007,6 @@ export const documents: DocumentItem[] = [
     pages: '42 pages',
     code: 'EICF-IMP-2026',
     summary: 'Analyse statistique des 50 570 bénéficiaires directs uniques touchés en 18 ans à travers 11 régions et 20+ projets certifiés.',
-    fileUrl: '/CAHIER DE CHARGES_SITE WEB EICF.pdf',
   },
   {
     slug: 'rapport-semestriel-pasea',
@@ -2037,7 +2021,6 @@ export const documents: DocumentItem[] = [
     project: 'pasea',
     domain: 'eau-hygiene-assainissement',
     summary: 'Avancement physique certifié à 93 % des 788 latrines familiales et accompagnement des 9 TPE d’assainissement à Fronan et Katiola.',
-    fileUrl: '/CAHIER DE CHARGES_SITE WEB EICF.pdf',
   },
 
   // 5. Capitalisation des Projets réels
@@ -2054,7 +2037,6 @@ export const documents: DocumentItem[] = [
     project: 'pasea',
     domain: 'eau-hygiene-assainissement',
     summary: 'Méthodologie de construction assistée de 788 latrines et modèle économique durable des Très Petites Entreprises locales d’assainissement.',
-    fileUrl: '/CAHIER DE CHARGES_SITE WEB EICF.pdf',
   },
   {
     slug: 'note-capitalisation-swedd',
@@ -2069,7 +2051,6 @@ export const documents: DocumentItem[] = [
     project: 'swedd',
     domain: 'autonomisation-femmes-jeunes',
     summary: 'Leçons apprises et bonnes pratiques sur les compétences de vie, la santé de la reproduction et l’éradication des mariages précoces.',
-    fileUrl: '/CAHIER DE CHARGES_SITE WEB EICF.pdf',
   },
   {
     slug: 'note-capitalisation-pejedec',
@@ -2084,7 +2065,6 @@ export const documents: DocumentItem[] = [
     project: 'pejedec-bagoue',
     domain: 'entrepreneuriat-insertion',
     summary: 'Facteurs de réussite de l’épargne communautaire (AVEC) et transition vers l’emploi autonome dans la Bagoué et l’Agnéby-Tiassa.',
-    fileUrl: '/CAHIER DE CHARGES_SITE WEB EICF.pdf',
   },
   {
     slug: 'note-capitalisation-clef',
@@ -2099,7 +2079,6 @@ export const documents: DocumentItem[] = [
     project: 'clef-san-pedro',
     domain: 'education-formation-alphabetisation',
     summary: 'Stratégie de réintégration dans le cursus primaire formel en partenariat avec l’UNICEF et la DRENA de San Pédro.',
-    fileUrl: '/CAHIER DE CHARGES_SITE WEB EICF.pdf',
   },
   {
     slug: 'note-capitalisation-pddivs',
@@ -2114,7 +2093,6 @@ export const documents: DocumentItem[] = [
     project: 'pddivs-bouna',
     domain: 'developpement-social-communautaire',
     summary: 'Aménagement d’infrastructures de base et mécanismes de concertation citoyenne dans les villes secondaires frontalières.',
-    fileUrl: '/CAHIER DE CHARGES_SITE WEB EICF.pdf',
   },
   {
     slug: 'etude-besoins-nord-est',
@@ -2128,7 +2106,6 @@ export const documents: DocumentItem[] = [
     code: 'EICF-ETU-NE',
     domain: 'developpement-social-communautaire',
     summary: 'Cartographie multisectorielle des vulnérabilités, accès aux services sociaux de base et dynamique agro-pastorale.',
-    fileUrl: '/CAHIER DE CHARGES_SITE WEB EICF.pdf',
   },
 ]
 

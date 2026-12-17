@@ -18,7 +18,11 @@ export const metadata: Metadata = {
   title: 'Politique de Confidentialité & Protection des Données',
   description:
     'Règles de traitement, protection des données à caractère personnel (Loi ivoirienne n° 2013-450) et protocole éthique de sauvegarde de l’enfance (PSEA) de l’ONG EICF.',
+  alternates: {
+    canonical: '/politique-de-confidentialite',
+  },
   openGraph: {
+    url: '/politique-de-confidentialite',
     title: 'Politique de Confidentialité | ONG EICF',
     description:
       'Garanties de confidentialité, droits d’accès et conformité légale ARTCI au sein de l’ONG EICF.',
