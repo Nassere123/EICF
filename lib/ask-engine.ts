@@ -69,6 +69,30 @@ const zoneAliases: Record<string, string[]> = {
 export function answer(question: string): AskAnswer {
   const q = normalize(question)
 
+  // 0. Salutations
+  if (/^(bonjour|bonsoir|salut|hello|hi|coucou|bjr|bsr)\b/.test(q) && q.split(' ').length <= 4) {
+    return {
+      text: 'Bonjour ! Je suis ASK EICF, l’assistant virtuel de l’ONG EICF. Comment puis-je vous aider aujourd’hui ?',
+      bullets: [
+        'Découvrir nos projets (PASEA, SWEDD, PEJEDEC, CLEF, PNUD…)',
+        'Explorer nos 11 domaines d’intervention et nos régions',
+        'Consulter nos partenaires, capacités fiduciaires ou nous contacter',
+      ],
+      sources: [{ label: 'À propos d’EICF', href: '/a-propos' }, { label: 'Nos projets', href: '/projets-actualites' }],
+    }
+  }
+
+  // 0 bis. Président fondateur
+  if (has(q, 'president', 'fondateur', 'brou', 'dirigeant', 'createur')) {
+    return {
+      text: 'Le Président Fondateur de l’ONG EICF est M. BROU N’guessan Albert, engagé depuis la création de l’organisation le 1er février 2008.',
+      sources: [
+        { label: 'Mot du Président Fondateur', href: '/a-propos/mot-du-president' },
+        { label: 'À propos & Gouvernance', href: '/a-propos' },
+      ],
+    }
+  }
+
   // 1. Projet cité nommément
   const proj = projects.find((p) => q.includes(normalize(p.name)) || q.includes(p.slug.replace('-', ' ')))
   if (proj) {

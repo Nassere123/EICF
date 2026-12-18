@@ -37,16 +37,39 @@ export function AskEicf() {
     }
   }, [messages, isTyping, open])
 
-  const handleSend = (textToSend?: string) => {
+  const handleSend = async (textToSend?: string) => {
     const q = (textToSend ?? input).trim()
-    if (!q) return
+    if (!q || isTyping) return
 
     const userMsg: Message = { sender: 'user', text: q }
+    const historyToSend = messages.slice(-6).map((m) => ({
+      sender: m.sender,
+      text: m.text,
+    }))
     setMessages((prev) => [...prev, userMsg])
     if (!textToSend) setInput('')
     setIsTyping(true)
 
-    setTimeout(() => {
+    try {
+      const res = await fetch('/api/ask.php', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ question: q, history: historyToSend }),
+      })
+      const json = await res.json().catch(() => null)
+      if (res.ok && json?.ok && typeof json.text === 'string' && json.text.trim() !== '') {
+        const botMsg: Message = {
+          sender: 'bot',
+          text: json.text,
+          bullets: Array.isArray(json.bullets) ? json.bullets : undefined,
+          sources: Array.isArray(json.sources) ? json.sources : undefined,
+        }
+        setMessages((prev) => [...prev, botMsg])
+        return
+      }
+      throw new Error(json?.error || 'Fallback local')
+    } catch {
+      // Secours automatique sur la base documentaire locale si l’API est indisponible
       const res: AskAnswer = answer(q)
       const botMsg: Message = {
         sender: 'bot',
@@ -55,8 +78,9 @@ export function AskEicf() {
         sources: res.sources,
       }
       setMessages((prev) => [...prev, botMsg])
+    } finally {
       setIsTyping(false)
-    }, 450)
+    }
   }
 
   const handleReset = () => {
