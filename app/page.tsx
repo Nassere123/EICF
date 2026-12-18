@@ -4,6 +4,7 @@ import { useState } from 'react'
 import Link from 'next/link'
 import {
   ArrowRight,
+  ArrowUpRight,
   Sparkles,
   Users,
   GraduationCap,
@@ -63,7 +64,10 @@ export default function HomePage() {
     LifeBuoy: <LifeBuoy size={24} />,
   }
 
-  const featuredLogos = partners.filter((p) => p.logo)
+  const featuredLogos = partners.filter(
+    (p) => p.logo && p.logo.endsWith('.png') && p.slug !== 'aej'
+  )
+  const marqueeLogos = [...featuredLogos, ...featuredLogos]
 
   return (
     <>
@@ -790,31 +794,41 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Bandeau Partenaires (Trusted by Partners) */}
-      <section className="py-16 bg-background border-t border-black/5" id="partenaires">
+      {/* Bandeau Partenaires (Trusted by Partners) — Défilement continu en cadres carrés */}
+      <section className="py-20 bg-background border-t border-black/5 overflow-hidden" id="partenaires">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <h2 className="text-lg sm:text-xl font-heading font-bold text-muted mb-10">
+          <span className="text-secondary font-bold tracking-wider uppercase text-xs sm:text-sm">
+            Alliances &amp; Partenariats Officiels
+          </span>
+          <h2 className="text-2xl sm:text-3xl font-heading font-bold text-textDark mt-2 mb-10">
             Ils nous font confiance sur le terrain
           </h2>
-          <div className="flex flex-wrap justify-center items-center gap-8 sm:gap-12 mb-10">
-            {featuredLogos.map((part) => (
-              <a
-                key={part.slug}
-                href={part.url !== '#' ? part.url : '/partenaires'}
-                target={part.url !== '#' ? '_blank' : undefined}
-                rel={part.url !== '#' ? 'noopener noreferrer' : undefined}
-                title={`${part.name} — Visiter le site officiel`}
-                className="flex items-center gap-3 px-4 py-2.5 bg-white rounded-xl border border-black/5 shadow-sm grayscale hover:grayscale-0 hover:border-secondary transition-all duration-300"
-              >
-                <img
-                  src={part.logo}
-                  alt={part.name}
-                  className="h-9 w-auto max-w-[110px] object-contain"
-                />
-                <span className="text-xs font-bold text-textDark hidden sm:inline">{part.short}</span>
-              </a>
-            ))}
+        </div>
+
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-10">
+          <div className="partner-marquee-mask">
+            <div className="marquee-track-home">
+              {marqueeLogos.map((part, idx) => (
+                <a
+                  key={`${part.slug}-${idx}`}
+                  href={part.url !== '#' ? part.url : '/partenaires'}
+                  target={part.url !== '#' ? '_blank' : undefined}
+                  rel={part.url !== '#' ? 'noopener noreferrer' : undefined}
+                  title={`${part.name} — Visiter le site officiel`}
+                  aria-label={`Visiter le site officiel de ${part.name}`}
+                  className="partner-card-home"
+                >
+                  <img src={part.logo} alt={part.name} />
+                  <span className="partner-card-ext" aria-hidden="true">
+                    <ArrowUpRight size={14} />
+                  </span>
+                </a>
+              ))}
+            </div>
           </div>
+        </div>
+
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <div className="flex flex-wrap justify-center items-center gap-6">
             <Link
               href="/partenaires"
