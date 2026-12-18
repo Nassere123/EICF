@@ -270,55 +270,7 @@ export function ContactForm({ initialType = 'contact' }: ContactFormProps) {
 
   return (
     <div className="form-card bg-white rounded-3xl p-6 sm:p-10 border border-border shadow-md">
-      {/* 4 onglets conformément au CDC §8 */}
-      <div className="form-tabs mb-8 flex flex-wrap gap-2">
-        <button
-          type="button"
-          className={`px-4 py-2 rounded text-xs font-bold transition-all ${
-            activeTab === 'contact'
-              ? 'bg-primary text-white shadow-xs'
-              : 'bg-background text-textDark hover:bg-muted/10 border border-border'
-          }`}
-          onClick={() => setActiveTab('contact')}
-        >
-          Message général
-        </button>
-        <button
-          type="button"
-          className={`px-4 py-2 rounded text-xs font-bold transition-all ${
-            activeTab === 'partenariat'
-              ? 'bg-primary text-white shadow-xs'
-              : 'bg-background text-textDark hover:bg-muted/10 border border-border'
-          }`}
-          onClick={() => setActiveTab('partenariat')}
-        >
-          Demande de partenariat
-        </button>
-        <button
-          type="button"
-          className={`px-4 py-2 rounded text-xs font-bold transition-all ${
-            activeTab === 'information'
-              ? 'bg-primary text-white shadow-xs'
-              : 'bg-background text-textDark hover:bg-muted/10 border border-border'
-          }`}
-          onClick={() => setActiveTab('information')}
-        >
-          Demande d’information
-        </button>
-        <button
-          type="button"
-          className={`px-4 py-2 rounded text-xs font-bold transition-all ${
-            activeTab === 'candidature'
-              ? 'bg-primary text-white shadow-xs'
-              : 'bg-background text-textDark hover:bg-muted/10 border border-border'
-          }`}
-          onClick={() => setActiveTab('candidature')}
-        >
-          Candidature / Bénévolat
-        </button>
-      </div>
-
-      <form onSubmit={handleSubmit} className="form-grid space-y-4">
+      <form onSubmit={handleSubmit} className="space-y-6">
         {/* CHAMP HONEYPOT INVISIBLE (Anti-Spam Bot) */}
         <div style={{ display: 'none' }} aria-hidden="true">
           <input
@@ -331,7 +283,29 @@ export function ContactForm({ initialType = 'contact' }: ContactFormProps) {
           />
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        {/* Sélecteur du type de demande (CDC §8) */}
+        <div className="field pb-5 border-b border-border/60">
+          <label htmlFor="request-type" className="block text-xs font-bold text-textDark mb-1">
+            Type de demande *
+          </label>
+          <select
+            id="request-type"
+            value={activeTab}
+            onChange={(e) => setActiveTab(e.target.value)}
+            className="w-full px-4 py-3 rounded-xl border border-border text-sm font-semibold text-textDark bg-background focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/15"
+          >
+            <option value="contact">Message général</option>
+            <option value="partenariat">Demande de partenariat</option>
+            <option value="information">Demande d’information</option>
+            <option value="candidature">Candidature / Bénévolat</option>
+          </select>
+          <span className="text-[11px] text-muted mt-1 inline-flex items-center gap-1.5">
+            <Building2 size={13} className="text-secondary shrink-0" />
+            <span>Service destinataire : {getRecipientDepartment()}</span>
+          </span>
+        </div>
+
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
           <div className="field">
             <label htmlFor="nom" className="block text-xs font-bold text-textDark mb-1">
               Nom complet *
@@ -343,7 +317,7 @@ export function ContactForm({ initialType = 'contact' }: ContactFormProps) {
               value={formData.nom}
               onChange={(e) => setFormData({ ...formData, nom: e.target.value })}
               placeholder="Ex : Kouamé Koffi Jean"
-              className="w-full px-4 py-2.5 rounded-xl border border-border text-xs sm:text-sm bg-background focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary/20"
+              className="w-full px-4 py-3 rounded-xl border border-border text-sm bg-background focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/15"
             />
           </div>
 
@@ -358,7 +332,7 @@ export function ContactForm({ initialType = 'contact' }: ContactFormProps) {
               value={formData.email}
               onChange={(e) => setFormData({ ...formData, email: e.target.value })}
               placeholder="vous@organisation.org"
-              className="w-full px-4 py-2.5 rounded-xl border border-border text-xs sm:text-sm bg-background focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary/20"
+              className="w-full px-4 py-3 rounded-xl border border-border text-sm bg-background focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/15"
             />
           </div>
         </div>
@@ -373,16 +347,16 @@ export function ContactForm({ initialType = 'contact' }: ContactFormProps) {
             value={formData.telephone}
             onChange={(e) => setFormData({ ...formData, telephone: e.target.value })}
             placeholder="+225 07 00 00 00 00 ou +33 6..."
-            className="w-full px-4 py-2.5 rounded-xl border border-border text-xs sm:text-sm bg-background focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary/20"
+            className="w-full px-4 py-3 rounded-xl border border-border text-sm bg-background focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/15"
           />
-          <span className="text-[10px] text-muted mt-1 block">
+          <span className="text-[11px] text-muted mt-1 block">
             Pour la Côte d’Ivoire, merci de préciser l’indicatif +225 suivi de votre numéro à 10 chiffres.
           </span>
         </div>
 
         {activeTab === 'partenariat' && (
-          <div className="space-y-4 pt-2 border-t border-border/60">
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div className="space-y-6 pt-5 border-t border-border/60">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
               <div className="field">
                 <label htmlFor="organisation" className="block text-xs font-bold text-textDark mb-1">
                   Organisation / Entreprise *
@@ -438,7 +412,7 @@ export function ContactForm({ initialType = 'contact' }: ContactFormProps) {
         )}
 
         {activeTab === 'candidature' && (
-          <div className="space-y-4 pt-2 border-t border-border/60">
+          <div className="space-y-6 pt-5 border-t border-border/60">
             <div className="field">
               <label htmlFor="expertise" className="block text-xs font-bold text-textDark mb-1">
                 Domaine d’expertise principal *
@@ -517,7 +491,7 @@ export function ContactForm({ initialType = 'contact' }: ContactFormProps) {
         )}
 
         {activeTab === 'information' && (
-          <div className="field pt-2 border-t border-border/60">
+          <div className="field pt-5 border-t border-border/60">
             <label htmlFor="sujet" className="block text-xs font-bold text-textDark mb-1">
               Objet de votre demande d’information *
             </label>
