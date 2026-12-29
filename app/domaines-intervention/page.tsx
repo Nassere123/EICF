@@ -105,7 +105,7 @@ export default function DomainesPage() {
                       className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/25 to-transparent" />
-                    <div className="absolute top-4 left-4 bg-secondary text-textDark px-3 py-1 rounded-full text-[11px] font-extrabold uppercase tracking-wider shadow-xs">
+                    <div className="absolute top-4 left-4 bg-secondary text-textDark px-3 py-1 rounded-full text-xs font-extrabold uppercase tracking-wider shadow-xs">
                       Domaine {dom.num}
                     </div>
                     <div className="absolute bottom-4 right-4 w-11 h-11 rounded-full bg-white text-primary flex items-center justify-center shadow-md group-hover:bg-primary group-hover:text-secondary transition-colors">
@@ -128,7 +128,7 @@ export default function DomainesPage() {
                       <span className="px-3 py-1 rounded-full bg-primary/10 text-primary">
                         {domProjects.length} projet{domProjects.length > 1 ? 's' : ''} associé{domProjects.length > 1 ? 's' : ''}
                       </span>
-                      <span className="text-primary inline-flex items-center gap-1.5 group-hover:gap-2.5 transition-all">
+                      <span className="text-primary inline-flex items-center gap-1.5 transition-all">
                         <span>Explorer</span>
                         <ArrowRight size={14} />
                       </span>
@@ -141,7 +141,7 @@ export default function DomainesPage() {
 
           {/* Structure type d'une fiche domaine (CDC §3) */}
           <div className="mt-20 bg-white rounded-3xl p-8 sm:p-10 border border-black/5 shadow-xs text-center">
-            <span className="text-secondary font-bold tracking-wider uppercase text-xs">
+            <span className="text-secondaryText font-bold tracking-wider uppercase text-xs">
               Architecture des Fiches Sectorielles (CDC §3)
             </span>
             <h3 className="text-2xl font-heading font-bold text-textDark mt-1 mb-6">

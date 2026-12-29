@@ -7,7 +7,7 @@ import {
   Check,
   FileText,
   Download,
-  Sparkles,
+  MessageCircle,
 } from 'lucide-react'
 import {
   domains,
@@ -152,7 +152,7 @@ export default async function DomaineDetailPage({
                     Objectif général
                   </h2>
                 </div>
-                <p className="text-base sm:text-lg text-text leading-relaxed">
+                <p className="text-base sm:text-lg text-text leading-relaxed max-w-[65ch]">
                   {domain.objective}
                 </p>
               </div>
@@ -190,7 +190,7 @@ export default async function DomaineDetailPage({
 
                 {activeProjects.length > 0 && (
                   <div className="mb-6">
-                    <h3 className="text-xs font-extrabold uppercase tracking-wider text-secondary mb-3">
+                    <h3 className="text-xs font-extrabold uppercase tracking-wider text-secondaryText mb-3">
                       Projets en cours de réalisation
                     </h3>
                     <div className="space-y-3">
@@ -262,14 +262,14 @@ export default async function DomaineDetailPage({
 
                 {conceptionProjects.length > 0 && (
                   <div>
-                    <h3 className="text-xs font-extrabold uppercase tracking-wider text-secondary mb-3">
+                    <h3 className="text-xs font-extrabold uppercase tracking-wider text-secondaryText mb-3">
                       Projets en conception (recherche de partenaires)
                     </h3>
                     <div className="space-y-3">
                       {conceptionProjects.map((p) => (
                         <div
                           key={p.slug}
-                          className="p-5 rounded-2xl bg-accent/60 border border-secondary/30 flex flex-wrap justify-between items-center gap-4"
+                          className="p-5 rounded-lg bg-accent/60 border border-black/10 flex flex-wrap justify-between items-center gap-4"
                         >
                           <div>
                             <span className="badge badge-gold">En conception</span>
@@ -367,10 +367,17 @@ export default async function DomaineDetailPage({
                         <div className="meta">
                           <span>{doc.type}</span> · <span>{doc.size}</span>
                         </div>
-                        <Link href="/mediatheque" className="dl-btn">
-                          <Download size={14} />
-                          <span>Consulter</span>
-                        </Link>
+                        {doc.fileUrl ? (
+                          <a href={doc.fileUrl} download className="dl-btn">
+                            <Download size={14} />
+                            <span>Télécharger</span>
+                          </a>
+                        ) : (
+                          <Link href={`/mediatheque?doc=${encodeURIComponent(doc.slug)}`} className="dl-btn">
+                            <Download size={14} />
+                            <span>Consulter</span>
+                          </Link>
+                        )}
                       </div>
                     ))}
                   </div>
@@ -395,7 +402,7 @@ export default async function DomaineDetailPage({
             {/* Barre latérale récapitulative */}
             <aside className="lg:col-span-4 space-y-6 lg:sticky lg:top-28">
               <div className="bg-white rounded-3xl p-7 border border-black/5 shadow-sm">
-                <h4 className="text-xs font-extrabold uppercase tracking-wider text-secondary mb-4">
+                <h4 className="text-xs font-extrabold uppercase tracking-wider text-secondaryText mb-4">
                   Fiche domaine EICF
                 </h4>
                 <dl className="facts">
@@ -424,8 +431,8 @@ export default async function DomaineDetailPage({
                 </div>
               </div>
 
-              <div className="bg-primary text-white rounded-3xl p-7 shadow-md">
-                <Sparkles size={22} className="text-secondary mb-3" />
+              <div className="bg-primary text-white rounded-xl p-7">
+                <MessageCircle size={20} className="text-secondary mb-3" />
                 <h4 className="font-heading font-bold text-lg text-white mb-2">
                   Poser une question sur ce domaine
                 </h4>

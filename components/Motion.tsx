@@ -102,20 +102,7 @@ export function useRevealOnScroll() {
 /* ------------------------------------------------------------------ */
 
 export function useSpotlight() {
-  useEffect(() => {
-    if (!window.matchMedia('(pointer: fine)').matches) return
-    const onMove = (e: PointerEvent) => {
-      const target = (e.target as HTMLElement)?.closest<HTMLElement>(
-        '.card, .project-card, .domain-card, .opp, .contact-card, .funding-card, .kpi-card'
-      )
-      if (!target) return
-      const r = target.getBoundingClientRect()
-      target.style.setProperty('--mx', `${e.clientX - r.left}px`)
-      target.style.setProperty('--my', `${e.clientY - r.top}px`)
-    }
-    window.addEventListener('pointermove', onMove, { passive: true })
-    return () => window.removeEventListener('pointermove', onMove)
-  }, [])
+  // Désactivé pour un rendu institutionnel sobre (sans halo qui suit la souris)
 }
 
 /* ------------------------------------------------------------------ */
@@ -155,18 +142,7 @@ export function useParallax() {
 /* ------------------------------------------------------------------ */
 
 export function ScrollProgress() {
-  const ref = useRef<HTMLDivElement>(null)
-  useEffect(() => {
-    const onScroll = () => {
-      const h = document.documentElement.scrollHeight - window.innerHeight
-      const p = h > 0 ? window.scrollY / h : 0
-      ref.current?.style.setProperty('transform', `scaleX(${p})`)
-    }
-    onScroll()
-    window.addEventListener('scroll', onScroll, { passive: true })
-    return () => window.removeEventListener('scroll', onScroll)
-  }, [])
-  return <div ref={ref} className="scroll-progress" aria-hidden="true" />
+  return null
 }
 
 /* ------------------------------------------------------------------ */
@@ -204,7 +180,6 @@ export function CountUp({
     const startAnimation = () => {
       if (hasAnimated.current) return
       hasAnimated.current = true
-      setDisplay(0)
       const start = performance.now()
       let raf = 0
       const tick = (now: number) => {
@@ -220,11 +195,12 @@ export function CountUp({
       raf = requestAnimationFrame(tick)
     }
 
-    // Si déjà visible à l'écran, lancer l'animation immédiatement
+    // Évite le flash brutal à 0 pour les compteurs déjà visibles au premier affichage
     const rect = el.getBoundingClientRect()
     const inView = rect.top < window.innerHeight && rect.bottom > 0
     if (inView) {
-      startAnimation()
+      hasAnimated.current = true
+      setDisplay(value)
       return
     }
 
@@ -252,7 +228,7 @@ export function CountUp({
   }, [value, duration])
 
   return (
-    <span ref={ref} className={className}>
+    <span ref={ref} className={`tabular-nums ${className ?? ''}`.trim()}>
       {prefix}
       {fmt(display)}
       {suffix}

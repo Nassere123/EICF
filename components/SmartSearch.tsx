@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from 'react'
 import Link from 'next/link'
-import { Search, X, ArrowRight, FileText, Briefcase, Newspaper, Sparkles, Layers } from 'lucide-react'
+import { Search, X, ArrowRight, FileText, Briefcase, Newspaper, Layers } from 'lucide-react'
 import { smartSearch, type SearchHit } from '@/lib/ask-engine'
 
 interface SmartSearchProps {
@@ -153,7 +153,6 @@ export function SmartSearch({ open, onClose }: SmartSearchProps) {
                 gap: '8px',
               }}
             >
-              <Sparkles size={14} style={{ color: 'var(--gold)' }} />
               Recherches fréquentes dans la base EICF
             </p>
             <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px' }}>

@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState, useCallback } from 'react'
 import { X } from 'lucide-react'
+import { fetchLiveContent, type LiveEventGreeting } from '@/lib/useLiveContent'
 
 interface ConfettiParticle {
   x: number
@@ -33,10 +34,18 @@ const COLORS = [
   '#ffffff', // Blanc étincelle
 ]
 
-const DISPLAY_DURATION_MS = 5500
+const DEFAULT_CONFIG: LiveEventGreeting = {
+  enabled: true,
+  title: 'Meilleurs Vœux 2027 — ONG EICF',
+  imageUrl: '/images/voeux-2027.jpg',
+  durationMs: 5500,
+  confetti: true,
+  expiresAt: '2027-02-01',
+}
 const EXIT_ANIMATION_MS = 450
 
 export function NewYearGreeting() {
+  const [config, setConfig] = useState<LiveEventGreeting>(DEFAULT_CONFIG)
   const [visible, setVisible] = useState(false)
   const [closing, setClosing] = useState(false)
   const canvasRef = useRef<HTMLCanvasElement | null>(null)
@@ -54,25 +63,59 @@ export function NewYearGreeting() {
     })
   }, [])
 
-  // Déclenchement à chaque ouverture de la page d'accueil (jusqu'au 31 janvier 2027)
+  // Charge la config temps réel depuis /api/content.php (affiché 1 fois par session)
   useEffect(() => {
-    const now = new Date()
-    const expiry = new Date('2027-02-01T00:00:00Z')
-    if (now >= expiry) return
+    let cancelled = false
 
-    setVisible(true)
-    setClosing(false)
-
-    closeTimerRef.current = window.setTimeout(() => {
-      dismiss()
-    }, DISPLAY_DURATION_MS)
+    const sessionKey = 'eicf_greeting_seen'
+    try {
+      if (window.sessionStorage.getItem(sessionKey) === '1') return
+    } catch {
+      // sessionStorage indisponible
+    }
 
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') dismiss()
     }
     window.addEventListener('keydown', onKeyDown)
 
+    fetchLiveContent().then((payload) => {
+      if (cancelled) return
+      const live = payload?.settings?.event_greeting
+      const activeCfg: LiveEventGreeting = live
+        ? {
+            enabled: Boolean(live.enabled),
+            title: live.title || DEFAULT_CONFIG.title,
+            imageUrl: live.imageUrl || DEFAULT_CONFIG.imageUrl,
+            durationMs: Math.max(2000, Math.min(15000, Number(live.durationMs) || DEFAULT_CONFIG.durationMs)),
+            confetti: live.confetti !== false,
+            expiresAt: live.expiresAt || DEFAULT_CONFIG.expiresAt,
+          }
+        : DEFAULT_CONFIG
+
+      if (!activeCfg.enabled) return
+      if (activeCfg.expiresAt) {
+        const expiry = new Date(`${activeCfg.expiresAt}T23:59:59Z`)
+        if (!Number.isNaN(expiry.getTime()) && new Date() > expiry) return
+      }
+
+      try {
+        window.sessionStorage.setItem(sessionKey, '1')
+      } catch {
+        // ignore
+      }
+
+      setConfig(activeCfg)
+      setVisible(true)
+      setClosing(false)
+
+      closeTimerRef.current = window.setTimeout(() => {
+        dismiss()
+      }, activeCfg.durationMs)
+    })
+
     return () => {
+      cancelled = true
       if (closeTimerRef.current) window.clearTimeout(closeTimerRef.current)
       if (exitTimerRef.current) window.clearTimeout(exitTimerRef.current)
       window.removeEventListener('keydown', onKeyDown)
@@ -81,7 +124,7 @@ export function NewYearGreeting() {
 
   // Animation canon à confettis / serpentins (Canvas 2D, 60fps)
   useEffect(() => {
-    if (!visible) return
+    if (!visible || !config.confetti) return
 
     const prefersReduced =
       typeof window !== 'undefined' &&
@@ -227,7 +270,7 @@ export function NewYearGreeting() {
       window.cancelAnimationFrame(rafId)
       window.removeEventListener('resize', resize)
     }
-  }, [visible])
+  }, [visible, config.confetti])
 
   if (!visible) return null
 
@@ -236,13 +279,15 @@ export function NewYearGreeting() {
       className={`ny-overlay ${closing ? 'is-closing' : ''}`}
       role="dialog"
       aria-modal="true"
-      aria-label="Meilleurs Vœux 2027 — ONG EICF"
+      aria-label={config.title}
       onClick={dismiss}
     >
       {/* Confettis & éclats au-dessus du fond */}
-      <canvas ref={canvasRef} className="ny-confetti-canvas" aria-hidden="true" />
+      {config.confetti && (
+        <canvas ref={canvasRef} className="ny-confetti-canvas" aria-hidden="true" />
+      )}
 
-      {/* Carte Meilleurs Vœux centrée */}
+      {/* Carte événementielle centrée */}
       <div className="ny-card-wrap" onClick={(e) => e.stopPropagation()}>
         <div className="ny-glow" aria-hidden="true" />
 
@@ -251,21 +296,21 @@ export function NewYearGreeting() {
             type="button"
             className="ny-close"
             onClick={dismiss}
-            aria-label="Fermer les vœux"
+            aria-label="Fermer la carte"
             title="Fermer"
           >
             <X size={18} />
           </button>
 
           <img
-            src="/images/voeux-2027.jpg"
-            alt="ONG EICF — Meilleurs Vœux 2027, joyeuses fêtes de fin d’année à tous et à toutes"
+            src={config.imageUrl}
+            alt={config.title}
             className="ny-image"
           />
 
           {/* Barre de progression dorée du compte à rebours */}
           <div className="ny-progress" aria-hidden="true">
-            <span style={{ animationDuration: `${DISPLAY_DURATION_MS}ms` }} />
+            <span style={{ animationDuration: `${config.durationMs}ms` }} />
           </div>
         </div>
       </div>

@@ -1,6 +1,6 @@
 'use client'
 
-import { useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import Link from 'next/link'
 import {
   ArrowRight,
@@ -15,11 +15,33 @@ import {
   Search,
   Filter,
 } from 'lucide-react'
-import { stories, beforeAfter, projects, type Story } from '@/lib/data'
+import { stories as staticStories, beforeAfter, projects, type Story } from '@/lib/data'
+import { useLiveContent, mergeTestimonials } from '@/lib/useLiveContent'
 
 export default function TemoignagesPage() {
+  const { testimonials: liveTestimonials } = useLiveContent()
+  const stories = useMemo(() => mergeTestimonials(staticStories, liveTestimonials), [liveTestimonials])
+
   const [selectedDomain, setSelectedDomain] = useState<string>('all')
   const [searchQuery, setSearchQuery] = useState<string>('')
+
+  useEffect(() => {
+    if (typeof window === 'undefined') return
+    const params = new URLSearchParams(window.location.search)
+    const dom = params.get('domaine')
+    const q = params.get('q')
+    if (dom) setSelectedDomain(dom)
+    if (q) setSearchQuery(q)
+  }, [])
+
+  useEffect(() => {
+    if (typeof window === 'undefined') return
+    const params = new URLSearchParams()
+    if (selectedDomain !== 'all') params.set('domaine', selectedDomain)
+    if (searchQuery.trim()) params.set('q', searchQuery.trim())
+    const qs = params.toString()
+    window.history.replaceState(null, '', qs ? `?${qs}` : window.location.pathname)
+  }, [selectedDomain, searchQuery])
 
   // Extraire les domaines uniques
   const domains = Array.from(new Set(stories.map((s) => s.domain)))
@@ -54,8 +76,8 @@ export default function TemoignagesPage() {
           </span>
 
           <h1 className="display">
-            Des vies transformées,<br />
-            <em>la dignité restaurée.</em>
+            Des vies transformées,{' '}
+            <em className="block sm:inline">la dignité restaurée.</em>
           </h1>
 
           <p className="lead max-w-3xl">
@@ -67,20 +89,20 @@ export default function TemoignagesPage() {
       </section>
 
       {/* CHARTE DE PROTECTION ÉTHIQUE & SAUVEGARDE COMMUNAUTAIRE (Audit Point 6) */}
-      <section className="bg-primary/5 py-8 border-y border-primary/15">
+      <section className="bg-primary/5 py-8 border-y border-black/10">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="bg-white rounded-2xl p-6 sm:p-7 border border-primary/20 shadow-xs flex flex-col md:flex-row items-start md:items-center gap-5">
+          <div className="bg-white rounded-xl p-6 sm:p-7 border border-black/10 flex flex-col md:flex-row items-start md:items-center gap-5">
             <div className="w-12 h-12 rounded-2xl bg-secondary/20 text-secondary flex items-center justify-center shrink-0">
               <ShieldCheck size={26} />
             </div>
             <div className="flex-1">
               <h2 className="text-base sm:text-lg font-bold text-primary flex items-center gap-2">
                 <span>Charte éthique de recueil des témoignages &amp; Protection des bénéficiaires</span>
-                <span className="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[11px] font-bold">
+                <span className="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold">
                   Protocole PSEA / Sauvegarde
                 </span>
               </h2>
-              <p className="text-xs sm:text-sm text-textDark/85 mt-1 leading-relaxed">
+              <p className="text-sm sm:text-base text-textDark/85 mt-1 leading-relaxed max-w-[65ch]">
                 Tous les témoignages présentés sur ce portail sont collectés avec le consentement libre, préalable et éclairé des participants. Conformément à notre politique de Sauvegarde de l’Enfance et aux standards humanitaires internationaux, les identités des mineurs ou personnes en situation de vulnérabilité sont anonymisées ou abrégées. L’ONG EICF s’interdit toute mise en scène misérabiliste et valorise rigoureusement la résilience et le pouvoir d’agir des populations.
               </p>
             </div>
@@ -102,8 +124,8 @@ export default function TemoignagesPage() {
           <div className="mb-12 bg-white rounded-3xl p-6 sm:p-8 border border-black/8 shadow-sm">
             <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-6 pb-6 border-b border-black/6">
               <div>
-                <span className="inline-flex items-center gap-2 text-secondary font-bold tracking-wider uppercase text-xs">
-                  <span className="w-2 h-2 rounded-full bg-secondary" />
+                <span className="inline-flex items-center gap-2 text-secondaryText font-bold tracking-wider uppercase text-xs">
+                  <span className="w-2 h-2 rounded-full bg-secondaryText" />
                   Portraits &amp; Récits de Terrain
                 </span>
                 <h2 className="text-2xl sm:text-3xl font-heading font-bold text-textDark mt-1">
@@ -122,7 +144,7 @@ export default function TemoignagesPage() {
                   placeholder="Rechercher par prénom, localité ou projet..."
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
-                  className="w-full pl-11 pr-4 py-3 rounded border border-black/12 bg-[#FBF8F3] text-xs sm:text-sm text-textDark placeholder-muted/80 focus:outline-none focus:ring-2 focus:ring-secondary/40 focus:border-secondary focus:bg-white transition-all shadow-2xs"
+                  className="w-full pl-11 pr-4 py-3 rounded border border-black/12 bg-background text-xs sm:text-sm text-textDark placeholder-muted/80 focus:outline-none focus:ring-2 focus:ring-secondary/40 focus:border-secondary focus:bg-white transition-all shadow-2xs"
                 />
               </div>
             </div>
@@ -135,12 +157,12 @@ export default function TemoignagesPage() {
                 className={`group px-4 py-2.5 rounded text-xs sm:text-sm font-semibold transition-all inline-flex items-center gap-2 border ${
                   selectedDomain === 'all'
                     ? 'bg-secondary text-textDark border-secondary font-bold shadow-xs'
-                    : 'bg-[#FBF8F3] text-textDark/85 hover:text-textDark hover:bg-white border-black/10 hover:border-black/20'
+                    : 'bg-background text-textDark/85 hover:text-textDark hover:bg-white border-black/10 hover:border-black/20'
                 }`}
               >
                 <span>Tous les domaines</span>
                 <span
-                  className={`text-[11px] px-2 py-0.5 rounded transition-colors ${
+                  className={`text-xs px-2 py-0.5 rounded transition-colors ${
                     selectedDomain === 'all'
                       ? 'bg-black/12 text-textDark font-bold'
                       : 'bg-black/5 text-muted group-hover:text-textDark'
@@ -162,12 +184,12 @@ export default function TemoignagesPage() {
                     className={`group px-4 py-2.5 rounded text-xs sm:text-sm font-semibold transition-all inline-flex items-center gap-2 border ${
                       isActive
                         ? 'bg-secondary text-textDark border-secondary font-bold shadow-xs'
-                        : 'bg-[#FBF8F3] text-textDark/85 hover:text-textDark hover:bg-white border-black/10 hover:border-black/20'
+                        : 'bg-background text-textDark/85 hover:text-textDark hover:bg-white border-black/10 hover:border-black/20'
                     }`}
                   >
                     <span>{dom}</span>
                     <span
-                      className={`text-[11px] px-2 py-0.5 rounded transition-colors ${
+                      className={`text-xs px-2 py-0.5 rounded transition-colors ${
                         isActive
                           ? 'bg-black/12 text-textDark font-bold'
                           : 'bg-black/5 text-muted group-hover:text-textDark'
@@ -231,11 +253,11 @@ export default function TemoignagesPage() {
                       </div>
 
                       <div className="absolute top-4 left-4 flex flex-col gap-1.5">
-                        <span className="px-3 py-1 rounded-full bg-white/95 backdrop-blur text-primary text-[11px] font-extrabold uppercase tracking-wider shadow-xs">
+                        <span className="px-3 py-1 rounded-full bg-white/95 backdrop-blur text-primary text-xs font-extrabold uppercase tracking-wider shadow-xs">
                           {s.domain}
                         </span>
                         {s.consentProtected && (
-                          <span className="px-2.5 py-0.5 rounded-full bg-emerald-900/90 text-white text-[10px] font-bold flex items-center gap-1 backdrop-blur shadow-xs">
+                          <span className="px-2.5 py-0.5 rounded-full bg-emerald-900/90 text-white text-xs font-bold flex items-center gap-1 backdrop-blur shadow-xs">
                             <ShieldCheck size={11} />
                             <span>Identité protégée · PSEA</span>
                           </span>
@@ -278,32 +300,32 @@ export default function TemoignagesPage() {
                             className="text-secondary/30 absolute -top-2 -left-2 pointer-events-none"
                           />
                           <blockquote className="text-xl sm:text-2xl font-heading font-bold text-primary leading-snug pl-6 italic">
-                            « {s.quote} »
+                            «{'\u00A0'}{s.quote}{'\u00A0'}»
                           </blockquote>
                         </div>
 
                         {/* Récit détaillé */}
-                        <p className="text-textDark/85 text-xs sm:text-sm leading-relaxed mb-6">
+                        <p className="text-textDark/85 text-sm sm:text-base leading-relaxed mb-6 max-w-[65ch]">
                           {s.story}
                         </p>
 
-                        {/* Micro-bloc Avant / Après certifié */}
-                        <div className="p-4 rounded-2xl bg-background border border-border/80 mb-6">
-                          <div className="flex items-center gap-1.5 text-xs font-bold text-textDark mb-2">
-                            <TrendingUp size={14} className="text-secondary" />
+                        {/* Micro-bloc Avant / Après certifié (aplati pour éviter la triple imbrication) */}
+                        <div className="pt-4 border-t border-border/80 mb-6">
+                          <div className="flex items-center gap-1.5 text-xs font-bold text-textDark mb-3">
+                            <TrendingUp size={14} className="text-secondaryText" />
                             <span>Impact mesuré sur le terrain : {s.beforeAfterImpact.indicator}</span>
                           </div>
-                          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
-                            <div className="p-2.5 rounded-xl bg-white border border-border">
-                              <span className="block text-[10px] uppercase font-bold text-muted">
+                          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs sm:text-sm">
+                            <div className="pl-3 border-l-2 border-rose-500">
+                              <span className="block text-xs uppercase font-bold text-muted">
                                 Situation initiale
                               </span>
                               <span className="font-semibold text-rose-700">
                                 {s.beforeAfterImpact.before}
                               </span>
                             </div>
-                            <div className="p-2.5 rounded-xl bg-emerald-50 border border-emerald-200">
-                              <span className="block text-[10px] uppercase font-bold text-emerald-800">
+                            <div className="pl-3 border-l-2 border-primary">
+                              <span className="block text-xs uppercase font-bold text-primary">
                                 Changement constaté
                               </span>
                               <span className="font-bold text-emerald-900">
@@ -326,7 +348,7 @@ export default function TemoignagesPage() {
                         </div>
 
                         <div className="text-right">
-                          <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-full border border-emerald-200">
+                          <span className="inline-flex items-center gap-1 text-xs font-semibold text-primary bg-background px-2.5 py-1 rounded border border-black/10">
                             <CheckCircle2 size={12} />
                             <span>Consentement éclairé vérifié</span>
                           </span>
@@ -345,7 +367,7 @@ export default function TemoignagesPage() {
       <section className="py-24 bg-white border-t border-border">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-3xl mx-auto mb-16">
-            <span className="text-secondary font-bold tracking-wider uppercase text-xs sm:text-sm">
+            <span className="text-secondaryText font-bold tracking-wider uppercase text-xs sm:text-sm">
               Indicateurs de Performance
             </span>
             <h2 className="text-3xl sm:text-4xl lg:text-5xl font-heading font-bold text-textDark mt-2">

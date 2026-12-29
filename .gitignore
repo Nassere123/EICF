@@ -14,5 +14,7 @@ __v0_jsx-dev-runtime.ts
 node_modules
 .next/
 out/
+docker/uploads/*
+!docker/uploads/.gitkeep
 .DS_Store
 *.tsbuildinfo

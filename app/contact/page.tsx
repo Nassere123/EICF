@@ -57,7 +57,7 @@ export default function ContactPage() {
             {/* Formulaire multi-onglets (Contact, Partenariat, Info, Candidature) */}
             <div className="lg:col-span-7">
               <div className="mb-6">
-                <span className="text-secondary font-bold tracking-wider uppercase text-xs">
+                <span className="text-secondaryText font-bold tracking-wider uppercase text-xs">
                   Formulaire Direct
                 </span>
                 <h2 className="text-2xl sm:text-3xl font-heading font-bold text-textDark mt-1">
@@ -79,7 +79,7 @@ export default function ContactPage() {
             {/* Coordonnées, WhatsApp professionnel & Localisation */}
             <aside className="lg:col-span-5 space-y-6 lg:sticky lg:top-28">
               <div>
-                <span className="text-secondary font-bold tracking-wider uppercase text-xs">
+                <span className="text-secondaryText font-bold tracking-wider uppercase text-xs">
                   Canaux Officiels
                 </span>
                 <h2 className="text-2xl sm:text-3xl font-heading font-bold text-textDark mt-1 mb-6">

@@ -145,31 +145,31 @@ export default function MentionsLegalesPage() {
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6 text-xs sm:text-sm">
               <div className="p-5 rounded-2xl bg-background border border-border/70 space-y-1.5">
-                <span className="text-[11px] uppercase tracking-wider font-extrabold text-muted block">
+                <span className="text-xs uppercase tracking-wider font-extrabold text-muted block">
                   Directeur de la Publication
                 </span>
-                <strong className="text-base text-primary block font-serif">
+                <strong className="text-base text-primary block font-heading">
                   M. BROU N’guessan Albert
                 </strong>
                 <span className="text-textDark/80 block text-xs">
                   Président Fondateur de l’ONG EICF
                 </span>
-                <p className="text-muted text-[11px] leading-relaxed pt-2">
+                <p className="text-muted text-xs leading-relaxed pt-2">
                   Garant moral de la ligne institutionnelle, du respect des statuts constitutifs et de la vision fondatrice depuis le 1er février 2008.
                 </p>
               </div>
 
               <div className="p-5 rounded-2xl bg-background border border-border/70 space-y-1.5">
-                <span className="text-[11px] uppercase tracking-wider font-extrabold text-muted block">
+                <span className="text-xs uppercase tracking-wider font-extrabold text-muted block">
                   Responsable Opérationnelle &amp; Rédactionnelle
                 </span>
-                <strong className="text-base text-primary block font-serif">
+                <strong className="text-base text-primary block font-heading">
                   Direction Exécutive de l’ONG EICF
                 </strong>
                 <span className="text-textDark/80 block text-xs">
                   Direction Générale Opérationnelle
                 </span>
-                <p className="text-muted text-[11px] leading-relaxed pt-2">
+                <p className="text-muted text-xs leading-relaxed pt-2">
                   Supervision de la production documentaire, des bilans de projets et de la vérification de conformité des données publiées.
                 </p>
               </div>
@@ -229,7 +229,7 @@ export default function MentionsLegalesPage() {
               <p>
                 Les documents institutionnels mis à disposition dans le Centre Documentaire (Statuts, Politiques de Sauvegarde PSEA, Rapports annuels, Notes de capitalisation) demeurent la propriété intellectuelle exclusive de l’ONG EICF ou de ses bailleurs partenaires (Banque mondiale, UNICEF, UNFPA, PNUD, GIZ, AEJ).
               </p>
-              <div className="p-4 rounded-2xl bg-amber-50 border border-amber-200 text-xs text-amber-900 leading-relaxed font-medium">
+              <div className="p-4 rounded-lg bg-accent/60 border border-black/10 text-xs text-textDark leading-relaxed font-medium">
                 Toute reproduction, représentation, adaptation ou rediffusion totale ou partielle de ces éléments, par quelque procédé que ce soit, sans l’autorisation expresse et écrite de la Direction Exécutive de l’ONG EICF est formellement interdite.
               </div>
             </div>

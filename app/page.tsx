@@ -1,11 +1,10 @@
 'use client'
 
-import { useState } from 'react'
+import { useMemo, useState } from 'react'
 import Link from 'next/link'
 import {
   ArrowRight,
   ArrowUpRight,
-  Sparkles,
   Users,
   GraduationCap,
   Droplets,
@@ -22,14 +21,16 @@ import {
   Check,
   ChevronDown,
   ChevronUp,
-  Bot,
+  BarChart3,
+  Pause,
+  Play,
 } from 'lucide-react'
 import {
   org,
   images,
   domains,
   projects,
-  news,
+  news as staticNews,
   partners,
   globalStats,
   history,
@@ -40,15 +41,18 @@ import {
   founder,
 } from '@/lib/data'
 import { InteractiveMap } from '@/components/InteractiveMap'
-import { RotatingWords, CountUp } from '@/components/Motion'
+import { CountUp } from '@/components/Motion'
 import { NewYearGreeting } from '@/components/NewYearGreeting'
+import { useLiveContent, mergeArticles } from '@/lib/useLiveContent'
 
 export default function HomePage() {
   const [showFullPresidentMessage, setShowFullPresidentMessage] = useState(false)
   const [showAllDomains, setShowAllDomains] = useState(false)
+  const [partnersPaused, setPartnersPaused] = useState(false)
+  const { articles: liveArticles, partners: livePartners } = useLiveContent()
 
   const featuredProjects = projects.filter((p) => p.slug === 'pasea' || p.slug === 'swedd' || p.status === 'en-cours').slice(0, 3)
-  const recentNews = news.slice(0, 3)
+  const recentNews = useMemo(() => mergeArticles(staticNews, liveArticles).slice(0, 3), [liveArticles])
   const displayedDomains = showAllDomains ? domains : domains.slice(0, 6)
 
   const domainIcons: Record<string, React.ReactNode> = {
@@ -65,9 +69,21 @@ export default function HomePage() {
     LifeBuoy: <LifeBuoy size={24} />,
   }
 
-  const featuredLogos = partners.filter(
-    (p) => p.logo && p.logo.endsWith('.png') && p.slug !== 'aej'
-  )
+  const featuredLogos = useMemo(() => {
+    const base = partners.filter(
+      (p) => p.logo && p.logo.endsWith('.png') && p.slug !== 'aej'
+    )
+    if (!livePartners.length) return base
+    return livePartners
+      .filter((p) => p.showOnHome && p.logo)
+      .map((p) => ({
+        slug: `cms-${p.slug}`,
+        name: p.name,
+        short: p.name,
+        logo: p.logo as string,
+        url: p.url || '#',
+      }))
+  }, [livePartners])
   const marqueeLogos = [...featuredLogos, ...featuredLogos]
 
   return (
@@ -81,17 +97,9 @@ export default function HomePage() {
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
             <div className="text-center lg:text-left">
               <h1 className="text-4xl sm:text-5xl lg:text-6xl font-heading font-bold text-textDark mb-6 leading-tight">
-                Agir aujourd’hui<br />
-                <span className="text-primary italic font-heading">
-                  <RotatingWords
-                    words={[
-                      'pour un avenir durable.',
-                      'pour l’accès à l’eau potable.',
-                      'pour l’éducation des filles.',
-                      'pour la résilience locale.',
-                      'avec les communautés.',
-                    ]}
-                  />
+                Agir aujourd’hui{' '}
+                <span className="text-primary font-heading block sm:inline">
+                  pour un avenir durable.
                 </span>
               </h1>
 
@@ -147,10 +155,9 @@ export default function HomePage() {
               </div>
             </div>
 
-            {/* Carte photo inclinée du template Charity Organization */}
+            {/* Photo principale */}
             <div className="relative mt-6 lg:mt-0">
-              <div className="absolute -inset-4 bg-accent rounded-full blur-3xl -z-10 opacity-80" />
-              <div className="relative rounded-3xl overflow-hidden shadow-2xl lg:rotate-2 hover:rotate-0 transition-transform duration-500 border-4 border-white">
+              <div className="relative rounded-xl overflow-hidden shadow-md border border-black/10">
                 <img
                   src={images.hero}
                   alt="Enfants et communautés accompagnés par l’ONG EICF en Côte d’Ivoire"
@@ -171,24 +178,23 @@ export default function HomePage() {
       <section className="py-24 bg-background" id="mot-du-president">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
-            {/* Portrait officiel avec cadre pivoté */}
+            {/* Portrait officiel */}
             <div className="lg:col-span-5 lg:sticky lg:top-28 relative">
-              <div className="hidden sm:block absolute -inset-4 bg-primary/10 rounded-3xl -rotate-2 -z-0" />
-              <div className="relative rounded-2xl overflow-hidden shadow-2xl border-4 border-white bg-primary">
+              <div className="relative rounded-xl overflow-hidden shadow-md border border-black/10 bg-primary">
                 <img
                   src={founder.photo}
                   alt={`${founder.name} — ${founder.role}`}
                   className="w-full aspect-[3/4] object-cover object-top"
                 />
                 <div className="absolute bottom-0 left-0 right-0 p-6 bg-gradient-to-t from-black/95 via-black/70 to-transparent text-white">
-                  <span className="inline-block text-[11px] font-bold tracking-widest uppercase text-secondary mb-1">
+                  <span className="inline-block text-xs font-bold tracking-widest uppercase text-secondary mb-1">
                     {founder.role}
                   </span>
-                  <h3 className="text-xl sm:text-2xl font-heading font-bold text-white">
+                  <h2 className="text-xl sm:text-2xl font-heading font-bold text-white">
                     {founder.name}
-                  </h3>
+                  </h2>
                   <p className="text-xs text-white/80 mt-1">{founder.institution}</p>
-                  <span className="inline-block mt-2 text-[11px] font-semibold px-3 py-0.5 rounded-full bg-white/15 text-accent">
+                  <span className="inline-block mt-2 text-xs font-semibold px-3 py-0.5 rounded-full bg-white/15 text-accent">
                     {founder.since}
                   </span>
                 </div>
@@ -197,14 +203,14 @@ export default function HomePage() {
 
             {/* Texte institutionnel */}
             <div className="lg:col-span-7">
-              <span className="text-secondary font-bold tracking-wider uppercase text-xs sm:text-sm">
+              <span className="text-secondaryText font-bold tracking-wider uppercase text-xs sm:text-sm">
                 Mot du Président Fondateur
               </span>
               <h2 className="text-3xl sm:text-4xl font-heading font-bold text-textDark mt-2 mb-6">
                 Construire ensemble <span className="italic text-primary">un avenir solidaire et durable</span>
               </h2>
 
-              <blockquote className="font-heading italic text-lg sm:text-xl text-primary border-l-4 border-secondary bg-white p-5 sm:p-6 rounded-r-2xl shadow-sm mb-6 leading-relaxed">
+              <blockquote className="font-heading italic text-lg sm:text-xl text-primary bg-white border border-black/10 p-5 sm:p-6 rounded-lg mb-6 leading-relaxed">
                 « {founder.citation} »
               </blockquote>
 
@@ -212,7 +218,7 @@ export default function HomePage() {
                 {founder.salutations.join(' ')}
               </p>
 
-              <div className="space-y-4 text-text text-base leading-relaxed">
+              <div className="space-y-4 text-text text-base leading-relaxed max-w-[65ch]">
                 <p>{founder.message[0]}</p>
                 <p>{founder.message[1]}</p>
 
@@ -222,7 +228,7 @@ export default function HomePage() {
                       <p key={i}>{para}</p>
                     ))}
                     <p className="font-semibold text-primary pt-2">{founder.conclusion}</p>
-                    <div className="bg-white border-l-4 border-primary p-5 rounded-r-xl shadow-sm">
+                    <div className="bg-white border border-black/10 p-5 rounded-lg">
                       <div className="font-heading font-bold text-textDark text-lg">
                         {founder.signature.name}
                       </div>
@@ -279,8 +285,8 @@ export default function HomePage() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6">
             <div>
-              <span className="text-secondary font-bold tracking-wider uppercase text-xs sm:text-sm">
-                Expérience & Ancrage Réel
+              <span className="text-secondaryText font-bold tracking-wider uppercase text-xs sm:text-sm">
+                Expérience &amp; Ancrage Réel
               </span>
               <h2 className="text-3xl sm:text-4xl lg:text-5xl font-heading font-bold text-textDark mt-2">
                 18 ans d’action continue{' '}
@@ -292,7 +298,7 @@ export default function HomePage() {
             </div>
             <Link
               href="/a-propos#histoire"
-              className="inline-flex items-center gap-2 text-primary hover:text-primaryHover font-semibold text-sm transition-colors group"
+              className="inline-flex items-center gap-2 text-primary hover:text-primaryDark font-semibold text-sm transition-colors group"
             >
               <span>Consulter l’historique détaillé</span>
               <ArrowRight size={16} className="group-hover:translate-x-1 transition-transform" />
@@ -310,7 +316,7 @@ export default function HomePage() {
                   <div className="flex items-center justify-between mb-3 flex-wrap gap-2">
                     <span className="text-2xl font-heading font-bold text-primary">{h.year}</span>
                     {h.partner && (
-                      <span className="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-secondary/20 text-textDark">
+                      <span className="text-xs font-bold px-2.5 py-0.5 rounded-full bg-secondary/20 text-textDark">
                         {h.partner}
                       </span>
                     )}
@@ -320,7 +326,7 @@ export default function HomePage() {
                 </div>
                 {h.region && (
                   <div className="mt-4 pt-3 border-t border-black/5 text-xs text-muted font-medium flex items-center gap-1.5">
-                    <span>📍</span>
+                    <MapPin size={13} className="text-primary shrink-0" />
                     <span>{h.region}</span>
                   </div>
                 )}
@@ -334,7 +340,7 @@ export default function HomePage() {
       <section className="py-24 bg-white" id="projets">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-16">
-            <span className="text-secondary font-bold tracking-wider uppercase text-xs sm:text-sm">
+            <span className="text-secondaryText font-bold tracking-wider uppercase text-xs sm:text-sm">
               Nos Projets Phares
             </span>
             <h2 className="text-3xl sm:text-4xl lg:text-5xl font-heading font-bold text-textDark mt-2 mb-4">
@@ -358,7 +364,7 @@ export default function HomePage() {
                     alt={p.fullName}
                     className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                   />
-                  <div className="absolute top-4 right-4 bg-white/95 backdrop-blur px-3 py-1 rounded-full text-[11px] font-bold text-primary uppercase tracking-wider shadow-sm">
+                  <div className="absolute top-4 right-4 bg-white/95 backdrop-blur px-3 py-1 rounded-full text-xs font-bold text-primary uppercase tracking-wider shadow-sm">
                     {statusLabel[p.status]}
                   </div>
                 </div>
@@ -375,7 +381,7 @@ export default function HomePage() {
                     </span>
                     <Link
                       href={`/projets-actualites/${p.slug}`}
-                      className="text-primary font-bold text-sm inline-flex items-center gap-1.5 hover:gap-2.5 transition-all"
+                      className="text-primary font-bold text-sm inline-flex items-center gap-1.5 transition-all"
                     >
                       <span>Voir la fiche</span>
                       <ArrowRight size={15} />
@@ -400,7 +406,7 @@ export default function HomePage() {
           <div className="mt-20 pt-16 border-t border-black/10" id="domaines">
             <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
               <div>
-                <span className="text-secondary font-bold tracking-wider uppercase text-xs">
+                <span className="text-secondaryText font-bold tracking-wider uppercase text-xs">
                   11 Domaines d’intervention
                 </span>
                 <h3 className="text-2xl sm:text-3xl font-heading font-bold text-textDark mt-1">
@@ -409,7 +415,7 @@ export default function HomePage() {
               </div>
               <Link
                 href="/domaines-intervention"
-                className="text-primary font-bold text-sm inline-flex items-center gap-1.5 hover:gap-2.5 transition-all"
+                className="text-primary font-bold text-sm inline-flex items-center gap-1.5 transition-all"
               >
                 <span>Explorer les 11 fiches domaines</span>
                 <ArrowRight size={15} />
@@ -427,7 +433,7 @@ export default function HomePage() {
                     {domainIcons[dom.icon] ?? <Users size={22} />}
                   </div>
                   <div className="min-w-0">
-                    <span className="text-[11px] font-bold text-secondary tracking-wider uppercase">
+                    <span className="text-xs font-bold text-secondaryText tracking-wider uppercase">
                       Domaine {dom.num}
                     </span>
                     <h4 className="font-heading font-bold text-lg text-textDark group-hover:text-primary transition-colors mt-0.5 leading-snug">
@@ -560,7 +566,7 @@ export default function HomePage() {
       <section className="py-24 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-16">
-            <span className="text-secondary font-bold tracking-wider uppercase text-xs sm:text-sm">
+            <span className="text-secondaryText font-bold tracking-wider uppercase text-xs sm:text-sm">
               Comment Nous Agissons
             </span>
             <h2 className="text-3xl sm:text-4xl lg:text-5xl font-heading font-bold text-textDark mt-2">
@@ -582,7 +588,7 @@ export default function HomePage() {
               </div>
 
               <div className="bg-white p-6 text-center">
-                <div className="w-16 h-16 mx-auto bg-white border-2 border-primary text-primary rounded-full flex items-center justify-center text-2xl font-heading font-bold mb-6 shadow-md">
+                <div className="w-14 h-14 mx-auto bg-white border border-black/15 text-primary rounded-full flex items-center justify-center text-xl font-heading font-bold mb-6">
                   2
                 </div>
                 <h3 className="text-xl font-heading font-bold text-textDark mb-2">Co-concevoir</h3>
@@ -592,7 +598,7 @@ export default function HomePage() {
               </div>
 
               <div className="bg-white p-6 text-center">
-                <div className="w-16 h-16 mx-auto bg-white border-2 border-primary text-primary rounded-full flex items-center justify-center text-2xl font-heading font-bold mb-6 shadow-md">
+                <div className="w-14 h-14 mx-auto bg-white border border-black/15 text-primary rounded-full flex items-center justify-center text-xl font-heading font-bold mb-6">
                   3
                 </div>
                 <h3 className="text-xl font-heading font-bold text-textDark mb-2">Déployer</h3>
@@ -602,7 +608,7 @@ export default function HomePage() {
               </div>
 
               <div className="bg-white p-6 text-center">
-                <div className="w-16 h-16 mx-auto bg-white border-2 border-primary text-primary rounded-full flex items-center justify-center text-2xl font-heading font-bold mb-6 shadow-md">
+                <div className="w-14 h-14 mx-auto bg-white border border-black/15 text-primary rounded-full flex items-center justify-center text-xl font-heading font-bold mb-6">
                   4
                 </div>
                 <h3 className="text-xl font-heading font-bold text-textDark mb-2">Pérenniser</h3>
@@ -613,16 +619,16 @@ export default function HomePage() {
             </div>
           </div>
 
-          {/* Synthèse IA & KPI animés */}
-          <div className="rounded-3xl bg-primary text-white p-8 sm:p-10 shadow-xl relative overflow-hidden">
+          {/* Synthèse & KPI consolidés */}
+          <div className="rounded-xl bg-primary text-white p-8 sm:p-10 relative overflow-hidden">
             <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6 pb-8 border-b border-white/15">
               <div className="flex items-start gap-4 max-w-3xl">
-                <div className="w-12 h-12 rounded-2xl bg-secondary text-textDark flex items-center justify-center flex-shrink-0">
-                  <Bot size={24} />
+                <div className="w-11 h-11 rounded-lg bg-secondary text-textDark flex items-center justify-center flex-shrink-0">
+                  <BarChart3 size={22} />
                 </div>
                 <div>
-                  <span className="text-[11px] font-bold tracking-widest uppercase text-secondary inline-flex items-center gap-1.5">
-                    <Sparkles size={13} /> Synthèse consolidée EICF Impact
+                  <span className="text-xs font-semibold text-secondary">
+                    Synthèse consolidée EICF Impact
                   </span>
                   <p className="text-white/95 text-base sm:text-lg font-medium mt-1.5 leading-relaxed">
                     {impactSentence}
@@ -672,7 +678,7 @@ export default function HomePage() {
       <section className="py-24 bg-accent/40">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-16">
-            <span className="text-secondary font-bold tracking-wider uppercase text-xs sm:text-sm">
+            <span className="text-secondaryText font-bold tracking-wider uppercase text-xs sm:text-sm">
               Rejoindre la Dynamique
             </span>
             <h2 className="text-3xl sm:text-4xl lg:text-5xl font-heading font-bold text-textDark mt-2 mb-4">
@@ -699,11 +705,8 @@ export default function HomePage() {
               </Link>
             </div>
 
-            {/* Formule 2 (Mise en avant centrale) */}
-            <div className="bg-white p-8 rounded-2xl shadow-xl border-2 border-secondary text-center md:-translate-y-4 relative flex flex-col">
-              <div className="absolute top-0 left-1/2 -translate-x-1/2 -translate-y-1/2 bg-secondary text-textDark px-4 py-1 rounded-sm text-xs font-extrabold tracking-wider uppercase">
-                Prioritaire
-              </div>
+            {/* Formule 2 */}
+            <div className="bg-white p-8 rounded-2xl shadow-md hover:shadow-xl transition-all border-2 border-secondary text-center flex flex-col">
               <h3 className="text-2xl font-heading font-bold text-textDark mb-2">Partenaire Projet</h3>
               <div className="text-3xl font-heading font-bold text-primary my-4">Bailleurs & ONG</div>
               <p className="text-muted text-sm mb-8 leading-relaxed flex-1">
@@ -740,7 +743,7 @@ export default function HomePage() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-12">
             <div>
-              <span className="text-secondary font-bold tracking-wider uppercase text-xs sm:text-sm">
+              <span className="text-secondaryText font-bold tracking-wider uppercase text-xs sm:text-sm">
                 Récits de Terrain
               </span>
               <h2 className="text-3xl sm:text-4xl font-heading font-bold text-textDark mt-2">
@@ -749,7 +752,7 @@ export default function HomePage() {
             </div>
             <Link
               href="/actualites"
-              className="text-primary font-bold text-sm inline-flex items-center gap-1.5 hover:gap-2.5 transition-all"
+              className="text-primary font-bold text-sm inline-flex items-center gap-1.5 transition-all"
             >
               <span>Toutes les actualités (8 catégories)</span>
               <ArrowRight size={15} />
@@ -779,14 +782,16 @@ export default function HomePage() {
                     <span>{formatDate(n.date)}</span>
                   </div>
                   <h3 className="text-xl font-heading font-bold text-textDark mb-3 group-hover:text-primary transition-colors leading-snug">
-                    <Link href={`/actualites/${n.slug}`}>{n.title}</Link>
+                    <Link href={n.isDynamic ? `/actualites?article=${encodeURIComponent(n.slug)}` : `/actualites/${n.slug}`}>
+                      {n.title}
+                    </Link>
                   </h3>
                   <p className="text-muted text-sm mb-5 line-clamp-3 flex-1 leading-relaxed">
                     {n.excerpt}
                   </p>
                   <Link
-                    href={`/actualites/${n.slug}`}
-                    className="text-primary font-bold text-sm inline-flex items-center gap-1.5 hover:gap-2.5 transition-all"
+                    href={n.isDynamic ? `/actualites?article=${encodeURIComponent(n.slug)}` : `/actualites/${n.slug}`}
+                    className="text-primary font-bold text-sm inline-flex items-center gap-1.5 transition-all"
                   >
                     <span>Lire l’article complet</span>
                     <ArrowRight size={14} />
@@ -801,16 +806,25 @@ export default function HomePage() {
       {/* Bandeau Partenaires (Trusted by Partners) — Défilement continu en cadres carrés */}
       <section className="py-20 bg-background border-t border-black/5 overflow-hidden" id="partenaires">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <span className="text-secondary font-bold tracking-wider uppercase text-xs sm:text-sm">
+          <span className="text-secondaryText font-bold tracking-wider uppercase text-xs sm:text-sm">
             Alliances &amp; Partenariats Officiels
           </span>
-          <h2 className="text-2xl sm:text-3xl font-heading font-bold text-textDark mt-2 mb-10">
+          <h2 className="text-2xl sm:text-3xl font-heading font-bold text-textDark mt-2 mb-4">
             Ils nous font confiance sur le terrain
           </h2>
+          <button
+            type="button"
+            onClick={() => setPartnersPaused((v) => !v)}
+            aria-pressed={partnersPaused}
+            className="inline-flex items-center gap-1.5 min-h-[44px] px-4 mb-8 rounded-lg border border-border bg-white hover:bg-background text-xs font-semibold text-primary transition-colors"
+          >
+            {partnersPaused ? <Play size={14} /> : <Pause size={14} />}
+            <span>{partnersPaused ? 'Reprendre le défilement' : 'Mettre en pause'}</span>
+          </button>
         </div>
 
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-10">
-          <div className="partner-marquee-mask">
+          <div className={`partner-marquee-mask ${partnersPaused ? 'marquee-paused' : ''}`}>
             <div className="marquee-track-home">
               {marqueeLogos.map((part, idx) => (
                 <a
@@ -822,7 +836,7 @@ export default function HomePage() {
                   aria-label={`Visiter le site officiel de ${part.name}`}
                   className="partner-card-home"
                 >
-                  <img src={part.logo} alt={part.name} />
+                  <img src={part.logo} alt={part.name} loading="lazy" decoding="async" />
                   <span className="partner-card-ext" aria-hidden="true">
                     <ArrowUpRight size={14} />
                   </span>
@@ -838,13 +852,13 @@ export default function HomePage() {
               href="/partenaires"
               className="inline-flex items-center gap-2 text-sm font-bold text-primary hover:underline"
             >
-              <span>Découvrir les 4 collèges de partenaires ({partners.length} institutions)</span>
+              <span>Découvrir les 3 niveaux de partenaires ({partners.length} institutions)</span>
               <ArrowRight size={14} />
             </Link>
             <span className="text-muted/40 hidden sm:inline">·</span>
             <Link
               href="/capacites-institutionnelles"
-              className="inline-flex items-center gap-2 text-sm font-bold text-secondary hover:underline"
+              className="inline-flex items-center gap-2 text-sm font-bold text-secondaryText hover:underline"
             >
               <span>Nos capacités institutionnelles &amp; conformité fiduciaire</span>
               <ArrowRight size={14} />

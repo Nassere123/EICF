@@ -5,7 +5,7 @@ import Link from 'next/link'
 import {
   X,
   Send,
-  Bot,
+  MessageCircle,
   RotateCcw,
 } from 'lucide-react'
 import { answer, type AskAnswer } from '@/lib/ask-engine'
@@ -99,7 +99,7 @@ export function AskEicf() {
           title="Ouvrir l’assistant intelligent EICF"
         >
           <div className="orb">
-            <Bot size={24} />
+            <MessageCircle size={22} />
           </div>
         </button>
       )}
@@ -110,7 +110,7 @@ export function AskEicf() {
           {/* En-tête */}
           <div className="ask-head">
             <div className="orb">
-              <Bot size={22} />
+              <MessageCircle size={20} />
             </div>
             <div>
               <h3 id="ask-title">ASK EICF</h3>

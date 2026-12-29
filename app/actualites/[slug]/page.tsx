@@ -156,7 +156,7 @@ export default async function ActualiteDetailPage({
                     </div>
                   </div>
 
-                  <span className="inline-flex items-center gap-1.5 text-emerald-800 bg-emerald-50 px-3 py-1 rounded-full font-semibold border border-emerald-200">
+                  <span className="inline-flex items-center gap-1.5 text-primary bg-background px-3 py-1 rounded font-semibold border border-black/10">
                     <CheckCircle2 size={13} />
                     <span>Information documentée de terrain</span>
                   </span>
@@ -164,7 +164,7 @@ export default async function ActualiteDetailPage({
 
                 {/* CALLOUT FAITS SAILLANTS (KEY POINTS) */}
                 {article.keyPoints && article.keyPoints.length > 0 && (
-                  <div className="mb-8 p-6 rounded-2xl bg-secondary/15 border-l-4 border-secondary">
+                  <div className="mb-8 p-6 rounded-lg bg-accent/50 border border-black/10">
                     <h3 className="text-xs sm:text-sm font-extrabold uppercase tracking-wider text-textDark mb-3 flex items-center gap-2">
                       <CheckCircle2 size={16} className="text-primary" />
                       <span>Faits saillants &amp; Chiffres clés</span>
@@ -192,9 +192,9 @@ export default async function ActualiteDetailPage({
 
                 {/* PROJET ASSOCIÉ (AVEC RESPECT DE LA CONFIDENTIALITÉ BUDGÉTAIRE) */}
                 {relatedProject && (
-                  <div className="mt-12 p-6 sm:p-8 rounded-2xl bg-background border-l-4 border-primary flex flex-col sm:flex-row justify-between items-start sm:items-center gap-5">
+                  <div className="mt-12 p-6 sm:p-8 rounded-lg bg-background border border-black/10 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-5">
                     <div>
-                      <span className="inline-block bg-secondary/25 text-textDark px-3 py-0.5 rounded-full text-[11px] font-extrabold uppercase tracking-wider mb-2">
+                      <span className="inline-block bg-secondary/25 text-textDark px-3 py-0.5 rounded-full text-xs font-extrabold uppercase tracking-wider mb-2">
                         Projet terrain associé
                       </span>
                       <h3 className="text-xl font-heading font-bold text-textDark">
@@ -285,7 +285,7 @@ export default async function ActualiteDetailPage({
                       href={`/actualites/${o.slug}`}
                       className="block p-4 rounded-2xl bg-background hover:bg-primary/5 border border-black/5 transition-colors group"
                     >
-                      <span className="inline-block bg-secondary/25 text-textDark px-2.5 py-0.5 rounded-full text-[10px] font-extrabold uppercase tracking-wider mb-1.5">
+                      <span className="inline-block bg-secondary/25 text-textDark px-2.5 py-0.5 rounded-full text-xs font-extrabold uppercase tracking-wider mb-1.5">
                         {o.category}
                       </span>
                       <strong className="block text-sm font-heading font-bold text-textDark group-hover:text-primary transition-colors leading-snug">

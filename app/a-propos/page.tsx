@@ -74,24 +74,23 @@ export default function AProposPage() {
       <section className="py-24 bg-white" id="mot-du-president">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
-            {/* Portrait officiel avec cadre pivoté */}
+            {/* Portrait officiel */}
             <div className="lg:col-span-5 relative">
-              <div className="hidden sm:block absolute -inset-4 bg-primary/10 rounded-3xl -rotate-2 -z-0" />
-              <div className="relative rounded-2xl overflow-hidden shadow-2xl border-4 border-white bg-primary">
+              <div className="relative rounded-xl overflow-hidden shadow-md border border-black/10 bg-primary">
                 <img
                   src={founder.photo}
                   alt={`${founder.name} — ${founder.role}`}
                   className="w-full aspect-[3/4] object-cover object-top"
                 />
                 <div className="absolute bottom-0 left-0 right-0 p-6 bg-gradient-to-t from-black/95 via-black/70 to-transparent text-white">
-                  <span className="inline-block text-[11px] font-bold tracking-widest uppercase text-secondary mb-1">
+                  <span className="inline-block text-xs font-bold tracking-widest uppercase text-secondary mb-1">
                     {founder.role}
                   </span>
                   <h3 className="text-xl sm:text-2xl font-heading font-bold text-white">
                     {founder.name}
                   </h3>
                   <p className="text-xs text-white/80 mt-1">{founder.institution}</p>
-                  <span className="inline-block mt-2 text-[11px] font-semibold px-3 py-0.5 rounded-full bg-white/15 text-accent">
+                  <span className="inline-block mt-2 text-xs font-semibold px-3 py-0.5 rounded-full bg-white/15 text-accent">
                     {founder.since}
                   </span>
                 </div>
@@ -108,7 +107,7 @@ export default function AProposPage() {
                 <span className="italic text-primary">un avenir solidaire et durable</span>
               </h2>
 
-              <blockquote className="font-heading italic text-lg sm:text-xl text-primary border-l-4 border-secondary bg-background p-5 sm:p-6 rounded-r-2xl shadow-xs mb-6 leading-relaxed">
+              <blockquote className="font-heading italic text-lg sm:text-xl text-primary border border-black/10 bg-background p-5 sm:p-6 rounded-lg mb-6 leading-relaxed">
                 « {founder.citation} »
               </blockquote>
 
@@ -147,7 +146,7 @@ export default function AProposPage() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
             <div className="lg:col-span-6">
-              <span className="text-secondary font-bold tracking-wider uppercase text-xs sm:text-sm">
+              <span className="text-secondaryText font-bold tracking-wider uppercase text-xs sm:text-sm">
                 Notre Parcours depuis 2008
               </span>
               <h2 className="text-3xl sm:text-4xl lg:text-5xl font-heading font-bold text-textDark mt-2 mb-6">
@@ -189,8 +188,8 @@ export default function AProposPage() {
               </div>
               <div className="space-y-6">
                 {history.map((h) => (
-                  <div key={h.year} className="relative pl-7 border-l-2 border-secondary/60 pb-2">
-                    <span className="absolute -left-[9px] top-1 w-4 h-4 rounded-full bg-white border-4 border-secondary" />
+                  <div key={h.year} className="relative pl-7 border-l border-black/15 pb-2">
+                    <span className="absolute -left-[5px] top-1.5 w-2.5 h-2.5 rounded-full bg-primary" />
                     <div className="flex items-center gap-3 flex-wrap">
                       <span className="font-heading font-bold text-primary text-lg">{h.year}</span>
                       <span className="font-semibold text-textDark text-sm">{h.title}</span>
@@ -220,7 +219,7 @@ export default function AProposPage() {
       <section className="py-24 bg-white" id="vision">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-3xl mx-auto mb-16">
-            <span className="text-secondary font-bold tracking-wider uppercase text-xs sm:text-sm">
+            <span className="text-secondaryText font-bold tracking-wider uppercase text-xs sm:text-sm">
               Boussole Institutionnelle
             </span>
             <h2 className="text-3xl sm:text-4xl lg:text-5xl font-heading font-bold text-textDark mt-2">
@@ -232,9 +231,9 @@ export default function AProposPage() {
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-12">
             <div
               data-reveal
-              className="bg-background rounded-3xl p-8 sm:p-10 border border-black/5 border-l-4 border-l-secondary shadow-xs"
+              className="bg-background rounded-xl p-8 sm:p-10 border border-black/10"
             >
-              <div className="inline-flex items-center gap-2 bg-secondary/25 text-textDark px-3.5 py-1 rounded-full text-xs font-extrabold uppercase tracking-wider mb-4">
+              <div className="inline-flex items-center gap-2 text-primary text-xs font-bold uppercase tracking-wider mb-4">
                 <Compass size={14} />
                 <span>Notre Vision</span>
               </div>
@@ -248,9 +247,9 @@ export default function AProposPage() {
 
             <div
               data-reveal
-              className="bg-background rounded-3xl p-8 sm:p-10 border border-black/5 border-l-4 border-l-primary shadow-xs"
+              className="bg-background rounded-xl p-8 sm:p-10 border border-black/10"
             >
-              <div className="inline-flex items-center gap-2 bg-primary/10 text-primary px-3.5 py-1 rounded-full text-xs font-extrabold uppercase tracking-wider mb-4">
+              <div className="inline-flex items-center gap-2 text-primary text-xs font-bold uppercase tracking-wider mb-4">
                 <HeartHandshake size={14} />
                 <span>Notre Mission</span>
               </div>
@@ -288,7 +287,7 @@ export default function AProposPage() {
       <section className="py-24 bg-background" id="approche">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-3xl mx-auto mb-16">
-            <span className="text-secondary font-bold tracking-wider uppercase text-xs sm:text-sm">
+            <span className="text-secondaryText font-bold tracking-wider uppercase text-xs sm:text-sm">
               Méthodologie de Terrain
             </span>
             <h2 className="text-3xl sm:text-4xl lg:text-5xl font-heading font-bold text-textDark mt-2">
@@ -326,10 +325,10 @@ export default function AProposPage() {
                 className="bg-white p-7 rounded-2xl border border-black/5 shadow-xs hover:shadow-lg transition-all text-center"
               >
                 <div
-                  className={`w-14 h-14 mx-auto rounded-full flex items-center justify-center text-xl font-heading font-bold mb-5 shadow-md ${
+                  className={`w-14 h-14 mx-auto rounded-full flex items-center justify-center text-xl font-heading font-bold mb-5 ${
                     idx === 0
                       ? 'bg-primary text-white'
-                      : 'bg-background border-2 border-primary text-primary'
+                      : 'bg-background border border-black/15 text-primary'
                   }`}
                 >
                   {step.num}
@@ -350,7 +349,7 @@ export default function AProposPage() {
           {/* 4. LES 5 DÉPARTEMENTS ET LEURS RESPONSABILITÉS */}
           <div className="mb-16">
             <div className="text-center max-w-2xl mx-auto mb-10">
-              <span className="text-secondary font-bold tracking-wider uppercase text-xs">
+              <span className="text-secondaryText font-bold tracking-wider uppercase text-xs">
                 Missions & Fonctions Opérationnelles
               </span>
               <h3 className="text-2xl sm:text-3xl font-heading font-bold text-textDark mt-1">
@@ -370,7 +369,7 @@ export default function AProposPage() {
                   }`}
                 >
                   <div>
-                    <div className={`text-xs font-bold uppercase tracking-wider mb-2 ${idx === 0 ? 'text-secondary' : 'text-primary'}`}>
+                    <div className={`text-xs font-bold uppercase tracking-wider mb-2 ${idx === 0 ? 'text-secondaryText' : 'text-primary'}`}>
                       Département {idx + 1}
                     </div>
                     <h4 className={`text-lg font-heading font-bold mb-4 ${idx === 0 ? 'text-white' : 'text-textDark'}`}>
@@ -393,7 +392,7 @@ export default function AProposPage() {
           {/* 5. ORGANIGRAMME HIÉRARCHIQUE & FONCTIONNEL */}
           <div className="bg-background rounded-3xl p-8 sm:p-12 border border-black/5 shadow-xs">
             <div className="text-center max-w-2xl mx-auto mb-8">
-              <span className="text-secondary font-bold tracking-wider uppercase text-xs">Architecture Organisationnelle</span>
+              <span className="text-secondaryText font-bold tracking-wider uppercase text-xs">Architecture Organisationnelle</span>
               <h3 className="text-2xl font-heading font-bold text-textDark mt-1">
                 Organigramme fonctionnel et statutaire d’EICF
               </h3>
@@ -417,7 +416,7 @@ export default function AProposPage() {
                   <div className="org-node" style={{ background: 'var(--green-2)' }}>
                     2. Conseil d’Administration (Supervision & Stratégie)
                   </div>
-                  <div className="px-4 py-2 rounded-xl bg-white border border-dashed border-secondary text-xs text-textDark font-semibold shadow-xs">
+                  <div className="px-4 py-2 rounded-lg bg-white border border-black/15 text-xs text-textDark font-semibold">
                     ⚖️ Commissariat aux Comptes & Audit Externe
                   </div>
                 </div>
@@ -466,7 +465,7 @@ export default function AProposPage() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
             <div className="lg:col-span-7">
-              <span className="text-secondary font-bold tracking-wider uppercase text-xs sm:text-sm">
+              <span className="text-secondaryText font-bold tracking-wider uppercase text-xs sm:text-sm">
                 Présence Permanente
               </span>
               <h2 className="text-3xl sm:text-4xl font-heading font-bold text-textDark mt-2 mb-4">
@@ -521,7 +520,7 @@ export default function AProposPage() {
             </div>
 
             <div className="lg:col-span-5">
-              <div className="relative rounded-3xl overflow-hidden shadow-2xl border-4 border-white">
+              <div className="relative rounded-xl overflow-hidden shadow-md border border-black/10">
                 <img
                   src={images.femmes}
                   alt="Femmes réunies en coopérative en Côte d'Ivoire"
@@ -545,7 +544,7 @@ export default function AProposPage() {
       <section className="py-24 bg-white" id="engagements">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-3xl mx-auto mb-16">
-            <span className="text-secondary font-bold tracking-wider uppercase text-xs sm:text-sm">
+            <span className="text-secondaryText font-bold tracking-wider uppercase text-xs sm:text-sm">
               Éthique & Conformité
             </span>
             <h2 className="text-3xl sm:text-4xl lg:text-5xl font-heading font-bold text-textDark mt-2">
@@ -606,7 +605,7 @@ export default function AProposPage() {
               <span className="text-secondary font-bold uppercase tracking-wider text-xs block mb-2">
                 Rigueur Fiduciaire &amp; Gestion Bailleurs
               </span>
-              <h3 className="font-serif text-2xl sm:text-3xl font-bold mb-3">
+              <h3 className="font-heading text-2xl sm:text-3xl font-bold mb-3">
                 Découvrez nos 7 piliers de capacités institutionnelles
               </h3>
               <p className="text-white/80 text-sm sm:text-base leading-relaxed">

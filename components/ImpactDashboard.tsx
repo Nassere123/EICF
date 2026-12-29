@@ -45,13 +45,13 @@ export function ImpactDashboard({ showHero = false }: ImpactDashboardProps) {
           data-reveal
           className="kpi-card bg-white rounded-2xl p-5 border border-black/5 shadow-xs hover:shadow-md transition-all"
         >
-          <span className="text-[11px] font-extrabold uppercase tracking-wider text-secondary">
+          <span className="text-xs font-extrabold uppercase tracking-wider text-secondary">
             Bénéficiaires directs
           </span>
           <strong className="text-2xl sm:text-3xl font-heading font-bold text-primary mt-1 block">
             <CountUp value={globalStats.beneficiairesDirects} suffix="+" />
           </strong>
-          <p className="text-[11px] text-muted mt-1 leading-tight">
+          <p className="text-xs text-muted mt-1 leading-tight">
             Uniques sans double comptage (165 000+ touchés au total)
           </p>
         </div>
@@ -60,13 +60,13 @@ export function ImpactDashboard({ showHero = false }: ImpactDashboardProps) {
           data-reveal
           className="kpi-card bg-white rounded-2xl p-5 border border-black/5 shadow-xs hover:shadow-md transition-all"
         >
-          <span className="text-[11px] font-extrabold uppercase tracking-wider text-secondary">
+          <span className="text-xs font-extrabold uppercase tracking-wider text-secondary">
             Années d’expérience
           </span>
           <strong className="text-2xl sm:text-3xl font-heading font-bold text-primary mt-1 block">
             <CountUp value={globalStats.anneesExperience} suffix="+" />
           </strong>
-          <p className="text-[11px] text-muted mt-1 leading-tight">
+          <p className="text-xs text-muted mt-1 leading-tight">
             Action continue depuis le 1er fév. 2008
           </p>
         </div>
@@ -75,13 +75,13 @@ export function ImpactDashboard({ showHero = false }: ImpactDashboardProps) {
           data-reveal
           className="kpi-card bg-white rounded-2xl p-5 border border-black/5 shadow-xs hover:shadow-md transition-all"
         >
-          <span className="text-[11px] font-extrabold uppercase tracking-wider text-secondary">
+          <span className="text-xs font-extrabold uppercase tracking-wider text-secondary">
             Régions d’intervention
           </span>
           <strong className="text-2xl sm:text-3xl font-heading font-bold text-primary mt-1 block">
             <CountUp value={globalStats.regions} />
           </strong>
-          <p className="text-[11px] text-muted mt-1 leading-tight">
+          <p className="text-xs text-muted mt-1 leading-tight">
             Présence territoriale nationale
           </p>
         </div>
@@ -90,13 +90,13 @@ export function ImpactDashboard({ showHero = false }: ImpactDashboardProps) {
           data-reveal
           className="kpi-card bg-white rounded-2xl p-5 border border-black/5 shadow-xs hover:shadow-md transition-all"
         >
-          <span className="text-[11px] font-extrabold uppercase tracking-wider text-secondary">
+          <span className="text-xs font-extrabold uppercase tracking-wider text-secondary">
             Villages bénéficiaires
           </span>
           <strong className="text-2xl sm:text-3xl font-heading font-bold text-primary mt-1 block">
             <CountUp value={globalStats.villages} suffix="+" />
           </strong>
-          <p className="text-[11px] text-muted mt-1 leading-tight">
+          <p className="text-xs text-muted mt-1 leading-tight">
             Comités de développement mobilisés
           </p>
         </div>
@@ -105,13 +105,13 @@ export function ImpactDashboard({ showHero = false }: ImpactDashboardProps) {
           data-reveal
           className="kpi-card bg-white rounded-2xl p-5 border border-black/5 shadow-xs hover:shadow-md transition-all"
         >
-          <span className="text-[11px] font-extrabold uppercase tracking-wider text-secondary">
+          <span className="text-xs font-extrabold uppercase tracking-wider text-secondary">
             Projets réalisés
           </span>
           <strong className="text-2xl sm:text-3xl font-heading font-bold text-primary mt-1 block">
             <CountUp value={globalStats.projets} suffix="+" />
           </strong>
-          <p className="text-[11px] text-muted mt-1 leading-tight">
+          <p className="text-xs text-muted mt-1 leading-tight">
             {globalStats.projetsEnCours} en cours · {globalStats.projetsAcheves} achevés
           </p>
         </div>
@@ -120,13 +120,13 @@ export function ImpactDashboard({ showHero = false }: ImpactDashboardProps) {
           data-reveal
           className="kpi-card bg-white rounded-2xl p-5 border border-black/5 shadow-xs hover:shadow-md transition-all"
         >
-          <span className="text-[11px] font-extrabold uppercase tracking-wider text-secondary">
+          <span className="text-xs font-extrabold uppercase tracking-wider text-secondary">
             Bailleurs mobilisés
           </span>
           <strong className="text-2xl sm:text-3xl font-heading font-bold text-primary mt-1 block">
             <CountUp value={globalStats.bailleursMobilises} suffix="+" />
           </strong>
-          <p className="text-[11px] text-muted mt-1 leading-tight">
+          <p className="text-xs text-muted mt-1 leading-tight">
             Partenaires multilatéraux & bilatéraux
           </p>
         </div>
@@ -175,7 +175,7 @@ export function ImpactDashboard({ showHero = false }: ImpactDashboardProps) {
                   </span>
                 </div>
               </div>
-              <div className="text-xs bg-secondary/15 text-textDark font-medium px-3.5 py-1.5 rounded-full inline-flex items-center gap-1.5 self-start sm:self-auto border border-secondary/20">
+              <div className="text-xs bg-background text-textDark font-medium px-3.5 py-1.5 rounded inline-flex items-center gap-1.5 self-start sm:self-auto border border-black/10">
                 <span className="font-bold text-primary">📁 Projets :</span>
                 <span>{group.contributingProjects}</span>
               </div>
@@ -194,7 +194,7 @@ export function ImpactDashboard({ showHero = false }: ImpactDashboardProps) {
                         {kpi.label}
                       </span>
                       {kpi.typeBeneficiaire && (
-                        <span className="inline-block mt-1 text-[10px] font-semibold text-primary bg-primary/10 px-2 py-0.5 rounded-full">
+                        <span className="inline-block mt-1 text-xs font-semibold text-primary bg-primary/10 px-2 py-0.5 rounded-full">
                           {kpi.typeBeneficiaire}
                         </span>
                       )}
@@ -205,7 +205,7 @@ export function ImpactDashboard({ showHero = false }: ImpactDashboardProps) {
                     </strong>
 
                     <div className="pt-2 border-t border-black/5">
-                      <div className="flex justify-between text-[11px] font-bold text-muted mb-1.5">
+                      <div className="flex justify-between text-xs font-bold text-muted mb-1.5">
                         <span>Cible : {formatNumber(kpi.target)}</span>
                         <span className="text-primary">{percent}%</span>
                       </div>

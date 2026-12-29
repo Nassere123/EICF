@@ -285,7 +285,7 @@ export default async function ProjetDetailPage({
                     {project.lecons.map((l, i) => (
                       <div
                         key={i}
-                        className="p-5 rounded-2xl bg-background border-l-4 border-secondary flex items-start gap-3.5"
+                        className="p-5 rounded-lg bg-background border border-black/10 flex items-start gap-3.5"
                       >
                         <Lightbulb
                           size={20}
@@ -417,7 +417,7 @@ export default async function ProjetDetailPage({
                 {/* Bailleurs & Partenaires associés */}
                 {projectPartners.length > 0 && (
                   <div className="mt-6 pt-5 border-t border-black/5">
-                    <span className="text-[11px] font-extrabold uppercase tracking-wider text-muted block mb-3">
+                    <span className="text-xs font-extrabold uppercase tracking-wider text-muted block mb-3">
                       Partenaires & Bailleurs associés
                     </span>
                     <div className="space-y-2.5">
@@ -442,7 +442,7 @@ export default async function ProjetDetailPage({
                             <strong className="text-xs font-bold text-textDark block truncate">
                               {pt.name}
                             </strong>
-                            <small className="text-[11px] text-muted block">
+                            <small className="text-xs text-muted block">
                               {pt.type}
                             </small>
                           </div>

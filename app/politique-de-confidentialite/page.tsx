@@ -138,7 +138,7 @@ export default function PolitiqueConfidentialitePage() {
                   <p className="text-xs text-muted">
                     Nom, prénom, adresse email professionnelle, téléphone, nom de l’organisation et descriptif de la requête.
                   </p>
-                  <span className="inline-block text-[11px] font-semibold text-emerald-800 bg-emerald-50 px-2 py-0.5 rounded">
+                  <span className="inline-block text-xs font-semibold text-emerald-800 bg-emerald-50 px-2 py-0.5 rounded">
                     Finalité : Réponse institutionnelle sous 48h ouvrées
                   </span>
                 </div>
@@ -150,7 +150,7 @@ export default function PolitiqueConfidentialitePage() {
                   <p className="text-xs text-muted">
                     Curriculum Vitae, lettre de motivation, expertise sectorielle et coordonnées de contact.
                   </p>
-                  <span className="inline-block text-[11px] font-semibold text-emerald-800 bg-emerald-50 px-2 py-0.5 rounded">
+                  <span className="inline-block text-xs font-semibold text-emerald-800 bg-emerald-50 px-2 py-0.5 rounded">
                     Finalité : Évaluation des compétences et recrutement
                   </span>
                 </div>
@@ -162,7 +162,7 @@ export default function PolitiqueConfidentialitePage() {
                   <p className="text-xs text-muted">
                     Nom, institution mandante, courriel officiel et objet de la mission d’audit préalable.
                   </p>
-                  <span className="inline-block text-[11px] font-semibold text-emerald-800 bg-emerald-50 px-2 py-0.5 rounded">
+                  <span className="inline-block text-xs font-semibold text-emerald-800 bg-emerald-50 px-2 py-0.5 rounded">
                     Finalité : Traçabilité et conformité fiduciaire bailleur
                   </span>
                 </div>
@@ -174,7 +174,7 @@ export default function PolitiqueConfidentialitePage() {
                   <p className="text-xs text-muted">
                     Adresse email uniquement. Aucun profilage publicitaire tiers n’est opéré.
                   </p>
-                  <span className="inline-block text-[11px] font-semibold text-emerald-800 bg-emerald-50 px-2 py-0.5 rounded">
+                  <span className="inline-block text-xs font-semibold text-emerald-800 bg-emerald-50 px-2 py-0.5 rounded">
                     Finalité : Envoi trimestriel des résultats de terrain
                   </span>
                 </div>

@@ -1,17 +1,16 @@
 'use client'
 
-import { useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import Link from 'next/link'
+import { Modal } from '@/components/Modal'
 import {
   Download,
   FileText,
   Search,
-  Sparkles,
   Play,
   Image as ImageIcon,
   ArrowRight,
   Check,
-  Bot,
   Lock,
   ShieldCheck,
   Scale,
@@ -28,7 +27,7 @@ import {
   HelpCircle,
 } from 'lucide-react'
 import {
-  documents,
+  documents as staticDocuments,
   docTypes,
   documentCategories,
   media,
@@ -37,6 +36,7 @@ import {
   images,
 } from '@/lib/data'
 import { answer, normalize } from '@/lib/ask-engine'
+import { useLiveContent, mergeDocuments } from '@/lib/useLiveContent'
 
 const aiSampleQueries = [
   'Quels sont les rapports d’audit financier disponibles ?',
@@ -46,11 +46,43 @@ const aiSampleQueries = [
 ]
 
 export default function MediathequePage() {
+  const { documents: liveDocs } = useLiveContent()
+  const documents = useMemo(() => mergeDocuments(staticDocuments, liveDocs), [liveDocs])
+
   const [activeTab, setActiveTab] = useState<'documents' | 'multimedia'>('documents')
   const [selectedCategory, setSelectedCategory] = useState<string>('all')
   const [selectedAccess, setSelectedAccess] = useState<'all' | 'public' | 'sur-demande'>('all')
   const [search, setSearch] = useState('')
   const [downloadSuccess, setDownloadSuccess] = useState<string | null>(null)
+
+  useEffect(() => {
+    if (typeof window === 'undefined') return
+    const params = new URLSearchParams(window.location.search)
+    const docParam = params.get('doc')
+    const catParam = params.get('cat')
+    const qParam = params.get('q')
+    const accessParam = params.get('access')
+    if (catParam) setSelectedCategory(catParam)
+    if (qParam) setSearch(qParam)
+    if (accessParam === 'public' || accessParam === 'sur-demande') setSelectedAccess(accessParam)
+    if (docParam) {
+      const targetDoc = documents.find((d) => d.slug === docParam)
+      if (targetDoc) {
+        if (targetDoc.fileUrl) setSearch(targetDoc.code)
+        else setRequestModalDoc(targetDoc)
+      }
+    }
+  }, [documents])
+
+  useEffect(() => {
+    if (typeof window === 'undefined') return
+    const params = new URLSearchParams()
+    if (selectedCategory !== 'all') params.set('cat', selectedCategory)
+    if (selectedAccess !== 'all') params.set('access', selectedAccess)
+    if (search.trim()) params.set('q', search.trim())
+    const qs = params.toString()
+    window.history.replaceState(null, '', qs ? `?${qs}` : window.location.pathname)
+  }, [selectedCategory, selectedAccess, search])
 
   // État du modal de demande institutionnelle (pour documents sur demande)
   const [requestModalDoc, setRequestModalDoc] = useState<DocumentItem | null>(null)
@@ -211,33 +243,34 @@ export default function MediathequePage() {
       {/* BANDEAU DE SYNTHÈSE DU CENTRE DOCUMENTAIRE */}
       <section className="bg-white border-b border-border py-8">
         <div className="container">
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
-            <div className="p-4 rounded-xl bg-background border border-border/60">
-              <span className="block font-serif text-3xl font-extrabold text-primary">{documents.length}</span>
+          <h2 className="sr-only">Synthèse du centre documentaire</h2>
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-4 sm:gap-6 text-center">
+            <div className="p-3 sm:p-4 rounded-xl bg-background border border-border/60 min-w-0">
+              <span className="block font-heading text-2xl sm:text-3xl font-extrabold text-primary tabular-nums">{documents.length}</span>
               <span className="text-xs uppercase font-semibold text-muted tracking-wider block mt-1">
                 Documents certifiés
               </span>
               <p className="text-xs text-textDark/80 mt-1">Gouvernance, audits &amp; projets</p>
             </div>
 
-            <div className="p-4 rounded-xl bg-background border border-border/60">
-              <span className="block font-serif text-3xl font-extrabold text-secondary">100 %</span>
+            <div className="p-3 sm:p-4 rounded-xl bg-background border border-border/60 min-w-0">
+              <span className="block font-heading text-2xl sm:text-3xl font-extrabold text-secondaryText tabular-nums">100 %</span>
               <span className="text-xs uppercase font-semibold text-muted tracking-wider block mt-1">
                 Audits Sans Réserve
               </span>
               <p className="text-xs text-textDark/80 mt-1">États financiers certifiés</p>
             </div>
 
-            <div className="p-4 rounded-xl bg-background border border-border/60">
-              <span className="block font-serif text-3xl font-extrabold text-primary">PSEA &amp; MGP</span>
+            <div className="p-3 sm:p-4 rounded-xl bg-background border border-border/60 min-w-0">
+              <span className="block font-heading text-xl sm:text-2xl md:text-3xl font-extrabold text-primary leading-tight">PSEA &amp; MGP</span>
               <span className="text-xs uppercase font-semibold text-muted tracking-wider block mt-1">
                 Sauvegardes Éthiques
               </span>
               <p className="text-xs text-textDark/80 mt-1">Accès public et téléchargeable</p>
             </div>
 
-            <div className="p-4 rounded-xl bg-background border border-border/60">
-              <span className="block font-serif text-3xl font-extrabold text-primary">SYSCOHADA</span>
+            <div className="p-3 sm:p-4 rounded-xl bg-background border border-border/60 min-w-0">
+              <span className="block font-heading text-lg sm:text-2xl md:text-3xl font-extrabold text-primary leading-tight break-words">SYSCOHADA</span>
               <span className="text-xs uppercase font-semibold text-muted tracking-wider block mt-1">
                 Manuels de Gestion
               </span>
@@ -249,7 +282,7 @@ export default function MediathequePage() {
 
       {/* NOTIFICATION FLOTTANTE DE TÉLÉCHARGEMENT EFFECTIF */}
       {downloadSuccess && (
-        <div className="fixed top-24 right-6 z-50 px-6 py-4 rounded-2xl bg-primary text-white shadow-2xl flex items-center gap-3 text-sm animate-in fade-in slide-in-from-top-3 border border-secondary/40">
+        <div className="fixed top-24 right-6 z-50 px-6 py-4 rounded-lg bg-primary text-white shadow-lg flex items-center gap-3 text-sm animate-in fade-in slide-in-from-top-3">
           <CheckCircle2 size={20} className="text-secondary shrink-0" />
           <div>
             <strong className="block font-semibold">Téléchargement en cours :</strong>
@@ -285,7 +318,6 @@ export default function MediathequePage() {
 
               <div className="search-hints justify-center mt-3">
                 <span className="inline-flex items-center gap-1.5 text-xs text-muted">
-                  <Sparkles size={13} className="text-secondary" />
                   Suggestions :
                 </span>
                 {aiSampleQueries.map((q) => (
@@ -302,9 +334,8 @@ export default function MediathequePage() {
 
               {/* RÉPONSE SYNTHÉTIQUE IA ISSUE DE LA BASE DOCUMENTAIRE VALIDÉE */}
               {aiInsight && (
-                <div className="mt-6 p-6 rounded-2xl bg-white border-l-4 border-secondary shadow-md text-left">
-                  <div className="flex items-center gap-2 text-xs font-extrabold uppercase tracking-wider text-primary mb-2">
-                    <Bot size={16} className="text-secondary" />
+                <div className="mt-6 p-6 rounded-lg bg-white border border-black/10 text-left">
+                  <div className="flex items-center gap-2 text-xs font-bold text-primary mb-2">
                     <span>Réponse documentaire certifiée EICF</span>
                   </div>
                   <p className="text-textDark text-sm sm:text-base font-medium leading-relaxed">
@@ -322,7 +353,7 @@ export default function MediathequePage() {
                   )}
                   {aiInsight.sources.length > 0 && (
                     <div className="mt-4 pt-3 border-t border-border flex flex-wrap items-center gap-2">
-                      <span className="text-[11px] font-bold uppercase tracking-wider text-muted">
+                      <span className="text-xs font-bold uppercase tracking-wider text-muted">
                         Documents &amp; fiches associés :
                       </span>
                       {aiInsight.sources.map((s, i) => (
@@ -343,47 +374,35 @@ export default function MediathequePage() {
 
             {/* FILTRES PAR CATÉGORIES INSTITUTIONNELLES & ACCÈS */}
             <div className="space-y-4 mb-10">
-              {/* Filtre par catégorie */}
-              <div className="flex justify-center flex-wrap gap-2">
-                {documentCategories.map((cat) => {
-                  const count =
-                    cat.id === 'all'
-                      ? documents.length
-                      : documents.filter((d) => d.category === cat.id).length
-                  return (
-                    <button
-                      key={cat.id}
-                      type="button"
-                      onClick={() => setSelectedCategory(cat.id)}
-                      className={`px-4 py-2 rounded text-xs sm:text-sm font-semibold transition-all inline-flex items-center gap-2 border ${
-                        selectedCategory === cat.id
-                          ? 'bg-secondary text-textDark border-secondary font-bold shadow-xs'
-                          : 'bg-[#FBF8F3] text-textDark/85 border-black/10 hover:bg-white hover:border-black/20'
-                      }`}
-                    >
-                      <span>{cat.label}</span>
-                      <span
-                        className={`text-[11px] px-2 py-0.5 rounded ${
-                          selectedCategory === cat.id ? 'bg-black/12 text-textDark font-bold' : 'bg-black/5 text-muted'
-                        }`}
-                      >
-                        {count}
-                      </span>
-                    </button>
-                  )
-                })}
-              </div>
+              {/* Filtre par catégorie (select accessible) + niveau d'accès (cibles >= 44px) */}
+              <div className="flex flex-wrap justify-center items-center gap-3 text-xs sm:text-sm">
+                <label className="sr-only" htmlFor="doc-category-filter">Catégorie documentaire</label>
+                <select
+                  id="doc-category-filter"
+                  value={selectedCategory}
+                  onChange={(e) => setSelectedCategory(e.target.value)}
+                  className="min-h-[44px] px-4 py-2 rounded-lg border border-border bg-white text-textDark font-semibold"
+                >
+                  {documentCategories.map((cat) => {
+                    const count =
+                      cat.id === 'all'
+                        ? documents.length
+                        : documents.filter((d) => d.category === cat.id).length
+                    return (
+                      <option key={cat.id} value={cat.id}>
+                        {cat.label} ({count})
+                      </option>
+                    )
+                  })}
+                </select>
 
-              {/* Filtre par niveau de confidentialité */}
-              <div className="flex justify-center items-center gap-2 text-xs">
-                <span className="text-muted font-bold uppercase tracking-wider mr-2">Niveau d’accès :</span>
                 <button
                   type="button"
                   onClick={() => setSelectedAccess('all')}
-                  className={`px-3 py-1.5 rounded font-medium transition-all ${
+                  className={`min-h-[44px] px-4 py-2 rounded-lg font-semibold transition-all border ${
                     selectedAccess === 'all'
-                      ? 'bg-secondary text-textDark font-bold'
-                      : 'bg-white text-muted hover:text-textDark border border-border'
+                      ? 'bg-secondary text-textDark border-secondary font-bold'
+                      : 'bg-white text-primary hover:bg-background border-border'
                   }`}
                 >
                   Tous ({documents.length})
@@ -391,10 +410,10 @@ export default function MediathequePage() {
                 <button
                   type="button"
                   onClick={() => setSelectedAccess('public')}
-                  className={`px-3 py-1.5 rounded font-medium transition-all inline-flex items-center gap-1.5 ${
+                  className={`min-h-[44px] px-4 py-2 rounded-lg font-semibold transition-all inline-flex items-center gap-1.5 border ${
                     selectedAccess === 'public'
-                      ? 'bg-primary text-white font-bold'
-                      : 'bg-white text-muted hover:text-textDark border border-border'
+                      ? 'bg-primary text-white border-primary font-bold'
+                      : 'bg-white text-primary hover:bg-background border-border'
                   }`}
                 >
                   <span className="w-2 h-2 rounded-full bg-emerald-500" />
@@ -403,15 +422,19 @@ export default function MediathequePage() {
                 <button
                   type="button"
                   onClick={() => setSelectedAccess('sur-demande')}
-                  className={`px-3 py-1.5 rounded font-medium transition-all inline-flex items-center gap-1.5 ${
+                  className={`min-h-[44px] px-4 py-2 rounded-lg font-semibold transition-all inline-flex items-center gap-1.5 border ${
                     selectedAccess === 'sur-demande'
-                      ? 'bg-amber-700 text-white font-bold'
-                      : 'bg-white text-muted hover:text-textDark border border-border'
+                      ? 'bg-amber-700 text-white border-amber-700 font-bold'
+                      : 'bg-white text-primary hover:bg-background border-border'
                   }`}
                 >
-                  <Lock size={12} className="text-amber-500" />
-                  <span>Accès Bailleurs sur demande ({documents.filter((d) => d.confidentiality === 'sur-demande').length})</span>
+                  <Lock size={13} />
+                  <span>Sur demande ({documents.filter((d) => d.confidentiality === 'sur-demande').length})</span>
                 </button>
+
+                <span className="text-xs text-muted font-medium ml-1" aria-live="polite">
+                  {filteredDocs.length} résultat{filteredDocs.length > 1 ? 's' : ''}
+                </span>
               </div>
             </div>
 
@@ -419,7 +442,7 @@ export default function MediathequePage() {
             {filteredDocs.length === 0 ? (
               <div className="bg-white rounded-3xl p-12 text-center border border-border max-w-xl mx-auto">
                 <FileText size={40} className="text-muted mx-auto mb-3" />
-                <h3 className="font-serif text-xl font-bold text-primary mb-2">Aucun document ne correspond</h3>
+                <h3 className="font-heading text-xl font-bold text-primary mb-2">Aucun document ne correspond</h3>
                 <p className="text-muted text-sm mb-6">
                   Modifiez vos critères de recherche ou réinitialisez les filtres.
                 </p>
@@ -442,35 +465,34 @@ export default function MediathequePage() {
                   return (
                     <div
                       key={doc.slug}
-                      className="bg-white rounded-2xl p-6 border border-border hover:border-secondary transition-all shadow-sm flex flex-col justify-between group"
+                      className="bg-white rounded-xl p-6 border border-border hover:border-black/25 transition-all flex flex-col justify-between group"
                     >
                       <div>
                         {/* EN-TÊTE DE CARTE : BADGES */}
                         <div className="flex items-center justify-between gap-2 mb-3">
-                          <span className="px-2.5 py-1 rounded-md bg-primary/10 text-primary text-[11px] font-bold tracking-wider uppercase">
+                          <span className="px-2.5 py-1 rounded-md bg-primary/10 text-primary text-xs font-bold tracking-wider uppercase">
                             {doc.type}
                           </span>
 
                           {isPublic ? (
-                            <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 text-[10px] font-bold uppercase">
-                              <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
+                            <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded bg-background text-primary border border-black/10 text-xs font-bold uppercase">
                               <span>Accès Libre</span>
                             </span>
                           ) : (
-                            <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-amber-50 text-amber-800 border border-amber-200 text-[10px] font-bold uppercase">
-                              <Lock size={10} className="text-amber-600" />
+                            <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded bg-accent/60 text-textDark border border-black/10 text-xs font-bold uppercase">
+                              <Lock size={10} />
                               <span>Sur demande bailleur</span>
                             </span>
                           )}
                         </div>
 
                         {/* CODE DE RÉFÉRENCE */}
-                        <span className="text-[11px] font-mono text-muted/80 block mb-1">
+                        <span className="text-xs font-mono text-muted block mb-1">
                           Réf. {doc.code}
                         </span>
 
                         {/* TITRE */}
-                        <h3 className="font-serif text-base sm:text-lg font-bold text-primary mb-2 group-hover:text-secondary transition-colors line-clamp-2">
+                        <h3 className="font-heading text-base sm:text-lg font-bold text-primary mb-2 group-hover:text-secondaryText transition-colors line-clamp-2">
                           {doc.title}
                         </h3>
 
@@ -500,7 +522,7 @@ export default function MediathequePage() {
                           <button
                             type="button"
                             onClick={() => setRequestModalDoc(doc)}
-                            className="w-full py-2.5 px-4 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-300 font-bold text-xs transition-all flex items-center justify-center gap-2"
+                            className="w-full py-2.5 px-4 rounded bg-accent/70 hover:bg-accent text-textDark border border-black/10 font-bold text-xs transition-all flex items-center justify-center gap-2"
                           >
                             <Lock size={14} className="text-amber-700" />
                             <span>Demander la transmission</span>
@@ -523,10 +545,10 @@ export default function MediathequePage() {
             {/* PHOTOTHÈQUE OFFICIELLE DE TERRAIN */}
             <div>
               <div className="mb-8">
-                <span className="text-secondary font-bold tracking-wider uppercase text-xs">
+                <span className="text-secondaryText font-bold tracking-wider uppercase text-xs">
                   Photothèque Officielle
                 </span>
-                <h2 className="font-serif text-2xl sm:text-3xl font-bold text-primary mt-1">
+                <h2 className="font-heading text-2xl sm:text-3xl font-bold text-primary mt-1">
                   Missions de terrain, cérémonies officielles et réalisations
                 </h2>
                 <p className="text-muted text-sm mt-1">
@@ -551,7 +573,7 @@ export default function MediathequePage() {
                       <p className="text-xs sm:text-sm font-medium text-textDark/90 leading-snug">
                         {ph.caption}
                       </p>
-                      <span className="text-[11px] font-bold text-secondary uppercase tracking-wider block mt-3">
+                      <span className="text-xs font-bold text-secondaryText uppercase tracking-wider block mt-3">
                         Documentation EICF Terrain
                       </span>
                     </div>
@@ -563,24 +585,26 @@ export default function MediathequePage() {
             {/* VIDÉOS DE TERRAIN */}
             <div>
               <div className="mb-8">
-                <span className="text-secondary font-bold tracking-wider uppercase text-xs">
+                <span className="text-secondaryText font-bold tracking-wider uppercase text-xs">
                   Reportages Vidéo
                 </span>
-                <h2 className="font-serif text-2xl sm:text-3xl font-bold text-primary mt-1">
+                <h2 className="font-heading text-2xl sm:text-3xl font-bold text-primary mt-1">
                   Nos projets en images animées
                 </h2>
               </div>
 
               <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
                 {media.videos.map((vid, idx) => (
-                  <div key={idx} className="video-card shadow-md rounded-2xl overflow-hidden border border-border">
-                    <img src={vid.thumb} alt={vid.title} className="w-full h-48 object-cover" />
-                    <div className="play">
-                      <Play size={22} style={{ marginLeft: '3px' }} />
+                  <div key={idx} className="bg-background rounded-2xl overflow-hidden border border-border flex flex-col">
+                    <div className="relative h-48 overflow-hidden">
+                      <img src={vid.thumb} alt={vid.title} loading="lazy" decoding="async" className="w-full h-full object-cover" />
+                      <span className="absolute top-3 left-3 px-2.5 py-1 rounded bg-primary/90 text-white text-xs font-semibold">
+                        Mise en ligne prochaine
+                      </span>
                     </div>
-                    <div className="info p-4 bg-gradient-to-t from-black/80 to-transparent">
-                      <span className="text-xs text-white/80">Durée : {vid.duration}</span>
-                      <h3 className="text-sm font-bold text-white mt-1">{vid.title}</h3>
+                    <div className="p-4 flex-1 flex flex-col justify-between">
+                      <h3 className="text-sm font-bold text-primary leading-snug">{vid.title}</h3>
+                      <span className="text-xs text-muted mt-2">Durée prévue : {vid.duration}</span>
                     </div>
                   </div>
                 ))}
@@ -590,10 +614,10 @@ export default function MediathequePage() {
             {/* SYNTHÈSES VISUELLES & INFOGRAPHIES */}
             <div>
               <div className="mb-8">
-                <span className="text-secondary font-bold tracking-wider uppercase text-xs">
+                <span className="text-secondaryText font-bold tracking-wider uppercase text-xs">
                   Synthèses Graphiques
                 </span>
-                <h2 className="font-serif text-2xl sm:text-3xl font-bold text-primary mt-1">
+                <h2 className="font-heading text-2xl sm:text-3xl font-bold text-primary mt-1">
                   Infographies &amp; fiches de synthèse
                 </h2>
               </div>
@@ -602,12 +626,12 @@ export default function MediathequePage() {
                 {media.infographies.map((info, idx) => (
                   <div
                     key={idx}
-                    className="p-6 rounded-2xl bg-paper border border-border shadow-xs hover:border-secondary transition-all"
+                    className="p-6 rounded-xl bg-paper border border-border hover:border-black/25 transition-all"
                   >
-                    <span className="text-[11px] uppercase tracking-widest text-secondary font-extrabold block mb-2">
+                    <span className="text-xs uppercase tracking-widest text-secondaryText font-extrabold block mb-2">
                       Fiche #{idx + 1}
                     </span>
-                    <h3 className="font-serif text-base font-bold text-primary mb-2">{info.title}</h3>
+                    <h3 className="font-heading text-base font-bold text-primary mb-2">{info.title}</h3>
                     <p className="text-xs text-muted leading-relaxed">{info.desc}</p>
                   </div>
                 ))}
@@ -624,7 +648,7 @@ export default function MediathequePage() {
             <span className="text-secondary font-bold uppercase tracking-wider text-xs block mb-2">
               Préqualification Bailleurs &amp; Audits
             </span>
-            <h2 className="font-serif text-2xl sm:text-3xl font-bold mb-3">
+            <h2 className="font-heading text-2xl sm:text-3xl font-bold mb-3">
               Besoin d’un audit préalable ou d’une convention de cofinancement ?
             </h2>
             <p className="text-white/80 text-sm sm:text-base leading-relaxed">
@@ -654,15 +678,14 @@ export default function MediathequePage() {
       </section>
 
       {/* MODAL DE DEMANDE DE DOCUMENT SUR DEMANDE / BAILLEUR */}
-      {requestModalDoc && (
-        <div
-          className="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto"
-          onClick={() => setRequestModalDoc(null)}
-        >
-          <div
-            className="bg-white rounded-3xl p-6 sm:p-8 max-w-lg w-full shadow-2xl border border-border relative animate-in fade-in zoom-in-95"
-            onClick={(e) => e.stopPropagation()}
-          >
+      <Modal
+        open={Boolean(requestModalDoc)}
+        onClose={() => setRequestModalDoc(null)}
+        ariaLabel="Demande d’accès institutionnel à un document"
+        panelClassName="bg-white rounded-3xl p-6 sm:p-8 max-w-lg w-full shadow-2xl border border-border"
+      >
+        {requestModalDoc && (
+          <div>
             <button
               type="button"
               onClick={() => setRequestModalDoc(null)}
@@ -677,7 +700,7 @@ export default function MediathequePage() {
                 <div className="w-16 h-16 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center mx-auto">
                   <CheckCircle2 size={32} />
                 </div>
-                <h3 className="font-serif text-2xl font-bold text-primary">Demande transmise avec succès</h3>
+                <h3 className="font-heading text-2xl font-bold text-primary">Demande transmise avec succès</h3>
                 <div className="bg-background rounded-xl p-4 text-xs text-left max-w-sm mx-auto space-y-1.5 border border-border">
                   <div className="flex justify-between">
                     <span className="text-muted">Numéro de suivi :</span>
@@ -714,7 +737,7 @@ export default function MediathequePage() {
                   <span>Document réservé aux Bailleurs &amp; Partenaires</span>
                 </div>
 
-                <h3 className="font-serif text-xl sm:text-2xl font-bold text-primary mb-2">
+                <h3 className="font-heading text-xl sm:text-2xl font-bold text-primary mb-2">
                   Demande d’accès institutionnel
                 </h3>
                 <p className="text-xs sm:text-sm text-muted mb-4">
@@ -796,7 +819,7 @@ export default function MediathequePage() {
                     </p>
                   )}
 
-                  <p className="text-[10px] text-muted leading-relaxed">
+                  <p className="text-xs text-muted leading-relaxed">
                     Les informations recueillies sont strictement confidentielles et réservées au traitement de votre demande de communication documentaire.
                   </p>
 
@@ -827,8 +850,8 @@ export default function MediathequePage() {
               </div>
             )}
           </div>
-        </div>
-      )}
+        )}
+      </Modal>
     </>
   )
 }

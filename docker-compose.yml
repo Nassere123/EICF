@@ -1,0 +1,60 @@
+services:
+  web:
+    build:
+      context: ./docker
+      dockerfile: Dockerfile
+    container_name: eicf_web
+    ports:
+      - "8088:80"
+    environment:
+      EICF_DB_HOST: db
+      EICF_DB_PORT: "3306"
+      EICF_DB_NAME: eicf_db
+      EICF_DB_USER: eicf_user
+      EICF_DB_PASS: eicf_local_pass
+      EICF_ENV: local
+    volumes:
+      - ./out:/var/www/html
+      - ./public/api:/var/www/api
+      - ./docker/uploads:/var/www/uploads
+    depends_on:
+      db:
+        condition: service_healthy
+    restart: unless-stopped
+
+  db:
+    image: mysql:8.0
+    container_name: eicf_mysql
+    environment:
+      MYSQL_DATABASE: eicf_db
+      MYSQL_USER: eicf_user
+      MYSQL_PASSWORD: eicf_local_pass
+      MYSQL_ROOT_PASSWORD: eicf_root_local_pass
+    ports:
+      - "3307:3306"
+    volumes:
+      - eicf_mysql_data:/var/lib/mysql
+      - ./docker/schema.sql:/docker-entrypoint-initdb.d/01-schema.sql:ro
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-u", "eicf_user", "-peicf_local_pass"]
+      interval: 5s
+      timeout: 5s
+      retries: 15
+    restart: unless-stopped
+
+  phpmyadmin:
+    image: phpmyadmin:5
+    container_name: eicf_pma
+    ports:
+      - "8089:80"
+    environment:
+      PMA_HOST: db
+      PMA_USER: eicf_user
+      PMA_PASSWORD: eicf_local_pass
+    depends_on:
+      db:
+        condition: service_healthy
+    restart: unless-stopped
+
+volumes:
+  eicf_mysql_data:

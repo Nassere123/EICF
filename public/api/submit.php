@@ -74,6 +74,36 @@ function log_submission(array $record): void {
     $line = json_encode($record, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) . PHP_EOL;
     @file_put_contents($target, $line, FILE_APPEND | LOCK_EX);
     @chmod($target, 0600);
+
+    // Enregistrement dans la base MySQL du back-office (best-effort : ne bloque jamais l'envoi email)
+    try {
+        require_once __DIR__ . '/db.php';
+        $pdo = eicf_db();
+        $actionType = (string)($record['action'] ?? 'contact');
+        if ($actionType === 'contact' && !empty($record['tab']) && in_array($record['tab'], ['partenariat', 'information', 'candidature'], true)) {
+            $actionType = (string)$record['tab'];
+        }
+        $meta = $record;
+        unset($meta['action'], $meta['reference'], $meta['nom'], $meta['name'], $meta['email'], $meta['telephone'], $meta['organisation'], $meta['organization'], $meta['sujet'], $meta['message'], $meta['purpose'], $meta['attachmentName'], $meta['ip'], $meta['createdAt']);
+
+        $stmt = $pdo->prepare('INSERT IGNORE INTO submissions (reference, action_type, status, nom, email, telephone, organisation, sujet, message, meta_json, attachment_name, ip_address) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)');
+        $stmt->execute([
+            (string)($record['reference'] ?? ''),
+            $actionType,
+            'nouveau',
+            (string)($record['nom'] ?? $record['name'] ?? '') ?: null,
+            (string)($record['email'] ?? ''),
+            (string)($record['telephone'] ?? '') ?: null,
+            (string)($record['organisation'] ?? $record['organization'] ?? '') ?: null,
+            (string)($record['sujet'] ?? ($record['docTitle'] ?? '')) ?: null,
+            (string)($record['message'] ?? $record['purpose'] ?? '') ?: null,
+            json_encode($meta, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES),
+            (string)($record['attachmentName'] ?? '') ?: null,
+            (string)($record['ip'] ?? '') ?: null,
+        ]);
+    } catch (Throwable $e) {
+        // Silencieux si MySQL non encore provisionné
+    }
 }
 
 function send_eicf_mail(string $subject, string $bodyText, string $replyTo, ?array $attachment = null): bool {
@@ -267,6 +297,7 @@ if ($action === 'contact') {
         'typeOrg' => $typeOrg,
         'domaineCible' => $domaineCible,
         'sujet' => $sujet,
+        'message' => $message,
         'attachmentName' => $attachment['name'] ?? null,
         'ip' => $_SERVER['REMOTE_ADDR'] ?? '',
         'createdAt' => $nowIso,

@@ -89,12 +89,16 @@ export function Header({ onOpenSearch }: HeaderProps) {
           <div className="header-actions">
             <button
               type="button"
-              className="icon-btn"
+              className="inline-flex items-center gap-2 min-h-[44px] px-3 rounded-lg border border-border bg-white/80 hover:bg-background text-primary text-xs font-semibold transition-colors"
               onClick={onOpenSearch}
-              aria-label="Rechercher sur le site"
+              aria-label="Rechercher sur le site (Ctrl+K)"
               title="Recherche (Ctrl+K)"
             >
-              <Search size={17} />
+              <Search size={16} />
+              <span className="hidden xl:inline">Rechercher</span>
+              <kbd className="hidden xl:inline px-1.5 py-0.5 rounded bg-background border border-border text-xs font-mono text-muted">
+                ⌘K
+              </kbd>
             </button>
 
             <Link href="/appels-a-partenariat" prefetch={false} className="btn btn-gold btn-sm header-cta-desktop">

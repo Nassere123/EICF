@@ -10,15 +10,15 @@ const fontHeading = Libre_Baskerville({
   subsets: ['latin'],
   weight: ['400', '700'],
   style: ['normal', 'italic'],
-  variable: '--font-heading',
+  variable: '--font-libre-baskerville',
   display: 'swap',
 })
 
 /* Texte courant & interface : Inter */
 const fontBody = Inter({
   subsets: ['latin'],
-  weight: ['300', '400', '500', '600', '700'],
-  variable: '--font-body',
+  weight: ['400', '500', '600', '700', '800'],
+  variable: '--font-inter-sans',
   display: 'swap',
 })
 

@@ -1,22 +1,42 @@
 'use client'
 
-import { useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import Link from 'next/link'
+import { Modal } from '@/components/Modal'
 import {
   MapPin,
   ArrowRight,
-  Sparkles,
+  BarChart3,
   Handshake,
+  CheckCircle2,
+  X,
 } from 'lucide-react'
 import {
-  projects,
+  projects as staticProjects,
   statusLabel,
   formatNumber,
   type ProjectStatus,
 } from '@/lib/data'
+import { useLiveContent, mergeProjects, type MergedProject } from '@/lib/useLiveContent'
 
 export default function ProjetsIndexPage() {
+  const { projects: liveProjects } = useLiveContent()
+  const projects = useMemo(() => mergeProjects(staticProjects, liveProjects), [liveProjects])
+
   const [filter, setFilter] = useState<'all' | ProjectStatus>('all')
+  const [detailProject, setDetailProject] = useState<MergedProject | null>(null)
+
+  useEffect(() => {
+    if (typeof window === 'undefined') return
+    const st = new URLSearchParams(window.location.search).get('statut')
+    if (st === 'en-cours' || st === 'acheve' || st === 'conception') setFilter(st)
+  }, [])
+
+  useEffect(() => {
+    if (typeof window === 'undefined') return
+    const qs = filter !== 'all' ? `?statut=${filter}` : ''
+    window.history.replaceState(null, '', qs || window.location.pathname)
+  }, [filter])
 
   const filtered =
     filter === 'all' ? projects : projects.filter((p) => p.status === filter)
@@ -37,8 +57,8 @@ export default function ProjetsIndexPage() {
           </span>
 
           <h1 className="display">
-            Une base structurée<br />
-            <em>de nos projets et interventions.</em>
+            Une base structurée{' '}
+            <em className="block sm:inline">de nos projets et interventions.</em>
           </h1>
 
           <p className="lead">
@@ -59,7 +79,7 @@ export default function ProjetsIndexPage() {
               href="/impact"
               className="px-7 py-3.5 bg-secondary hover:bg-secondaryHover text-textDark font-bold rounded transition-all shadow-xs inline-flex items-center gap-2 text-sm sm:text-base"
             >
-              <Sparkles size={16} />
+              <BarChart3 size={16} />
               <span>Consulter le tableau d’impact</span>
             </Link>
           </div>
@@ -125,10 +145,12 @@ export default function ProjetsIndexPage() {
                   <img
                     src={p.image}
                     alt={p.name}
+                    loading="lazy"
+                    decoding="async"
                     className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                   />
                   <span
-                    className={`absolute top-4 left-4 px-3.5 py-1 rounded-full text-[11px] font-extrabold uppercase tracking-wider shadow-sm inline-flex items-center gap-1.5 ${
+                    className={`absolute top-4 left-4 px-3.5 py-1 rounded-full text-xs font-extrabold uppercase tracking-wider shadow-sm inline-flex items-center gap-1.5 ${
                       p.status === 'en-cours'
                         ? 'bg-white/95 backdrop-blur text-primary'
                         : p.status === 'conception'
@@ -137,7 +159,7 @@ export default function ProjetsIndexPage() {
                     }`}
                   >
                     {p.status === 'en-cours' && (
-                      <span className="w-2 h-2 rounded-full bg-primary animate-pulse" />
+                      <span className="w-2 h-2 rounded-full bg-primary" />
                     )}
                     {statusLabel[p.status]}
                   </span>
@@ -173,7 +195,7 @@ export default function ProjetsIndexPage() {
 
                   <dl className="grid grid-cols-2 gap-4 pt-4 border-t border-black/5 mb-5">
                     <div>
-                      <dt className="text-[11px] uppercase tracking-wider font-bold text-muted">
+                      <dt className="text-xs uppercase tracking-wider font-bold text-muted">
                         Bénéficiaires
                       </dt>
                       <dd className="text-sm font-extrabold text-textDark mt-0.5">
@@ -181,7 +203,7 @@ export default function ProjetsIndexPage() {
                       </dd>
                     </div>
                     <div>
-                      <dt className="text-[11px] uppercase tracking-wider font-bold text-muted">
+                      <dt className="text-xs uppercase tracking-wider font-bold text-muted">
                         {p.budget ? 'Budget' : 'Exécution physique'}
                       </dt>
                       <dd className="text-sm font-extrabold text-textDark mt-0.5">
@@ -190,13 +212,24 @@ export default function ProjetsIndexPage() {
                     </div>
                   </dl>
 
-                  <Link
-                    href={`/projets-actualites/${p.slug}`}
-                    className="w-full py-3 px-5 rounded bg-primary/10 hover:bg-primary text-primary hover:text-white font-bold text-sm transition-colors inline-flex items-center justify-center gap-2 shadow-xs"
-                  >
-                    <span>Fiche projet complète</span>
-                    <ArrowRight size={14} />
-                  </Link>
+                  {p.isDynamic ? (
+                    <button
+                      type="button"
+                      onClick={() => setDetailProject(p)}
+                      className="w-full py-3 px-5 rounded bg-primary/10 hover:bg-primary text-primary hover:text-white font-bold text-sm transition-colors inline-flex items-center justify-center gap-2 shadow-xs"
+                    >
+                      <span>Fiche projet complète</span>
+                      <ArrowRight size={14} />
+                    </button>
+                  ) : (
+                    <Link
+                      href={`/projets-actualites/${p.slug}`}
+                      className="w-full py-3 px-5 rounded bg-primary/10 hover:bg-primary text-primary hover:text-white font-bold text-sm transition-colors inline-flex items-center justify-center gap-2 shadow-xs"
+                    >
+                      <span>Fiche projet complète</span>
+                      <ArrowRight size={14} />
+                    </Link>
+                  )}
                 </div>
               </div>
             ))}
@@ -226,6 +259,108 @@ export default function ProjetsIndexPage() {
           </Link>
         </div>
       </section>
+      {/* MODALE FICHE PROJET POUR PROJETS PUBLIÉS VIA LE BACK-OFFICE */}
+      <Modal
+        open={Boolean(detailProject)}
+        onClose={() => setDetailProject(null)}
+        ariaLabel={detailProject?.name || 'Fiche projet'}
+        panelClassName="bg-white rounded-3xl max-w-3xl w-full max-h-[90vh] overflow-y-auto shadow-2xl border border-border"
+      >
+        {detailProject && (
+          <div>
+            <div className="relative h-60 overflow-hidden">
+              <img
+                src={detailProject.image}
+                alt={detailProject.name}
+                className="w-full h-full object-cover"
+              />
+              <button
+                type="button"
+                onClick={() => setDetailProject(null)}
+                aria-label="Fermer la fiche projet"
+                className="absolute top-4 right-4 w-10 h-10 rounded-full bg-black/60 hover:bg-black/80 text-white flex items-center justify-center"
+              >
+                <X size={20} />
+              </button>
+              <span className="absolute bottom-4 left-6 px-3.5 py-1 rounded-full bg-secondary text-textDark text-xs font-extrabold uppercase tracking-wider">
+                {statusLabel[detailProject.status]}
+              </span>
+            </div>
+
+            <div className="p-6 sm:p-10 space-y-5">
+              <div>
+                <span className="text-xs font-semibold text-primary inline-flex items-center gap-1.5">
+                  <MapPin size={14} className="text-secondary" />
+                  {detailProject.zone} {detailProject.periode ? `· ${detailProject.periode}` : ''}
+                </span>
+                <h2 className="text-2xl sm:text-3xl font-heading font-bold text-textDark mt-1">
+                  {detailProject.name}
+                </h2>
+                <p className="text-sm font-semibold text-primary mt-0.5">{detailProject.fullName}</p>
+              </div>
+
+              <div className="grid grid-cols-2 sm:grid-cols-3 gap-4 bg-background p-4 rounded-2xl border border-border">
+                <div>
+                  <div className="text-xs uppercase font-bold text-muted">Bénéficiaires</div>
+                  <div className="text-base font-extrabold text-primary">
+                    {formatNumber(detailProject.beneficiaires)}
+                  </div>
+                  <div className="text-xs text-muted">{detailProject.beneficiairesLabel}</div>
+                </div>
+                {detailProject.budget && (
+                  <div>
+                    <div className="text-xs uppercase font-bold text-muted">Budget</div>
+                    <div className="text-base font-extrabold text-primary">{detailProject.budget}</div>
+                  </div>
+                )}
+                {detailProject.partners && detailProject.partners.length > 0 && (
+                  <div>
+                    <div className="text-xs uppercase font-bold text-muted">Partenaires</div>
+                    <div className="text-xs font-semibold text-textDark mt-0.5">
+                      {detailProject.partners.join(', ')}
+                    </div>
+                  </div>
+                )}
+              </div>
+
+              <p className="text-sm sm:text-base text-text leading-relaxed">{detailProject.summary}</p>
+
+              {detailProject.resultats && detailProject.resultats.length > 0 && (
+                <div>
+                  <h3 className="text-sm font-bold uppercase tracking-wider text-primary mb-2.5">
+                    Résultats clés
+                  </h3>
+                  <ul className="space-y-2 text-sm text-textDark">
+                    {detailProject.resultats.map((res, idx) => (
+                      <li key={idx} className="flex items-start gap-2">
+                        <CheckCircle2 size={16} className="text-secondary shrink-0 mt-0.5" />
+                        <span>{res}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
+
+              <div className="pt-4 border-t border-border flex flex-wrap items-center justify-between gap-3">
+                <Link
+                  href="/contact?type=partenariat"
+                  className="px-5 py-2.5 rounded-xl bg-secondary hover:bg-secondaryHover text-textDark text-sm font-bold inline-flex items-center gap-2"
+                >
+                  <Handshake size={16} />
+                  <span>Soutenir ou s’informer sur ce projet</span>
+                </Link>
+                <button
+                  type="button"
+                  onClick={() => setDetailProject(null)}
+                  className="px-5 py-2.5 rounded-xl border border-border text-sm font-semibold hover:bg-background"
+                >
+                  Fermer
+                </button>
+              </div>
+            </div>
+          </div>
+        )}
+      </Modal>
     </>
   )
 }

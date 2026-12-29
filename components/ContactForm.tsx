@@ -299,7 +299,7 @@ export function ContactForm({ initialType = 'contact' }: ContactFormProps) {
             <option value="information">Demande d’information</option>
             <option value="candidature">Candidature / Bénévolat</option>
           </select>
-          <span className="text-[11px] text-muted mt-1 inline-flex items-center gap-1.5">
+          <span className="text-xs text-muted mt-1 inline-flex items-center gap-1.5">
             <Building2 size={13} className="text-secondary shrink-0" />
             <span>Service destinataire : {getRecipientDepartment()}</span>
           </span>
@@ -349,7 +349,7 @@ export function ContactForm({ initialType = 'contact' }: ContactFormProps) {
             placeholder="+225 07 00 00 00 00 ou +33 6..."
             className="w-full px-4 py-3 rounded-xl border border-border text-sm bg-background focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/15"
           />
-          <span className="text-[11px] text-muted mt-1 block">
+          <span className="text-xs text-muted mt-1 block">
             Pour la Côte d’Ivoire, merci de préciser l’indicatif +225 suivi de votre numéro à 10 chiffres.
           </span>
         </div>
@@ -459,14 +459,14 @@ export function ContactForm({ initialType = 'contact' }: ContactFormProps) {
                   <span>Cliquez pour sélectionner votre fichier (.pdf, .doc, .docx - max 5 Mo)</span>
                 </label>
               ) : (
-                <div className="flex items-center justify-between p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-xs">
+                <div className="flex items-center justify-between p-3 rounded-lg bg-background border border-black/10 text-xs">
                   <div className="flex items-center gap-2">
                     <FileText size={16} className="text-emerald-700 shrink-0" />
                     <div>
                       <span className="font-bold text-emerald-950 block truncate max-w-[240px]">
                         {selectedFile.name}
                       </span>
-                      <span className="text-[10px] text-emerald-700">{selectedFile.size}</span>
+                      <span className="text-xs text-emerald-700">{selectedFile.size}</span>
                     </div>
                   </div>
                   <button
@@ -557,7 +557,7 @@ export function ContactForm({ initialType = 'contact' }: ContactFormProps) {
         )}
 
         <div className="flex flex-col sm:flex-row justify-between items-center gap-4 pt-4 border-t border-border/60">
-          <span className="text-[11px] text-muted flex items-center gap-1.5">
+          <span className="text-xs text-muted flex items-center gap-1.5">
             <ShieldCheck size={14} className="text-secondary shrink-0" />
             <span>Traitement sécurisé · Réponse sous 48h ouvrées</span>
           </span>

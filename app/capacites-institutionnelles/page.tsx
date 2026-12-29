@@ -190,48 +190,48 @@ export default function CapacitesInstitutionnellesPage() {
         <div className="container">
           <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4 text-center">
             <div className="flex flex-col items-center justify-center p-4 rounded-xl bg-background border border-border min-h-[124px]">
-              <span className="block font-serif text-xl xl:text-2xl font-extrabold text-primary leading-tight">18 ans</span>
-              <span className="text-[11px] uppercase font-bold text-primary/75 tracking-wider block mt-1.5">
+              <span className="block font-heading text-xl xl:text-2xl font-extrabold text-primary leading-tight">18 ans</span>
+              <span className="text-xs uppercase font-bold text-primary/75 tracking-wider block mt-1.5">
                 Action continue
               </span>
               <p className="text-xs text-muted mt-1 leading-snug">Depuis le 1er février 2008</p>
             </div>
 
             <div className="flex flex-col items-center justify-center p-4 rounded-xl bg-background border border-border min-h-[124px]">
-              <span className="block font-serif text-xl xl:text-2xl font-extrabold text-secondary leading-tight">100 %</span>
-              <span className="text-[11px] uppercase font-bold text-primary/75 tracking-wider block mt-1.5">
+              <span className="block font-heading text-xl xl:text-2xl font-extrabold text-secondaryText leading-tight tabular-nums">100 %</span>
+              <span className="text-xs uppercase font-bold text-primary/75 tracking-wider block mt-1.5">
                 Audits sans réserve
               </span>
               <p className="text-xs text-muted mt-1 leading-snug">Comptes certifiés conformes</p>
             </div>
 
             <div className="flex flex-col items-center justify-center p-4 rounded-xl bg-background border border-border min-h-[124px]">
-              <span className="block font-serif text-xl xl:text-2xl font-extrabold text-primary leading-tight">8+</span>
-              <span className="text-[11px] uppercase font-bold text-primary/75 tracking-wider block mt-1.5">
+              <span className="block font-heading text-xl xl:text-2xl font-extrabold text-primary leading-tight">8+</span>
+              <span className="text-xs uppercase font-bold text-primary/75 tracking-wider block mt-1.5">
                 Bailleurs majeurs
               </span>
               <p className="text-xs text-muted mt-1 leading-snug">Banque mondiale, ONU, AFD, GIZ</p>
             </div>
 
             <div className="flex flex-col items-center justify-center p-4 rounded-xl bg-background border border-border min-h-[124px]">
-              <span className="block font-serif text-base sm:text-lg xl:text-[19px] font-extrabold text-primary tracking-tight leading-tight">SYSCOHADA</span>
-              <span className="text-[11px] uppercase font-bold text-primary/75 tracking-wider block mt-1.5">
+              <span className="block font-heading text-base sm:text-lg xl:text-[19px] font-extrabold text-primary tracking-tight leading-tight">SYSCOHADA</span>
+              <span className="text-xs uppercase font-bold text-primary/75 tracking-wider block mt-1.5">
                 Comptabilité
               </span>
               <p className="text-xs text-muted mt-1 leading-snug">Logiciel SAGE / Tompro</p>
             </div>
 
             <div className="flex flex-col items-center justify-center p-4 rounded-xl bg-background border border-border min-h-[124px]">
-              <span className="block font-serif text-xl xl:text-2xl font-extrabold text-secondary leading-tight">Double</span>
-              <span className="text-[11px] uppercase font-bold text-primary/75 tracking-wider block mt-1.5">
+              <span className="block font-heading text-xl xl:text-2xl font-extrabold text-secondaryText leading-tight">Double</span>
+              <span className="text-xs uppercase font-bold text-primary/75 tracking-wider block mt-1.5">
                 Signature
               </span>
               <p className="text-xs text-muted mt-1 leading-snug">Séparation ordonnateur/payeur</p>
             </div>
 
             <div className="flex flex-col items-center justify-center p-4 rounded-xl bg-background border border-border min-h-[124px]">
-              <span className="block font-serif text-xl xl:text-2xl font-extrabold text-primary leading-tight">11</span>
-              <span className="text-[11px] uppercase font-bold text-primary/75 tracking-wider block mt-1.5">
+              <span className="block font-heading text-xl xl:text-2xl font-extrabold text-primary leading-tight">11</span>
+              <span className="text-xs uppercase font-bold text-primary/75 tracking-wider block mt-1.5">
                 Régions d’ancrage
               </span>
               <p className="text-xs text-muted mt-1 leading-snug">Antennes &amp; relais de terrain</p>
@@ -248,7 +248,7 @@ export default function CapacitesInstitutionnellesPage() {
               <Award size={15} />
               <span>Engagement Fiduciaire &amp; Redevabilité Bailleurs</span>
             </div>
-            <h2 className="font-serif text-2xl sm:text-3xl text-primary font-bold mb-4">
+            <h2 className="font-heading text-2xl sm:text-3xl text-primary font-bold mb-4">
               Une gouvernance conçue pour rassurer les auditeurs et accélérer l’impact
             </h2>
             <p className="text-muted text-base sm:text-lg leading-relaxed mb-6">
@@ -270,10 +270,10 @@ export default function CapacitesInstitutionnellesPage() {
       <section id="les-7-piliers" className="py-20 bg-paper">
         <div className="container">
           <div className="text-center max-w-3xl mx-auto mb-8">
-            <span className="text-secondary font-bold tracking-wider uppercase text-xs sm:text-sm">
+            <span className="text-secondaryText font-bold tracking-wider uppercase text-xs sm:text-sm">
               Architecture des Capacités
             </span>
-            <h2 className="font-serif text-3xl sm:text-4xl text-primary font-bold mt-2">
+            <h2 className="font-heading text-3xl sm:text-4xl text-primary font-bold mt-2">
               Les 7 Piliers de nos Capacités Institutionnelles
             </h2>
             <p className="text-muted text-base mt-3">
@@ -319,7 +319,7 @@ export default function CapacitesInstitutionnellesPage() {
                   }`}
                 >
                   <span
-                    className={`text-[11px] font-bold px-1.5 py-0.5 rounded-sm ${
+                    className={`text-xs font-bold px-1.5 py-0.5 rounded-sm ${
                       activePillar === p.id
                         ? 'bg-secondary text-textDark'
                         : 'bg-primary/10 text-primary'
@@ -353,7 +353,7 @@ export default function CapacitesInstitutionnellesPage() {
                         <span>·</span>
                         <span>Capacité Fiduciaire &amp; Opérationnelle</span>
                       </div>
-                      <h3 className="font-serif text-2xl sm:text-3xl text-primary font-bold">
+                      <h3 className="font-heading text-2xl sm:text-3xl text-primary font-bold">
                         {pillar.title}
                       </h3>
                       <p className="text-secondary font-medium text-sm sm:text-base mt-1">
@@ -379,7 +379,7 @@ export default function CapacitesInstitutionnellesPage() {
                   {/* Colonne gauche : Normes & Outils */}
                   <div className="lg:col-span-5 space-y-6">
                     <div className="bg-background rounded-2xl p-6 border border-border">
-                      <h4 className="font-serif text-lg font-bold text-primary mb-3 flex items-center gap-2">
+                      <h4 className="font-heading text-lg font-bold text-primary mb-3 flex items-center gap-2">
                         <Scale size={18} className="text-secondary" />
                         <span>Normes &amp; Référentiels appliqués</span>
                       </h4>
@@ -394,7 +394,7 @@ export default function CapacitesInstitutionnellesPage() {
                     </div>
 
                     <div className="bg-background rounded-2xl p-6 border border-border">
-                      <h4 className="font-serif text-lg font-bold text-primary mb-3 flex items-center gap-2">
+                      <h4 className="font-heading text-lg font-bold text-primary mb-3 flex items-center gap-2">
                         <Layers size={18} className="text-secondary" />
                         <span>Outils &amp; Systèmes déployés</span>
                       </h4>
@@ -411,7 +411,7 @@ export default function CapacitesInstitutionnellesPage() {
                     </div>
 
                     {/* Preuve de terrain */}
-                    <div className="p-6 rounded-2xl bg-primary/5 border border-primary/20">
+                    <div className="p-6 rounded-lg bg-primary/5 border border-black/10">
                       <span className="text-xs uppercase font-bold text-primary tracking-wider block mb-1">
                         Preuve d’exécution sur le terrain
                       </span>
@@ -423,7 +423,7 @@ export default function CapacitesInstitutionnellesPage() {
 
                   {/* Colonne droite : 4 mécanismes clés */}
                   <div className="lg:col-span-7">
-                    <h4 className="font-serif text-lg font-bold text-primary mb-4 flex items-center gap-2">
+                    <h4 className="font-heading text-lg font-bold text-primary mb-4 flex items-center gap-2">
                       <ShieldCheck size={18} className="text-secondary" />
                       <span>Mécanismes opérationnels &amp; Procédures de contrôle</span>
                     </h4>
@@ -463,7 +463,7 @@ export default function CapacitesInstitutionnellesPage() {
                               <FileCheck2 size={16} className="text-primary shrink-0" />
                               <div className="truncate">
                                 <strong className="text-textDark block truncate">{doc.title}</strong>
-                                <span className="text-muted text-[11px]">{doc.type} · {doc.code}</span>
+                                <span className="text-muted text-xs">{doc.type} · {doc.code}</span>
                               </div>
                             </div>
                             <Link
@@ -489,10 +489,10 @@ export default function CapacitesInstitutionnellesPage() {
       <section className="py-20 bg-background border-t border-border">
         <div className="container">
           <div className="text-center max-w-3xl mx-auto mb-16">
-            <span className="text-secondary font-bold tracking-wider uppercase text-xs sm:text-sm">
+            <span className="text-secondaryText font-bold tracking-wider uppercase text-xs sm:text-sm">
               Étanchéité Fiduciaire
             </span>
-            <h2 className="font-serif text-3xl sm:text-4xl text-primary font-bold mt-2">
+            <h2 className="font-heading text-3xl sm:text-4xl text-primary font-bold mt-2">
               Le Cycle Fiduciaire &amp; Séparation Stricte des Pouvoirs
             </h2>
             <p className="text-muted text-base mt-3">
@@ -507,13 +507,13 @@ export default function CapacitesInstitutionnellesPage() {
                 key={step.num}
                 className="bg-white rounded-2xl p-7 border border-border shadow-sm hover:border-secondary transition-all relative overflow-hidden"
               >
-                <span className="absolute top-4 right-5 text-4xl font-serif font-black text-muted/15 select-none">
+                <span className="absolute top-4 right-5 text-4xl font-heading font-black text-muted/15 select-none">
                   {step.num}
                 </span>
                 <span className="inline-block px-3 py-1 rounded-full bg-primary/10 text-primary text-xs font-bold uppercase tracking-wider mb-3">
                   Étape {step.num}
                 </span>
-                <h3 className="font-serif text-xl font-bold text-primary mb-1">
+                <h3 className="font-heading text-xl font-bold text-primary mb-1">
                   {step.title}
                 </h3>
                 <span className="text-xs font-semibold text-secondary block mb-3">
@@ -528,7 +528,7 @@ export default function CapacitesInstitutionnellesPage() {
 
           {/* RÉSUMÉ VISUEL DE SÉPARATION DES POUVOIRS */}
           <div className="mt-12 bg-white rounded-3xl p-8 sm:p-10 border border-border shadow-sm">
-            <h3 className="font-serif text-xl sm:text-2xl font-bold text-primary mb-4 flex items-center gap-3">
+            <h3 className="font-heading text-xl sm:text-2xl font-bold text-primary mb-4 flex items-center gap-3">
               <Lock size={22} className="text-secondary" />
               <span>Matrice d’indépendance des organes de contrôle</span>
             </h3>
@@ -563,10 +563,10 @@ export default function CapacitesInstitutionnellesPage() {
       <section className="py-20 bg-paper">
         <div className="container">
           <div className="text-center max-w-3xl mx-auto mb-14">
-            <span className="text-secondary font-bold tracking-wider uppercase text-xs sm:text-sm">
+            <span className="text-secondaryText font-bold tracking-wider uppercase text-xs sm:text-sm">
               Éthique &amp; Tolérance Zéro
             </span>
-            <h2 className="font-serif text-3xl sm:text-4xl text-primary font-bold mt-2">
+            <h2 className="font-heading text-3xl sm:text-4xl text-primary font-bold mt-2">
               Sauvegardes Éthiques, PSEA &amp; Protection des Bénéficiaires
             </h2>
             <p className="text-muted text-base mt-3">
@@ -581,7 +581,7 @@ export default function CapacitesInstitutionnellesPage() {
                 <div className="w-12 h-12 rounded-2xl bg-secondary/15 text-secondary flex items-center justify-center mb-5">
                   <ShieldCheck size={24} />
                 </div>
-                <h3 className="font-serif text-xl font-bold text-primary mb-3">
+                <h3 className="font-heading text-xl font-bold text-primary mb-3">
                   Politique PSEA (Exploitation &amp; Abus Sexuels)
                 </h3>
                 <p className="text-sm text-muted leading-relaxed mb-4">
@@ -615,7 +615,7 @@ export default function CapacitesInstitutionnellesPage() {
                 <div className="w-12 h-12 rounded-2xl bg-primary/10 text-primary flex items-center justify-center mb-5">
                   <AlertCircle size={24} />
                 </div>
-                <h3 className="font-serif text-xl font-bold text-primary mb-3">
+                <h3 className="font-heading text-xl font-bold text-primary mb-3">
                   Mécanisme de Gestion des Plaintes (MGP)
                 </h3>
                 <p className="text-sm text-muted leading-relaxed mb-4">
@@ -649,7 +649,7 @@ export default function CapacitesInstitutionnellesPage() {
                 <div className="w-12 h-12 rounded-2xl bg-secondary/15 text-secondary flex items-center justify-center mb-5">
                   <Users size={24} />
                 </div>
-                <h3 className="font-serif text-xl font-bold text-primary mb-3">
+                <h3 className="font-heading text-xl font-bold text-primary mb-3">
                   Sauvegarde de l’Enfant &amp; Inclusion Genre
                 </h3>
                 <p className="text-sm text-muted leading-relaxed mb-4">
@@ -685,10 +685,10 @@ export default function CapacitesInstitutionnellesPage() {
       <section className="py-20 bg-background">
         <div className="container max-w-4xl">
           <div className="text-center mb-12">
-            <span className="text-secondary font-bold tracking-wider uppercase text-xs sm:text-sm">
+            <span className="text-secondaryText font-bold tracking-wider uppercase text-xs sm:text-sm">
               Questions Fréquentes
             </span>
-            <h2 className="font-serif text-3xl sm:text-4xl text-primary font-bold mt-2">
+            <h2 className="font-heading text-3xl sm:text-4xl text-primary font-bold mt-2">
               Questions &amp; Réponses pour Auditeurs et Spécialistes Fiduciaires
             </h2>
             <p className="text-muted text-base mt-3">
@@ -705,7 +705,7 @@ export default function CapacitesInstitutionnellesPage() {
                 <button
                   type="button"
                   onClick={() => setOpenFaq(openFaq === index ? null : index)}
-                  className="w-full text-left p-6 font-serif font-bold text-primary text-base sm:text-lg flex items-center justify-between gap-4 hover:bg-muted/5 transition-all"
+                  className="w-full text-left p-6 font-heading font-bold text-primary text-base sm:text-lg flex items-center justify-between gap-4 hover:bg-muted/5 transition-all"
                 >
                   <span>{faq.q}</span>
                   <ChevronDown
@@ -729,12 +729,12 @@ export default function CapacitesInstitutionnellesPage() {
       {/* CALL TO ACTION : PRÉQUALIFICATION ET PARTENARIAT */}
       <section className="py-20 bg-primary text-white relative overflow-hidden">
         <div className="container max-w-5xl text-center relative z-10">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 text-secondary font-bold text-xs uppercase tracking-wider mb-6">
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 text-secondaryText font-bold text-xs uppercase tracking-wider mb-6">
             <Building2 size={15} />
             <span>Mission de Préqualification &amp; Co-construction</span>
           </div>
 
-          <h2 className="font-serif text-3xl sm:text-5xl font-bold mb-6">
+          <h2 className="font-heading text-3xl sm:text-5xl font-bold mb-6">
             Vous représentez un bailleur, une agence de coopération ou une institution ?
           </h2>
 

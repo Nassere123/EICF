@@ -1,7 +1,8 @@
 'use client'
 
-import { useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import Link from 'next/link'
+import { Modal } from '@/components/Modal'
 import {
   Calendar,
   ArrowRight,
@@ -12,18 +13,48 @@ import {
   Filter,
   CheckCircle2,
   AlertCircle,
+  X,
 } from 'lucide-react'
 import {
-  news,
+  news as staticNews,
   newsCategories,
   formatDate,
-  projects,
+  projects as staticProjects,
   getPartner,
 } from '@/lib/data'
+import { useLiveContent, mergeArticles, mergeProjects, type MergedNewsItem } from '@/lib/useLiveContent'
 
 export default function ActualitesIndexPage() {
+  const { articles: liveArticles, projects: liveProjects } = useLiveContent()
+  const news = useMemo(() => mergeArticles(staticNews, liveArticles), [liveArticles])
+  const projects = useMemo(() => mergeProjects(staticProjects, liveProjects), [liveProjects])
+
   const [selectedCat, setSelectedCat] = useState<string>('all')
   const [searchQuery, setSearchQuery] = useState<string>('')
+  const [readerArticle, setReaderArticle] = useState<MergedNewsItem | null>(null)
+
+  useEffect(() => {
+    if (typeof window === 'undefined') return
+    const params = new URLSearchParams(window.location.search)
+    const slugParam = params.get('article')
+    const catParam = params.get('cat')
+    const qParam = params.get('q')
+    if (catParam) setSelectedCat(catParam)
+    if (qParam) setSearchQuery(qParam)
+    if (slugParam) {
+      const match = news.find((n) => n.slug === slugParam)
+      if (match) setReaderArticle(match)
+    }
+  }, [news])
+
+  useEffect(() => {
+    if (typeof window === 'undefined') return
+    const params = new URLSearchParams()
+    if (selectedCat !== 'all') params.set('cat', selectedCat)
+    if (searchQuery.trim()) params.set('q', searchQuery.trim())
+    const qs = params.toString()
+    window.history.replaceState(null, '', qs ? `?${qs}` : window.location.pathname)
+  }, [selectedCat, searchQuery])
   const [nlEmail, setNlEmail] = useState<string>('')
   const [nlStatus, setNlStatus] = useState<'idle' | 'loading' | 'success' | 'error'>('idle')
   const [nlError, setNlError] = useState<string>('')
@@ -80,8 +111,8 @@ export default function ActualitesIndexPage() {
           </span>
 
           <h1 className="display">
-            Actualités, missions &amp;<br />
-            <em>activités au plus près des communautés.</em>
+            Actualités, missions &amp;{' '}
+            <em className="block sm:inline">activités au plus près des communautés.</em>
           </h1>
 
           <p className="lead max-w-3xl">
@@ -95,89 +126,68 @@ export default function ActualitesIndexPage() {
       {/* SECTION ACTUALITÉS */}
       <section className="py-20 bg-background">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          {/* BARRE DE RECHERCHE ET FILTRES DANS UN CADRE INSTITUTIONNEL ÉLÉGANT */}
-          <div className="mb-12 bg-white rounded-3xl p-6 sm:p-8 border border-black/8 shadow-sm">
-            <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-6 pb-6 border-b border-black/6">
+          {/* BARRE DE RECHERCHE ET FILTRE UNIFIÉ */}
+          <div className="mb-12 bg-white rounded-2xl p-6 sm:p-8 border border-black/8 shadow-sm">
+            <div className="flex flex-col lg:flex-row justify-between items-start lg:items-center gap-6">
               <div>
-                <span className="inline-flex items-center gap-2 text-secondary font-bold tracking-wider uppercase text-xs">
-                  <span className="w-2 h-2 rounded-full bg-secondary" />
-                  8 Catégories Institutionnelles CDC
+                <span className="inline-flex items-center gap-2 text-secondaryText font-bold tracking-wider uppercase text-xs">
+                  <span className="w-2 h-2 rounded-full bg-secondaryText" />
+                  Rubriques éditoriales
                 </span>
                 <h2 className="text-2xl sm:text-3xl font-heading font-bold text-textDark mt-1">
                   Toutes les parutions EICF
                 </h2>
               </div>
 
-              {/* Champ de recherche avec cadre soigné */}
-              <div className="relative w-full md:w-80 lg:w-96">
-                <Search
-                  size={18}
-                  className="absolute left-4 top-1/2 -translate-y-1/2 text-muted"
-                />
-                <input
-                  type="text"
-                  placeholder="Rechercher une actualité, une localité..."
-                  value={searchQuery}
-                  onChange={(e) => setSearchQuery(e.target.value)}
-                  className="w-full pl-11 pr-4 py-3 rounded border border-black/12 bg-[#FBF8F3] text-xs sm:text-sm text-textDark placeholder-muted/80 focus:outline-none focus:ring-2 focus:ring-secondary/40 focus:border-secondary focus:bg-white transition-all shadow-2xs"
-                />
+              <div className="flex flex-col sm:flex-row gap-3 w-full lg:w-auto">
+                <div className="relative flex-1 sm:w-72">
+                  <Search
+                    size={18}
+                    className="absolute left-4 top-1/2 -translate-y-1/2 text-muted"
+                  />
+                  <input
+                    type="text"
+                    aria-label="Rechercher une actualité"
+                    placeholder="Rechercher une actualité, une localité..."
+                    value={searchQuery}
+                    onChange={(e) => setSearchQuery(e.target.value)}
+                    className="w-full min-h-[44px] pl-11 pr-4 py-2.5 rounded-lg border border-black/12 bg-background text-sm text-textDark focus:outline-none focus:ring-2 focus:ring-secondary/40 focus:border-secondary focus:bg-white transition-all"
+                  />
+                </div>
+
+                <label className="sr-only" htmlFor="news-cat-select">Catégorie</label>
+                <select
+                  id="news-cat-select"
+                  value={selectedCat}
+                  onChange={(e) => setSelectedCat(e.target.value)}
+                  className="min-h-[44px] px-4 py-2.5 rounded-lg border border-black/12 bg-white text-sm font-semibold text-textDark"
+                >
+                  <option value="all">Toutes les publications ({news.length})</option>
+                  {newsCategories.map((cat) => {
+                    const count = news.filter((n) => n.category === cat).length
+                    return (
+                      <option key={cat} value={cat}>
+                        {cat} ({count})
+                      </option>
+                    )
+                  })}
+                </select>
               </div>
             </div>
-
-            {/* Chips catégories avec cadres harmonieux et état actif doré/doux */}
-            <div className="flex flex-wrap gap-2.5 pt-6">
-              <button
-                type="button"
-                className={`group px-4 py-2.5 rounded text-xs sm:text-sm font-semibold transition-all inline-flex items-center gap-2 border ${
-                  selectedCat === 'all'
-                    ? 'bg-secondary text-textDark border-secondary font-bold shadow-xs'
-                    : 'bg-[#FBF8F3] text-textDark/85 hover:text-textDark hover:bg-white border-black/10 hover:border-black/20'
-                }`}
-                onClick={() => setSelectedCat('all')}
-              >
-                <span>Toutes les publications</span>
-                <span
-                  className={`text-[11px] px-2 py-0.5 rounded transition-colors ${
-                    selectedCat === 'all'
-                      ? 'bg-black/12 text-textDark font-bold'
-                      : 'bg-black/5 text-muted group-hover:text-textDark'
-                  }`}
-                >
-                  {news.length}
+            {(selectedCat !== 'all' || searchQuery) && (
+              <div className="mt-4 pt-4 border-t border-black/5 flex items-center justify-between text-xs text-muted">
+                <span aria-live="polite">
+                  {filtered.length} publication{filtered.length > 1 ? 's' : ''} affichée{filtered.length > 1 ? 's' : ''}
                 </span>
-              </button>
-
-              {newsCategories.map((cat) => {
-                const count = news.filter((n) => n.category === cat).length
-                const isActive = selectedCat === cat
-
-                return (
-                  <button
-                    key={cat}
-                    type="button"
-                    className={`group px-4 py-2.5 rounded text-xs sm:text-sm font-semibold transition-all inline-flex items-center gap-2 border ${
-                      isActive
-                        ? 'bg-secondary text-textDark border-secondary font-bold shadow-xs'
-                        : 'bg-[#FBF8F3] text-textDark/85 hover:text-textDark hover:bg-white border-black/10 hover:border-black/20'
-                    }`}
-                    onClick={() => setSelectedCat(cat)}
-                  >
-                    <span>{cat}</span>
-                    {count > 0 && (
-                      <span
-                        className={`text-[11px] px-2 py-0.5 rounded transition-colors ${
-                          isActive
-                            ? 'bg-black/12 text-textDark font-bold'
-                            : 'bg-black/5 text-muted group-hover:text-textDark'
-                        }`}
-                      >
-                        {count}
-                      </span>
-                    )}
-                  </button>
-                )
-              })}
-            </div>
+                <button
+                  type="button"
+                  onClick={() => { setSelectedCat('all'); setSearchQuery('') }}
+                  className="font-bold text-primary hover:underline"
+                >
+                  Effacer les filtres
+                </button>
+              </div>
+            )}
           </div>
 
           {/* RÉSULTAT VIDE */}
@@ -231,13 +241,24 @@ export default function ActualitesIndexPage() {
                     <p className="text-white/85 text-sm sm:text-base md:text-lg mb-6 line-clamp-2 leading-relaxed">
                       {featured.excerpt}
                     </p>
-                    <Link
-                      href={`/actualites/${featured.slug}`}
-                      className="inline-flex items-center gap-2 text-secondary font-bold hover:underline text-sm sm:text-base"
-                    >
-                      <span>Lire l’article complet</span>
-                      <ArrowRight size={16} />
-                    </Link>
+                    {featured.isDynamic ? (
+                      <button
+                        type="button"
+                        onClick={() => setReaderArticle(featured)}
+                        className="inline-flex items-center gap-2 text-secondary font-bold hover:underline text-sm sm:text-base"
+                      >
+                        <span>Lire l’article complet</span>
+                        <ArrowRight size={16} />
+                      </button>
+                    ) : (
+                      <Link
+                        href={`/actualites/${featured.slug}`}
+                        className="inline-flex items-center gap-2 text-secondary font-bold hover:underline text-sm sm:text-base"
+                      >
+                        <span>Lire l’article complet</span>
+                        <ArrowRight size={16} />
+                      </Link>
+                    )}
                   </div>
                 </div>
               )}
@@ -263,7 +284,7 @@ export default function ActualitesIndexPage() {
                         </div>
 
                         {p && (
-                          <div className="absolute bottom-3 left-3 bg-primary/90 text-white backdrop-blur px-2.5 py-0.5 rounded-full text-[10px] font-bold">
+                          <div className="absolute bottom-3 left-3 bg-primary/90 text-white backdrop-blur px-2.5 py-0.5 rounded-full text-xs font-bold">
                             Projet {p.name}
                           </div>
                         )}
@@ -277,7 +298,7 @@ export default function ActualitesIndexPage() {
                           </span>
 
                           {n.location && (
-                            <span className="inline-flex items-center gap-1 text-[11px] text-textDark/70">
+                            <span className="inline-flex items-center gap-1 text-xs text-textDark/70">
                               <MapPin size={12} className="text-secondary" />
                               <span className="truncate max-w-[140px]">{n.location}</span>
                             </span>
@@ -285,21 +306,38 @@ export default function ActualitesIndexPage() {
                         </div>
 
                         <h3 className="text-lg font-heading font-bold text-textDark mb-3 group-hover:text-primary transition-colors leading-snug">
-                          <Link href={`/actualites/${n.slug}`}>{n.title}</Link>
+                          {n.isDynamic ? (
+                            <button type="button" onClick={() => setReaderArticle(n)} className="text-left">
+                              {n.title}
+                            </button>
+                          ) : (
+                            <Link href={`/actualites/${n.slug}`}>{n.title}</Link>
+                          )}
                         </h3>
 
-                        <p className="text-muted text-xs sm:text-sm mb-5 line-clamp-3 flex-1 leading-relaxed">
+                        <p className="text-muted text-sm mb-5 line-clamp-3 flex-1 leading-relaxed">
                           {n.excerpt}
                         </p>
 
                         <div className="pt-4 border-t border-border/60">
-                          <Link
-                            href={`/actualites/${n.slug}`}
-                            className="text-primary font-bold text-xs sm:text-sm inline-flex items-center gap-1.5 hover:gap-2.5 transition-all"
-                          >
-                            <span>Lire l’article complet</span>
-                            <ArrowRight size={14} />
-                          </Link>
+                          {n.isDynamic ? (
+                            <button
+                              type="button"
+                              onClick={() => setReaderArticle(n)}
+                              className="text-primary font-bold text-xs sm:text-sm inline-flex items-center gap-1.5 transition-all"
+                            >
+                              <span>Lire l’article complet</span>
+                              <ArrowRight size={14} />
+                            </button>
+                          ) : (
+                            <Link
+                              href={`/actualites/${n.slug}`}
+                              className="text-primary font-bold text-xs sm:text-sm inline-flex items-center gap-1.5 transition-all"
+                            >
+                              <span>Lire l’article complet</span>
+                              <ArrowRight size={14} />
+                            </Link>
+                          )}
                         </div>
                       </div>
                     </article>
@@ -316,7 +354,7 @@ export default function ActualitesIndexPage() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="bg-background rounded-3xl p-8 sm:p-12 border border-border flex flex-col md:flex-row items-center justify-between gap-8">
             <div className="max-w-xl">
-              <span className="text-secondary font-bold text-xs uppercase tracking-wider block mb-1.5">
+              <span className="text-secondaryText font-bold text-xs uppercase tracking-wider block mb-1.5">
                 Veille &amp; Communication Institutionnelle
               </span>
               <h3 className="text-2xl font-heading font-bold text-textDark mb-2">
@@ -328,7 +366,7 @@ export default function ActualitesIndexPage() {
             </div>
 
             {nlStatus === 'success' ? (
-              <div className="inline-flex items-center gap-2.5 px-5 py-3 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-900 text-xs sm:text-sm font-semibold">
+              <div className="inline-flex items-center gap-2.5 px-5 py-3 rounded-lg bg-background border border-black/10 text-primary text-xs sm:text-sm font-semibold">
                 <CheckCircle2 size={18} className="text-emerald-700 shrink-0" />
                 <span>Inscription confirmée au bulletin d’information EICF !</span>
               </div>
@@ -365,6 +403,70 @@ export default function ActualitesIndexPage() {
           </div>
         </div>
       </section>
+      {/* MODALE LECTEUR POUR ARTICLES PUBLIÉS VIA LE BACK-OFFICE */}
+      <Modal
+        open={Boolean(readerArticle)}
+        onClose={() => setReaderArticle(null)}
+        ariaLabel={readerArticle?.title || 'Article'}
+        panelClassName="bg-white rounded-3xl max-w-3xl w-full max-h-[90vh] overflow-y-auto shadow-2xl border border-border"
+      >
+        {readerArticle && (
+          <article>
+            <div className="relative h-64 sm:h-72 overflow-hidden">
+              <img
+                src={readerArticle.image}
+                alt={readerArticle.title}
+                className="w-full h-full object-cover"
+              />
+              <button
+                type="button"
+                onClick={() => setReaderArticle(null)}
+                aria-label="Fermer l’article"
+                className="absolute top-4 right-4 w-10 h-10 rounded-full bg-black/60 hover:bg-black/80 text-white flex items-center justify-center"
+              >
+                <X size={20} />
+              </button>
+              <div className="absolute bottom-4 left-6 bg-secondary text-textDark px-3.5 py-1 rounded-full text-xs font-extrabold uppercase tracking-wider">
+                {readerArticle.category}
+              </div>
+            </div>
+            <div className="p-6 sm:p-10 space-y-5">
+              <div className="flex flex-wrap items-center gap-4 text-xs text-muted">
+                <span className="inline-flex items-center gap-1.5 font-semibold">
+                  <Calendar size={14} className="text-primary" />
+                  {formatDate(readerArticle.date)}
+                </span>
+                {readerArticle.location && (
+                  <span className="inline-flex items-center gap-1.5 font-semibold">
+                    <MapPin size={14} className="text-secondary" />
+                    {readerArticle.location}
+                  </span>
+                )}
+              </div>
+              <h2 className="text-2xl sm:text-3xl font-heading font-bold text-textDark leading-snug">
+                {readerArticle.title}
+              </h2>
+              <p className="text-base font-semibold text-primary/90 leading-relaxed bg-background p-4 rounded-lg border border-black/10">
+                {readerArticle.excerpt}
+              </p>
+              <div className="space-y-4 text-sm sm:text-base text-text leading-relaxed">
+                {readerArticle.body.map((para, idx) => (
+                  <p key={idx}>{para}</p>
+                ))}
+              </div>
+              <div className="pt-4 border-t border-border flex justify-end">
+                <button
+                  type="button"
+                  onClick={() => setReaderArticle(null)}
+                  className="px-6 py-2.5 rounded-xl bg-primary text-white text-sm font-bold hover:bg-primaryDark"
+                >
+                  Fermer l’article
+                </button>
+              </div>
+            </div>
+          </article>
+        )}
+      </Modal>
     </>
   )
 }

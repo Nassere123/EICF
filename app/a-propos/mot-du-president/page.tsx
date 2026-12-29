@@ -43,22 +43,21 @@ export default function MotDuPresidentPage() {
           <div className="bg-white rounded-3xl p-8 sm:p-12 shadow-xl border border-black/5 grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
             {/* Colonne Portrait officiel */}
             <div className="lg:col-span-5 lg:sticky lg:top-28 relative">
-              <div className="hidden sm:block absolute -inset-3 bg-primary/10 rounded-3xl -rotate-2 -z-0" />
-              <div className="relative rounded-2xl overflow-hidden shadow-2xl border-4 border-white bg-primary">
+              <div className="relative rounded-xl overflow-hidden shadow-md border border-black/10 bg-primary">
                 <img
                   src={founder.photo}
                   alt={`${founder.name} — ${founder.role}`}
                   className="w-full aspect-[3/4] object-cover object-top"
                 />
                 <div className="absolute bottom-0 left-0 right-0 p-6 bg-gradient-to-t from-black/95 via-black/70 to-transparent text-white">
-                  <span className="inline-block text-[11px] font-bold tracking-widest uppercase text-secondary mb-1">
+                  <span className="inline-block text-xs font-bold tracking-widest uppercase text-secondary mb-1">
                     {founder.role}
                   </span>
                   <h3 className="text-xl sm:text-2xl font-heading font-bold text-white">
                     {founder.name}
                   </h3>
                   <p className="text-xs text-white/80 mt-1">{founder.institution}</p>
-                  <span className="inline-block mt-2 text-[11px] font-semibold px-3 py-0.5 rounded-full bg-white/15 text-accent">
+                  <span className="inline-block mt-2 text-xs font-semibold px-3 py-0.5 rounded-full bg-white/15 text-accent">
                     {founder.since}
                   </span>
                 </div>
@@ -76,7 +75,7 @@ export default function MotDuPresidentPage() {
                 <span className="italic text-primary">un avenir solidaire et durable.</span>
               </h2>
 
-              <blockquote className="font-heading italic text-lg sm:text-xl text-primary border-l-4 border-secondary bg-background p-5 sm:p-6 rounded-r-2xl mb-6 leading-relaxed">
+              <blockquote className="font-heading italic text-lg sm:text-xl text-primary border border-black/10 bg-background p-5 sm:p-6 rounded-lg mb-6 leading-relaxed">
                 « {founder.citation} »
               </blockquote>
 
@@ -93,7 +92,7 @@ export default function MotDuPresidentPage() {
                   {founder.conclusion}
                 </p>
 
-                <div className="bg-background border-l-4 border-primary p-5 rounded-r-2xl mt-6">
+                <div className="bg-background border border-black/10 p-5 rounded-lg mt-6">
                   <strong className="block font-heading text-lg text-textDark">
                     {founder.signature.name}
                   </strong>

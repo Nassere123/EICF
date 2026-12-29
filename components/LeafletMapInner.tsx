@@ -149,7 +149,7 @@ export default function LeafletMapInner({ onAskAi }: LeafletMapProps) {
         <div className="map-toolbar p-4 bg-background border-b border-border flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
           {/* Filtres par zone */}
           <div className="flex flex-wrap items-center gap-1.5">
-            <span className="text-[11px] font-bold text-muted uppercase tracking-wider mr-1">Zone :</span>
+            <span className="text-xs font-bold text-muted uppercase tracking-wider mr-1">Zone :</span>
             {zones.map((zone) => (
               <button
                 key={zone}
@@ -168,7 +168,7 @@ export default function LeafletMapInner({ onAskAi }: LeafletMapProps) {
 
           {/* Filtre par statut opérationnel (Exigence Audit Page 7) */}
           <div className="flex flex-wrap items-center gap-1.5">
-            <span className="text-[11px] font-bold text-muted uppercase tracking-wider mr-1">Statut :</span>
+            <span className="text-xs font-bold text-muted uppercase tracking-wider mr-1">Statut :</span>
             <button
               type="button"
               className={`px-2.5 py-1 rounded text-xs font-semibold transition-all ${
@@ -185,11 +185,11 @@ export default function LeafletMapInner({ onAskAi }: LeafletMapProps) {
               className={`px-2.5 py-1 rounded text-xs font-semibold transition-all inline-flex items-center gap-1.5 ${
                 selectedStatus === 'en-cours'
                   ? 'bg-emerald-700 text-white shadow-xs'
-                  : 'bg-white text-emerald-800 border border-emerald-200 hover:bg-emerald-50'
+                  : 'bg-white text-textDark border border-black/15 hover:bg-background'
               }`}
               onClick={() => setSelectedStatus('en-cours')}
             >
-              <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
+              <span className="w-2 h-2 rounded-full bg-emerald-600" />
               <span>En cours</span>
             </button>
             <button
@@ -197,7 +197,7 @@ export default function LeafletMapInner({ onAskAi }: LeafletMapProps) {
               className={`px-2.5 py-1 rounded text-xs font-semibold transition-all inline-flex items-center gap-1.5 ${
                 selectedStatus === 'acheve'
                   ? 'bg-primary text-white shadow-xs'
-                  : 'bg-white text-primary border border-primary/30 hover:bg-primary/5'
+                  : 'bg-white text-textDark border border-black/15 hover:bg-background'
               }`}
               onClick={() => setSelectedStatus('acheve')}
             >
@@ -209,7 +209,7 @@ export default function LeafletMapInner({ onAskAi }: LeafletMapProps) {
               className={`px-2.5 py-1 rounded text-xs font-semibold transition-all inline-flex items-center gap-1.5 ${
                 selectedStatus === 'conception'
                   ? 'bg-amber-600 text-white shadow-xs'
-                  : 'bg-white text-amber-700 border border-amber-300 hover:bg-amber-50'
+                  : 'bg-white text-textDark border border-black/15 hover:bg-background'
               }`}
               onClick={() => setSelectedStatus('conception')}
             >

@@ -81,7 +81,7 @@ export default function AppelsPartenariatPage() {
       <section className="py-20 bg-background">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="mb-14">
-            <span className="text-secondary font-bold tracking-wider uppercase text-xs sm:text-sm">
+            <span className="text-secondaryText font-bold tracking-wider uppercase text-xs sm:text-sm">
               Portefeuille de Projets en Conception
             </span>
             <h2 className="text-3xl sm:text-4xl lg:text-5xl font-heading font-bold text-textDark mt-2">
@@ -135,7 +135,7 @@ export default function AppelsPartenariatPage() {
                       </p>
 
                       {p.problematique && (
-                        <div className="p-4 sm:p-5 rounded-2xl bg-background border-l-4 border-secondary text-sm leading-relaxed mb-5">
+                        <div className="p-4 sm:p-5 rounded-lg bg-background border border-black/10 text-sm leading-relaxed mb-5">
                           <strong className="text-primary block mb-1">
                             Problématique ciblée :
                           </strong>
@@ -200,7 +200,7 @@ export default function AppelsPartenariatPage() {
       <section className="py-24 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-3xl mx-auto mb-16">
-            <span className="text-secondary font-bold tracking-wider uppercase text-xs sm:text-sm">
+            <span className="text-secondaryText font-bold tracking-wider uppercase text-xs sm:text-sm">
               Modalités de Collaboration
             </span>
             <h2 className="text-3xl sm:text-4xl lg:text-5xl font-heading font-bold text-textDark mt-2 mb-4">

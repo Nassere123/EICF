@@ -93,10 +93,10 @@ export default function CartographiePage() {
           {/* EXEMPLES DE TRAÇABILITÉ OPÉRATIONNELLE DU RAPPORT D'AUDIT */}
           <div>
             <div className="mb-6">
-              <span className="text-secondary font-bold tracking-wider uppercase text-xs">
+              <span className="text-secondaryText font-bold tracking-wider uppercase text-xs">
                 Traçabilité &amp; Réalisations Physiques Vérifiables (Audit EICF Pages 6-7)
               </span>
-              <h2 className="font-serif text-2xl sm:text-3xl font-bold text-primary mt-1">
+              <h2 className="font-heading text-2xl sm:text-3xl font-bold text-primary mt-1">
                 De la convention bailleur jusqu’à l’ouvrage communautaire
               </h2>
             </div>
@@ -115,7 +115,7 @@ export default function CartographiePage() {
                       </span>
                     </div>
 
-                    <span className="text-[11px] font-bold text-muted block mb-1">
+                    <span className="text-xs font-bold text-muted block mb-1">
                       {ex.tag}
                     </span>
                     <strong className="text-xs font-mono text-primary block mb-2">
