@@ -48,7 +48,7 @@ export function Header({ onOpenSearch }: HeaderProps) {
         className={`site-header ${scrolled ? 'is-scrolled' : ''} ${hidden && !mobileOpen ? 'is-hidden' : ''}`}
       >
         <div className="header-bar">
-          <Link href="/" className="brand" aria-label="EICF — Accueil">
+          <Link href="/" prefetch={false} className="brand" aria-label="EICF — Accueil">
             <img src={org.logo} alt="" />
             <span className="brand-text">
               <strong>{org.name}</strong>
@@ -62,7 +62,7 @@ export function Header({ onOpenSearch }: HeaderProps) {
               <div key={item.label} className="nav-item">
                 <Link
                   href={item.href}
-                  prefetch={true}
+                  prefetch={false}
                   className={`nav-link ${isActive(item.match) ? 'active' : ''}`}
                 >
                   <span>{item.label}</span>
@@ -72,7 +72,7 @@ export function Header({ onOpenSearch }: HeaderProps) {
                 {item.children && (
                   <div className="dropdown">
                     {item.children.map((child) => (
-                      <Link key={child.href} href={child.href} prefetch={true}>
+                      <Link key={child.href} href={child.href} prefetch={false}>
                         <span>
                           <strong>{child.label}</strong>
                           {child.desc && <small>{child.desc}</small>}
@@ -97,7 +97,7 @@ export function Header({ onOpenSearch }: HeaderProps) {
               <Search size={17} />
             </button>
 
-            <Link href="/appels-a-partenariat" className="btn btn-gold btn-sm header-cta-desktop">
+            <Link href="/appels-a-partenariat" prefetch={false} className="btn btn-gold btn-sm header-cta-desktop">
               <span>Devenir partenaire</span>
               <ArrowUpRight size={15} />
             </Link>
@@ -127,7 +127,7 @@ export function Header({ onOpenSearch }: HeaderProps) {
                 </summary>
                 <div>
                   {item.children.map((child) => (
-                    <Link key={child.href} href={child.href} onClick={() => setMobileOpen(false)}>
+                    <Link key={child.href} href={child.href} prefetch={false} onClick={() => setMobileOpen(false)}>
                       {child.label}
                     </Link>
                   ))}
@@ -137,6 +137,7 @@ export function Header({ onOpenSearch }: HeaderProps) {
               <Link
                 key={item.label}
                 href={item.href}
+                prefetch={false}
                 className="mobile-link"
                 style={{ ['--i' as string]: i }}
                 onClick={() => setMobileOpen(false)}
@@ -146,7 +147,7 @@ export function Header({ onOpenSearch }: HeaderProps) {
             )
           )}
 
-          <Link href="/appels-a-partenariat" className="btn btn-gold" onClick={() => setMobileOpen(false)}>
+          <Link href="/appels-a-partenariat" prefetch={false} className="btn btn-gold" onClick={() => setMobileOpen(false)}>
             Devenir partenaire <ArrowUpRight size={16} />
           </Link>
 
