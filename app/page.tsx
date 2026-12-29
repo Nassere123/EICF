@@ -41,6 +41,7 @@ import {
 } from '@/lib/data'
 import { InteractiveMap } from '@/components/InteractiveMap'
 import { RotatingWords, CountUp } from '@/components/Motion'
+import { NewYearGreeting } from '@/components/NewYearGreeting'
 
 export default function HomePage() {
   const [showFullPresidentMessage, setShowFullPresidentMessage] = useState(false)
@@ -71,6 +72,9 @@ export default function HomePage() {
 
   return (
     <>
+      {/* Carte festive Meilleurs Vœux 2027 + éclat confettis à chaque ouverture de l'accueil */}
+      <NewYearGreeting />
+
       {/* 1. HERO SECTION — Patron Charity Organization sur fond crème texturé & vert/or EICF */}
       <section className="relative pt-28 pb-16 lg:pt-36 lg:pb-24 overflow-hidden hero-pattern">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">

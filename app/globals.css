@@ -2169,3 +2169,147 @@ a.btn,
     justify-content: center;
   }
 }
+
+/* ---------- Animation festive : Meilleurs Vœux 2027 (éclat confettis) ---------- */
+.ny-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(4, 24, 18, 0.72);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  animation: ny-fade-in 0.35s ease-out both;
+}
+
+.ny-overlay.is-closing {
+  animation: ny-fade-out 0.45s ease-in forwards;
+  pointer-events: none;
+}
+
+.ny-confetti-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.ny-card-wrap {
+  position: relative;
+  z-index: 3;
+  width: min(92vw, 490px);
+  animation: ny-card-pop 0.55s cubic-bezier(0.22, 1.25, 0.36, 1) both;
+}
+
+.ny-overlay.is-closing .ny-card-wrap {
+  animation: ny-card-out 0.42s ease-in forwards;
+}
+
+.ny-glow {
+  position: absolute;
+  inset: -14px;
+  border-radius: 28px;
+  background: radial-gradient(circle, rgba(250, 204, 21, 0.42) 0%, rgba(6, 53, 42, 0.2) 55%, transparent 75%);
+  filter: blur(18px);
+  pointer-events: none;
+  z-index: -1;
+}
+
+.ny-card {
+  position: relative;
+  border-radius: 20px;
+  overflow: hidden;
+  background: #ffffff;
+  border: 3px solid rgba(250, 204, 21, 0.85);
+  box-shadow: 0 28px 70px -12px rgba(0, 0, 0, 0.55);
+}
+
+.ny-image {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 82vh;
+  object-fit: contain;
+}
+
+.ny-close {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 4;
+  width: 34px;
+  height: 34px;
+  border-radius: 999px;
+  border: 1px solid rgba(6, 53, 42, 0.14);
+  background: rgba(255, 255, 255, 0.92);
+  color: #06352a;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.16);
+  transition: transform 0.2s ease, background 0.2s ease, color 0.2s ease;
+}
+
+.ny-close:hover {
+  background: #06352a;
+  color: #facc15;
+  transform: scale(1.08);
+}
+
+.ny-progress {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 4px;
+  background: rgba(6, 53, 42, 0.25);
+  overflow: hidden;
+}
+
+.ny-progress span {
+  display: block;
+  height: 100%;
+  width: 100%;
+  transform-origin: left center;
+  background: linear-gradient(90deg, #facc15, #f59e0b, #fde047);
+  animation: ny-bar-shrink linear forwards;
+}
+
+@keyframes ny-fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes ny-fade-out {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+
+@keyframes ny-card-pop {
+  0% { opacity: 0; transform: scale(0.68) translateY(20px); }
+  70% { opacity: 1; transform: scale(1.03) translateY(-3px); }
+  100% { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+@keyframes ny-card-out {
+  from { opacity: 1; transform: scale(1) translateY(0); }
+  to { opacity: 0; transform: scale(0.92) translateY(-10px); }
+}
+
+@keyframes ny-bar-shrink {
+  from { transform: scaleX(1); }
+  to { transform: scaleX(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ny-overlay,
+  .ny-card-wrap {
+    animation: none !important;
+  }
+}
